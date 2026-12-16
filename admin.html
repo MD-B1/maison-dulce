@@ -42,7 +42,7 @@ ul.l{list-style:none;padding:0}ul.l li{padding:8px 0;border-bottom:1px solid var
 <div class="app" id="app"><aside class="side"><div class="brand">MAISON DULCE<small>Admin</small></div><nav id="nv" aria-label="Admin sections"></nav><div class="out"><button class="btn o s" style="color:var(--iv);border-color:var(--iv)" data-a="logout">Sign out</button></div></aside><main id="mn" tabindex="-1"></main></div>
 <script>
 /* ===== CONFIGURATION: paste ONLY the public "anon"/"publishable" key. NEVER a service_role or secret key. ===== */
-const SB={url:"https://utgxewulspzvxkpxjdcf.supabase.co",key:""};
+const SB={url:"https://utgxewulspzvxkpxjdcf.supabase.co",key:"sb_publishable_lbpX6urSgGB3AQaN_LYRWg_M6MnvLEd"};
 const keyOk=()=>{const k=SB.key||"";if(!k||/^sb_secret_/.test(k))return false;try{const p=JSON.parse(atob(k.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));if(p.role&&p.role!=="anon")return false}catch(e){}return true};
 const sb=(window.supabase&&keyOk())?window.supabase.createClient(SB.url,SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
