@@ -51,7 +51,7 @@ const m=c=>c==null?"—":"$"+(c/100).toFixed(2),toC=v=>{const x=parseFloat(Strin
 const ST=["Pending Review","Accepted","Awaiting Payment","In Preparation","Ready for Pickup","Out for Delivery","Completed","Declined","Cancelled"];
 const SIZES={"cake-pops":["Individual pop","Box of 6","Box of 12","Box of 24"],cupcakes:["Mini","Classic","Gourmet"],"dessert-cups":["Mini","Regular","Large"],"mini-cakes":["Mini","Small","Medium (6 inch)"],strawberries:["Box of 6","Box of 12","Box of 24"],flan:["Mini","Individual","Family-size","Party-size"],flancocho:["Mini","Individual","Family-size","Party-size"],"tres-leches":["Cups","Slices","Whole cakes"],tembleque:["Individual cup"],coquito:["8 oz","16 oz","32 oz"],"specialty-cakes":["6 inch","8 inch","10 inch","12 inch"],"dessert-boxes":["Small","Medium","Large"]};
 const PSTAT=["coming_soon","available","limited","unavailable"];
-let V="overview",SEL=null,QS="",QF="",QD="",idle=null;
+let V="overview",SEL=null,QS="",QF="",QD="",idle=null,recovering=false;
 const VIEWS=[["overview","Overview"],["orders","Orders"],["customers","Customers"],["menu","Menu"],["collections","Collections"],["inventory","Inventory"],["money","Money"],["reports","Reports"],["website","Website text"],["media","Media"],["emails","Emails"],["settings","Settings"],["later","Reviews & newsletter"]];
 const cap=(l,n)=>l.length>=n?`<div class="hint err">Incomplete: only the newest ${n} records are included.</div>`:"";
 const today=()=>new Date().toLocaleDateString("en-CA");
@@ -273,7 +273,7 @@ async function saveProduct(id){const g=i=>$("#"+i).value,isNew=id==="new";let pi
  if(!isNew){const ins=[],del=[];document.querySelectorAll("[data-size]").forEach(i=>{const c=toC(i.value);c==null?del.push(i.dataset.size):ins.push({product_id:pid,size:i.dataset.size,price_cents:c})});if(ins.length)await q(sb.from("product_prices").upsert(ins,{onConflict:"product_id,size"}));for(const z of del)await q(sb.from("product_prices").delete().eq("product_id",pid).eq("size",z))}
  toast("Saved.");SEL=null;render()}
 /* ---------- start ---------- */
-if(sb){sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_OUT"){clearTimeout(idle);localStorage.removeItem("md_last");showLogin()}if(ev==="PASSWORD_RECOVERY")showRecovery()});sb.auth.getSession().then(({data})=>{if(data.session&&stale())sb.auth.signOut();else if(data.session)enter();else showLogin()})}else showLogin();
+if(sb){  sb.auth.onAuthStateChange((ev)=>{   if(ev==="SIGNED_OUT"){    clearTimeout(idle);    localStorage.removeItem("md_last");    recovering=false;    showLogin();   }   if(ev==="PASSWORD_RECOVERY"){    recovering=true;    showRecovery();   }  });  sb.auth.getSession().then(({data})=>{   if(recovering){    showRecovery();   }else if(data.session&&stale()){    sb.auth.signOut();   }else if(data.session){    enter();   }else{    showLogin();   }  }); }else showLogin();
 </script>
 </body>
 </html>
