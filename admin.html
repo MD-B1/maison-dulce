@@ -64,9 +64,22 @@ const badge=s=>`<span class="bg ${s==="Cancelled"||s==="Declined"?"no":s==="Comp
 function showLogin(msg){$("#app").classList.remove("on");$("#lg").style.display="grid";
  $("#lg").innerHTML=`<div class="card"><div class="brand" style="padding:0 0 12px">MAISON DULCE<small>Admin sign in</small></div>${!sb?`<div class="hint err"><b>Not configured.</b> Paste your project's public key into <code>SB.key</code> at the top of this file's script. Never use a secret or service_role key.</div>`:""}${msg?`<div class="hint err">${esc(msg)}</div>`:""}<form id="lf"><label for="le">Email</label><input id="le" type="email" autocomplete="username" required><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required><div class="bar" style="margin-top:14px"><button class="btn" type="submit" ${sb?"":"disabled"}>Sign in</button><button class="btn o s" type="button" data-a="forgot" ${sb?"":"disabled"}>Forgot password</button></div></form></div>`;
  $("#lf").onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.auth.signInWithPassword({email:$("#le").value.trim(),password:$("#lp").value});if(error)throw error;await enter()}catch(x){showLogin("Sign in failed. Check your email and password.")}}}
-function showRecovery(){$("#app").classList.remove("on");$("#lg").style.display="grid";$("#lg").innerHTML=`<div class="card"><h2>Choose a new password</h2><form id="rf"><label for="rp">New password (at least 12 characters)</label><input id="rp" type="password" minlength="12" autocomplete="new-password" required><div class="bar" style="margin-top:14px"><button class="btn" type="submit">Save password</button></div></form></div>`;
- $("#rf").onsubmit=async e=>{e.preventDefault();try{const {error}=await sb.auth.updateUser({password:$("#rp").value});if(error)throw error;toast("Password updated.");await enter()}catch(x){fail(x)}}}
-async function enter(){try{const ok=await q(sb.rpc("is_admin"));if(ok!==true){await sb.auth.signOut();showLogin("This account does not have admin access.");return}showApp()}catch(x){await sb.auth.signOut();showLogin("Could not verify admin access.")}}
+function showRecovery(){
+ $("#app").classList.remove("on");
+ $("#lg").style.display="grid";
+ $("#lg").innerHTML=`<div class="card"><h2>Choose a new password</h2><form id="rf"><label for="rp">New password (at least 12 characters)</label><input id="rp" type="password" minlength="12" autocomplete="new-password" required><div class="bar" style="margin-top:14px"><button class="btn" type="submit">Save password</button></div></form></div>`;
+ $("#rf").onsubmit=async e=>{
+  e.preventDefault();
+  try{
+   const {error}=await sb.auth.updateUser({password:$("#rp").value});
+   if(error)throw error;
+   recovering=false;
+   toast("Password updated.");
+   await enter();
+  }catch(x){fail(x)}
+ };
+}
+async function enter(){  if(recovering){   showRecovery();   return;  }  try{   const ok=await q(sb.rpc("is_admin"));   if(recovering){    showRecovery();    return;   }   if(ok!==true){    await sb.auth.signOut();    showLogin("This account does not have admin access.");    return;   }   showApp();  }catch(x){   if(recovering){    showRecovery();    return;   }   await sb.auth.signOut();   showLogin("Could not verify admin access.");  } }
 const stale=()=>{const l=+localStorage.getItem("md_last");return l&&Date.now()-l>18e5};
 function resetIdle(){if(!$("#app").classList.contains("on"))return;localStorage.setItem("md_last",Date.now());clearTimeout(idle);idle=setTimeout(async()=>{if(!stale()){idle=setTimeout(resetIdle,60000);return}await sb.auth.signOut();showLogin("You were signed out after 30 minutes of inactivity.")},30*60*1000)}
 function showApp(){$("#lg").style.display="none";$("#app").classList.add("on");["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true}));resetIdle();
