@@ -346,7 +346,7 @@ function readCG(p,q){const r={o:[],mx:[],c:{},ex:0,err:""};
   if(ix.length<mn||ix.length>mx){r.err=_(`${lb}: choose ${mn===mx?mn:mn+" to "+mx}.`,`${lb}: elige ${mn===mx?mn:mn+" a "+mx}.`);return r}
   ix.forEach(i=>{r.o.push([nm,ch[i].n[0]]);r.ex+=cgP(ch[i])*q});r.c[nm]=ix.map(i=>ch[i].n[0])}
  return r}
-function cgRestore(p,x){const c=x.c||{};cgOn(p).forEach((g,gi)=>{const v=c[g.n[0]],ch=cgCh(g),id="#cg"+gi;if(v==null)return;
+function cgRestore(p,x){const c=x.c||{};cgOn(p).forEach((g,gi)=>{const v=c[g.n[0]],ch=cgCh(g),id="#cg"+gi;if(v==null||(!$(id)&&!document.querySelector(`[data-cg="${gi}"]`)))return;
  if(typeof v==="string"){$(id).value=v}else if(g.mx){document.querySelectorAll(`[data-cg="${gi}"]`).forEach(e=>e.value=v[ch[+e.dataset.i].n[0]]||0)}
  else if(g.t==="dropdown")$(id).value=ch.findIndex(k=>k.n[0]===v[0]);else if(g.t==="multi")[...$(id).options].forEach(o=>o.selected=v.includes(ch[+o.value].n[0]));
  else document.querySelectorAll(`[data-cg="${gi}"]`).forEach(e=>e.checked=v.includes(ch[+e.value].n[0]))})}
@@ -371,7 +371,13 @@ if(!r.s){el.textContent=_("Please choose a size.","Elige un tamaño.");return}
 if(!(q>=1&&q<=99)){el.textContent=_("Quantity must be between 1 and 99.","La cantidad debe estar entre 1 y 99.");return}
 const cg=readCG(p,q);if(cg.err){el.textContent=cg.err;return}r.o.push(...cg.o);let mx=[];if(p.mix){mx=mixTot(p);const t=tgt(r.s,r.o),n=mx.reduce((a,x)=>a+x[1],0);if(t&&n&&n!==t){el.textContent=_(`Your mix adds up to ${n}, but each box holds ${t}.`,`Tu mezcla suma ${n}, pero cada caja contiene ${t}.`);return}}
 OI.push({id:p.id,s:r.s,o:r.o,mx:mx.concat(cg.mx),q,c:cg.c,ex:cg.ex,n:$("#bn").value.trim()});$("#ob").innerHTML=bld();upd();$("#oe").innerHTML=""}
-function editItem(i){const x=OI.splice(i,1)[0];if(!x)return;const p=pmem(x.id);OD=x.id;$("#od").value=OD;$("#ob").innerHTML=bld();$("#bs").value=x.s;gs(p).forEach((g,j)=>{const o=x.o.find(([k])=>k===g[0]);if(o)$("#bg"+j).value=o[1]});$("#bq").value=x.q;$("#bn").value=x.n;if(p.mix)cgRestore(p,x);x.mx.forEach(([k,n])=>{const idx=mixList(p).indexOf(k);if(idx>=0)$("#mx"+idx).value=n});mixInfo();upd();$("#od").scrollIntoView({block:"center"})}
+function editItem(i){const x=OI[i],p=x&&pmem(x.id),em=$("#bm");if(!p)return;
+ try{OD=x.id;$("#od").value=OD;$("#ob").innerHTML=bld();if($("#bs"))$("#bs").value=x.s;
+  gs(p).forEach((g,j)=>{const o=x.o.find(([k])=>k===g[0]);if(o&&$("#bg"+j))$("#bg"+j).value=o[1]});
+  $("#bq").value=x.q;$("#bn").value=x.n||"";cgRestore(p,x);
+  if(p.mix)x.mx.forEach(([k,n])=>{const idx=mixList(p).indexOf(k);if(idx>=0&&$("#mx"+idx))$("#mx"+idx).value=n});
+  OI.splice(i,1);mixInfo();upd();$("#od").scrollIntoView({block:"center"})}
+ catch(e){console.warn("Maison Dulce: could not reopen item",e);if(em){em.className="note err";em.textContent=_("Sorry, this item could not be reopened. It is still in your request.","No se pudo reabrir este artículo. Sigue en tu solicitud.")}}}
 function order(b){if(b&&pmem(b)&&(!orderOpen()||orderable(pmem(b))))OD=b;if(OD&&orderOpen()&&!orderable(pmem(OD)))OD="";
 const f=(id,l,t="text",x="")=>`<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="${t}" ${x}></div>`,t=(id,l)=>`<div class="fld"><label for="${id}">${l}</label><textarea id="${id}" maxlength="500"></textarea></div>`;
 const open=orderOpen(),list=open?P.filter(orderable):P;
