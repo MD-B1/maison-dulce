@@ -104,6 +104,18 @@ details{border-bottom:1px solid var(--ln);padding:18px 0}summary{cursor:pointer;
 .btn:hover{background:var(--go);color:var(--es);border-color:var(--es)}.btn.o:hover{background:var(--bu);color:var(--iv);border-color:var(--bu)}
 .nav a:hover,.nav a.on{border-color:var(--es)}.chips a:hover,.chips a.on{background:var(--bu);color:var(--iv)}.col:hover{border-color:var(--es)}
 .ph{text-shadow:0 1px 10px rgba(73,56,61,.65)}.sea .btn:hover{background:var(--go);color:var(--es)}.skip{color:var(--iv)}
+/* option buttons (product page): white = standard, pink = premium */
+.og2{border:0;padding:0;margin:4px 0 18px;min-width:0}.og2 legend{font:500 .7rem var(--f4);letter-spacing:.12em;text-transform:uppercase;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt,.optn{font:500 .68rem var(--f4);letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--es);background:var(--wh);border:1px solid var(--ln);border-radius:99px;padding:9px 14px;transition:border-color .2s,box-shadow .2s}
+.opt:hover{border-color:var(--es)}.opt.pm,.optn.pm{background:var(--bl);border-color:var(--go)}
+.opt[aria-pressed=true]{border-color:var(--bu);box-shadow:inset 0 0 0 1px var(--bu);font-weight:700}.opt[aria-pressed=true]:before{content:"\2713\00a0"}
+.optn{display:inline-flex;align-items:center;gap:10px;margin:0;border-radius:14px;letter-spacing:.04em}.optn.on{border-color:var(--bu);box-shadow:inset 0 0 0 1px var(--bu);font-weight:700}.optn input{width:64px;padding:6px 8px;border-radius:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.est{position:sticky;bottom:12px;z-index:5;margin-top:18px;padding:16px 18px;border:1px solid var(--go);border-radius:14px;background:var(--wh);box-shadow:0 6px 24px rgba(73,56,61,.14)}
+.est .lab{display:block;margin-bottom:4px}.est-a{font:500 1.7rem var(--f2);color:var(--bu);line-height:1.2}.est-q{font-size:1.15rem}
+.est ul{list-style:none;padding:0;margin:8px 0 0}.est li{font-size:.85rem;line-height:1.5}.est .sm{margin-top:8px}
+.gmsg{color:#7d2a2a}.gmsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -220,9 +232,11 @@ function applySite(){const s=DBS.s,z=s.site_biz||{},md=s.site_media||{},ok=u=>ty
  C.forEach(c=>{const x=md["col:"+c.id];if(x&&ok(x.url)){c.img=x.url;c.alt=x.alt}})}
 const TR={"Vanilla":"Vainilla","Strawberry":"Fresa","Cookies & Cream":"Galleta y crema","Birthday Cake":"Pastel de cumpleaños","Strawberry Crunch":"Fresa crujiente","Dulce de Leche":"Dulce de leche","Guava & Cheese":"Guayaba y queso","Coconut":"Coco","Cookie Butter":"Cookie butter","Tres Leches-inspired":"Inspirado en tres leches","Flancocho-inspired":"Inspirado en flancocho","Tembleque-inspired":"Inspirado en tembleque","Biscocho-inspired":"Inspirado en biscocho","Vanilla Bean":"Vainilla en vaina","Strawberry Shortcake":"Shortcake de fresa","Banana Pudding":"Pudín de banana","Vanilla Cake & Cream":"Bizcocho de vainilla y crema","Cheesecake Cup":"Vasito de cheesecake","Biscoff Cookie Butter":"Biscoff cookie butter","Oreo Cheesecake":"Cheesecake de Oreo","Caramel Crunch":"Caramelo crujiente","Guava Cheesecake":"Cheesecake de guayaba","Coconut Cream":"Crema de coco","Guava":"Guayaba","Traditional Vanilla":"Vainilla tradicional","Cheese":"Queso","Coffee":"Café","Traditional Coconut":"Coco tradicional","Rotating specialty flavors":"Sabores especiales rotativos","Classic Milk Chocolate":"Chocolate con leche clásico","White Chocolate Elegance":"Elegancia de chocolate blanco","Coconut Dream":"Sueño de coco","Pink Celebration":"Celebración rosa","Nutty Chocolate":"Chocolate con nueces","Individual pop":"Pop individual","Individual":"Individual","Assorted box":"Caja surtida","Classic":"Clásico","Regular":"Regular","Large":"Grande","Small":"Pequeño","Medium":"Mediano","Family-size":"Tamaño familiar","Party-size":"Tamaño fiesta","Cups":"Vasitos","Slices":"Porciones","Whole cakes":"Pasteles enteros","Individual cup":"Vasito individual","Single-layer":"Una capa","Two-layer":"Dos capas","Two layers":"Dos capas","Three layers":"Tres capas","Round":"Redondo","Heart":"Corazón","Square":"Cuadrado","Rectangle":"Rectángulo","Caramel":"Caramelo","Whipped cream":"Crema batida","Fruit":"Fruta","Buttercream":"Buttercream","Non-alcoholic":"Sin alcohol","Alcoholic (pending review)":"Con alcohol (en revisión)","Preset assortment":"Surtido predeterminado","Customer-selected assortment":"Surtido elegido por el cliente","Holiday collection":"Colección navideña","Gift option":"Opción de regalo","Flavors":"Sabores","Format":"Formato","Boxes":"Cajas","Layers":"Capas","Shapes":"Formas","Toppings":"Toppings","Finish":"Acabado","Cake flavors":"Sabores de bizcocho","Flan flavors":"Sabores de flan","Versions":"Versiones","Varieties":"Variedades","Choices":"Opciones"};
 Object.assign(TR,{"Milk chocolate":"Chocolate con leche","White chocolate":"Chocolate blanco","Dark chocolate":"Chocolate oscuro","Pink coating":"Cobertura rosa","Coatings":"Coberturas","Basic decorations":"Decoraciones básicas","Sprinkles":"Sprinkles","Drizzle":"Chorreado","Crushed cookies":"Galletas trituradas","Edible pearls":"Perlas comestibles","Gold accents":"Detalles dorados","Colored sugar":"Azúcar de colores","Coconut flakes":"Hojuelas de coco","Freeze-dried strawberry pieces":"Trozos de fresa liofilizada","Premium decorations":"Decoraciones premium","Ribbon/gift presentation":"Presentación con lazo/regalo","Upgrades":"Mejoras","Frostings":"Betunes","Vanilla buttercream":"Buttercream de vainilla","Chocolate buttercream":"Buttercream de chocolate","Cream cheese":"Queso crema","Whipped":"Crema batida","Rotating specialty":"Especiales rotativos","Mini quantities":"Cantidades de minis","Fillings":"Rellenos","Chocolate ganache":"Ganache de chocolate","Fruit fillings":"Rellenos de fruta","Rotating specialty options":"Opciones especiales rotativas","Styles":"Estilos","Simple frosting and sprinkles":"Betún sencillo con sprinkles","Elegant vintage piping":"Piping vintage elegante","Minimalist/modern":"Minimalista/moderno","Custom":"Personalizado","Classic/elegant":"Clásico/elegante","Vintage/Lambeth":"Vintage/Lambeth","Modern/minimal":"Moderno/minimalista","Themed":"Temático","Other custom":"Otros diseños personalizados","Colors":"Colores","Pastel":"Pastel","Neutral":"Neutro","Bold":"Intenso","Extra decorations":"Decoraciones extra","Custom message/name plaque":"Mensaje personalizado/placa con nombre","Additional layers":"Capas adicionales","Custom toppers":"Toppers personalizados","Custom messages":"Mensajes personalizados","Extra caramel":"Caramelo extra","Extra milk mixture":"Mezcla de leches extra","Extra whipped cream":"Más crema batida","Premium toppings":"Toppings premium","Signature styles":"Estilos signature","Chocolate drizzle":"Chorreado de chocolate","Strawberry crunch":"Fresa crujiente","Oreo and crushed cookies":"Oreo y galletas trituradas","Edible gold":"Oro comestible","Pearls":"Perlas","Nuts":"Nueces","Biscoff":"Biscoff","Seasonal collections":"Colecciones de temporada","Valentine's Day":"Día de San Valentín","Mother's Day":"Día de las Madres","Christmas":"Navidad","Birthdays":"Cumpleaños","Father's Day":"Día de los Padres","Topping":"Topping","Cinnamon":"Canela","Standard assorted box":"Caja surtida estándar","Mini dessert box":"Caja de postres mini","Large dessert box":"Caja de postres grande","Themed box":"Caja temática","Custom format":"Formato personalizado","Formats":"Formatos","Gift upgrade":"Mejora de regalo","Medium (6 inch)":"Mediano (6 pulgadas)","Mini":"Mini","Gourmet":"Gourmet","Brownie Overload":"Brownie Overload","Funfetti":"Funfetti"});
-const tr=s=>lang!=="es"?s:(TR[s]||s.replace(/^Box of (\d+)$/,"Caja de $1").replace(/^(\d+) inch$/,"$1 pulgadas").replace(/^(\d+) oz$/,"$1 oz"));
+const TRO={};
+const trEs=s=>TRO[s]||TR[s]||s.replace(/^Box of (\d+)$/,"Caja de $1").replace(/^(\d+) inch$/,"$1 pulgadas").replace(/^(\d+) oz$/,"$1 oz");
+const tr=s=>lang!=="es"?s:trEs(s);
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const hay=p=>norm([...p.n,...p.d,...C.find(c=>c.id===p.c).n,...p.g.flatMap(g=>g[1].flatMap(x=>[x,TR[x]||x]))].join(" "));
+const hay=p=>norm([...p.n,...p.d,...C.find(c=>c.id===p.c).n,...p.g.flatMap(g=>g[1].flatMap(x=>[x,TR[x]||x])),...(p.cg||[]).flatMap(g=>(g.c||[]).flatMap(c=>c.n||[]))].join(" "));
 const col=id=>C.find(c=>c.id===id),ci=id=>C.findIndex(c=>c.id===id);
 const pmem=id=>P.find(p=>p.id===id);
 
@@ -254,10 +268,73 @@ function menu(){return `<section class="sec"><div class="w">${head(_("The Menu",
 function grid(){const q=norm(Q.trim()),l=P.filter(p=>!q||hay(p).includes(q));return l.map(card).join("")||`<p>${_("No desserts match your search.","Ningún postre coincide con tu búsqueda.")}</p>`}
 let Q="";
 function coll(id){const c=col(id);if(!c)return nf();return `<section class="sec"><div class="w">${head(esc(L(c.n)),esc(L(c.d)))}<div class="chips"><a href="#/menu">${_("All","Todo")}</a>${C.map(x=>`<a href="#/c/${x.id}" class="${x.id===id?"on":""}">${esc(L(x.n))}</a>`).join("")}</div><div class="g">${P.filter(p=>p.c===id).map(card).join("")}</div></div></section>`}
-function prod(id){const p=pmem(id);if(!p)return nf();const rel=P.filter(x=>x.c===p.c&&x.id!==p.id).slice(0,3),pm=p.pm||[];
+/* ===== One option model for every product =====
+ The product page, the price estimate, the order form and the dashboard all read the same list of groups.
+ Products saved in the dashboard (options.cg) use it as saved. Built-in products that have not been saved
+ there yet are converted from the built-in menu data above (g, pm, mix), so old and new items look and behave alike.
+ Choice flags: p = surcharge in cents, pm = premium (pink button), q = needs a custom quote.
+ Group flags: mx = split the quantity ordered across choices, mb = mix inside each box. */
+const QLEG=/^(custom|custom format|other custom)$/i; /* design choices that the menu notes say are quoted individually */
+function legacyView(p){const pm=p.pm||[],out=[];
+ if(p.id==="dessert-boxes")out.push({n:["Choose desserts for your box","Elige los postres de tu caja"],t:"multi",mb:true,c:P.filter(x=>x.id!==p.id).map(x=>({n:[x.n[0],x.n[1]],p:0}))});
+ p.g.forEach((g,i)=>{const mb=!!isMixFirst(p)&&i===0;out.push({n:[g[0],trEs(g[0])],t:mb?"multi":"single",mb:mb,c:g[1].map(x=>{const c={n:[x,trEs(x)],p:0};if(pm.includes(x))c.pm=1;if(/^(Styles|Formats)$/.test(g[0])&&QLEG.test(x))c.q=1;return c})})});
+ return out}
+const isTxt=g=>["text","textarea","number"].includes(g.t);
+const viewGroups=p=>(p.dm?cgOn(p):legacyView(p)).map(g=>({...g,c:cgCh(g)})).filter(g=>isTxt(g)||g.c.length);
+let PG={id:"",s:"",q:1,sel:{},mix:{},txt:{}};
+const pgReset=id=>{if(PG.id!==id)PG={id,s:"",q:1,sel:{},mix:{},txt:{}}};
+function ruleTxt(g){const t=g.t||"single",[mn,mx]=cgLim(g);if(isTxt(g))return"";
+ if(g.mx)return _("Quantities must add up to the quantity you order.","Las cantidades deben sumar la cantidad que pidas.");
+ if(g.mb)return(g.req?"":_("Optional. ","Opcional. "))+_("Counts in each box must add up to the box size.","Las cantidades de cada caja deben sumar el tamaño de la caja.");
+ if(t==="single"||t==="dropdown")return g.req?_("Choose one.","Elige una."):_("Choose one (optional).","Elige una (opcional).");
+ const o=mn?"":_("Optional. ","Opcional. ");
+ return o+(mx>=99?(mn>0?_(`Choose at least ${mn}.`,`Elige al menos ${mn}.`):_("Choose any number.","Elige las que quieras.")):mn===mx?_(`Choose ${mx}.`,`Elige ${mx}.`):_(`Choose ${mn} to ${mx}.`,`Elige de ${mn} a ${mx}.`))}
+const premTxt=c=>c.pm?`<span class="vh"> (${_("premium","premium")})</span>`:"";
+function cfgHtml(p){const vg=viewGroups(p);
+ const sz=p.s.length?`<fieldset class="og2"><legend>${_("Size","Tamaño")} *</legend><div class="opts">${p.s.map(x=>`<button type="button" class="opt" data-k="s" data-v="${esc(x)}" aria-pressed="${PG.s===x}">${esc(tr(x))}</button>`).join("")}</div></fieldset>`:"";
+ const qty=`<div class="fld" style="max-width:200px"><label for="pq">${vg.some(g=>g.mb)?_("Number of boxes or portions","Número de cajas o porciones"):_("Quantity","Cantidad")}</label><input id="pq" type="number" min="1" max="99" value="${esc(PG.q)}"></div>`;
+ return sz+qty+vg.map((g,gi)=>{const t=g.t||"single",lb=esc(L(g.n)),rule=ruleTxt(g);let b;
+  if(t==="text")b=`<input data-k="t" data-g="${gi}" maxlength="200" value="${esc(PG.txt[gi]||"")}" aria-label="${lb}">`;
+  else if(t==="textarea")b=`<textarea data-k="t" data-g="${gi}" maxlength="500" aria-label="${lb}">${esc(PG.txt[gi]||"")}</textarea>`;
+  else if(t==="number")b=`<input type="number" step="any" data-k="t" data-g="${gi}"${g.vmin!=null?` min="${+g.vmin}"`:""}${g.vmax!=null?` max="${+g.vmax}"`:""} value="${esc(PG.txt[gi]||"")}" aria-label="${lb}">`;
+  else if(g.mx||g.mb)b=`<div class="opts">${g.c.map((c,ci)=>`<label class="optn${c.pm?" pm":""}${((PG.mix[gi]||{})[ci]|0)>0?" on":""}"><span>${esc(L(c.n))+pl(c)}${premTxt(c)}</span><input type="number" min="0" max="99" value="${(PG.mix[gi]||{})[ci]||0}" data-k="m" data-g="${gi}" data-c="${ci}" aria-label="${esc(L(c.n))}"></label>`).join("")}</div>`;
+  else b=`<div class="opts">${g.c.map((c,ci)=>`<button type="button" class="opt${c.pm?" pm":""}" data-k="c" data-g="${gi}" data-c="${ci}" aria-pressed="${(PG.sel[gi]||[]).includes(ci)}">${esc(L(c.n))+pl(c)}${premTxt(c)}</button>`).join("")}</div>`;
+  return `<fieldset class="og2"><legend>${lb}${g.req?" *":""}</legend>${g.d?`<p class="sm">${esc(L(g.d))}</p>`:""}${rule?`<p class="sm">${rule}</p>`:""}${b}<p class="sm gmsg" id="gm${gi}" role="alert"></p></fieldset>`}).join("")}
+/* Estimate: base price of the chosen size x quantity + choice surcharges (same rule as the order form: per item, or per piece in a mixed group). */
+function estimateFor(p,S){const vg=viewGroups(p),q=Math.min(99,Math.max(1,parseInt(S.q)||1)),r={q,size:p.s.length?S.s:"Standard",unit:null,extra:0,items:[],quote:[],free:[],missing:[],needSize:p.s.length>0&&!S.s,total:null};
+ if(DBS.ready&&!r.needSize){r.unit=priceOf(p.id,r.size);if(r.unit==null)r.quote.push(_("This size is priced by custom quote.","Este tamaño se cotiza de forma personalizada."))}
+ vg.forEach((g,gi)=>{if(isTxt(g)){if(g.req&&!String(S.txt[gi]||"").trim())r.missing.push(L(g.n));return}
+  const [mn]=cgLim(g);let cnt=0;
+  const add=(c,k)=>{const a=cgP(c)*k;if(a){r.extra+=a;r.items.push({l:L(c.n),pm:!!c.pm,a,k})}else if(c.pm)r.free.push(L(c.n));if(c.q)r.quote.push(_(`${L(c.n)} needs a custom quote.`,`${L(c.n)} requiere cotización personalizada.`))};
+  if(g.mx||g.mb){const m=S.mix[gi]||{};g.c.forEach((c,ci)=>{const k=Math.max(0,Math.min(99,parseInt(m[ci])||0));if(!k)return;cnt+=k;add(c,g.mb?k*q:k)});if(g.req&&!cnt)r.missing.push(L(g.n))}
+  else{(S.sel[gi]||[]).forEach(ci=>{const c=g.c[ci];if(!c)return;cnt++;add(c,q)});if(cnt<mn)r.missing.push(L(g.n))}});
+ if(DBS.ready&&!r.needSize&&!r.quote.length)r.total=r.unit*q+r.extra;
+ return r}
+function estInner(p){const r=estimateFor(p,PG);let b;
+ if(!DBS.ready)b=`<p class="est-a est-q">${_("Pricing to be announced","Precios por anunciar")}</p>`;
+ else if(r.needSize)b=`<p class="sm" style="margin:0">${_("Choose a size to see your estimate.","Elige un tamaño para ver tu estimado.")}</p>`;
+ else if(r.quote.length)b=`<p class="est-a est-q">${_("Custom quote required","Requiere cotización personalizada")}</p><ul>${r.quote.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ else b=`<p class="est-a">${money(r.total)}</p><ul><li>${r.q} × ${esc(L(p.n))}${p.s.length?`, ${esc(tr(r.size))}`:""}: ${money(r.unit*r.q)}</li>${r.items.map(i=>`<li>${esc(i.l)}${i.pm?` (${_("premium","premium")})`:""}: +${money(i.a)}${i.k>1?` (${i.k} × ${money(i.a/i.k)})`:""}</li>`).join("")}</ul>`;
+ return `<span class="lab">${_("Estimated Price","Precio estimado")}</span>${b}${r.free.length?`<p class="sm">${_("Premium selections may carry an additional charge, confirmed by Maison Dulce: ","Las selecciones premium pueden tener un cargo adicional, que confirma Maison Dulce: ")}${esc(r.free.join(", "))}.</p>`:""}${r.missing.length?`<p class="sm">${_("Still to choose: ","Falta elegir: ")}${esc(r.missing.join(", "))}</p>`:""}<p class="sm">${_("This is an estimate only. Final pricing is confirmed by Maison Dulce after review. Nothing is charged now.","Es solo un estimado. Maison Dulce confirma el precio final tras la revisión. No se cobra nada ahora.")}</p>`}
+function cfgSync(){const p=pmem(PG.id),c=$("#cfg");if(!p||!c)return;
+ c.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==="s"?PG.s===b.dataset.v:(PG.sel[+b.dataset.g]||[]).includes(+b.dataset.c)));
+ c.querySelectorAll(".optn input").forEach(i=>i.closest(".optn").classList.toggle("on",(parseInt(i.value)||0)>0));
+ const e=$("#est");if(e)e.innerHTML=estInner(p)}
+function cfgPick(b){const p=pmem(PG.id);if(!p)return;const k=b.dataset.k;
+ if(k==="s")PG.s=b.dataset.v;
+ else if(k==="c"){const gi=+b.dataset.g,ci=+b.dataset.c,g=viewGroups(p)[gi];if(!g)return;const t=g.t||"single",[,mx]=cgLim(g),msg=$("#gm"+gi);let s=(PG.sel[gi]||[]).slice();const at=s.indexOf(ci);if(msg)msg.textContent="";
+  if(t==="single"||t==="dropdown")s=at>=0?(g.req?s:[]):[ci];
+  else if(at>=0)s.splice(at,1);
+  else{if(s.length>=mx){if(msg)msg.textContent=_(`You can choose up to ${mx}.`,`Puedes elegir hasta ${mx}.`);return}s.push(ci)}
+  PG.sel[gi]=s}
+ cfgSync()}
+function cfgInput(t){const p=pmem(PG.id);if(!p)return;
+ if(t.id==="pq")PG.q=t.value;else if(t.dataset.k==="m"){const gi=t.dataset.g;(PG.mix[gi]=PG.mix[gi]||{})[t.dataset.c]=t.value}else if(t.dataset.k==="t")PG.txt[t.dataset.g]=t.value;
+ cfgSync()}
+
+function prod(id){const p=pmem(id);if(!p)return nf();pgReset(id);const rel=P.filter(x=>x.c===p.c&&x.id!==p.id).slice(0,3);
 return `<section class="sec"><div class="w"><p class="crumb"><a href="#/menu">${_("Menu","Menú")}</a> / <a href="#/c/${p.c}">${esc(L(col(p.c).n))}</a></p><div class="pg" style="margin-top:20px"><div class="pim" style="position:relative">${heart(p.id)}<div class="im">${im(p.img,L(p.n),ci(p.c),L(p.n))}</div></div><div><h1>${esc(L(p.n))}</h1><p>${esc(L(p.d))}</p><div class="av" style="margin-top:14px">${_("Status","Estado")}: ${stLabel(p)} · ${cardPrice(p)}</div>${dis()}${priceTable(p)}
-<div class="info" style="margin-top:20px"><p><b>${_("Sizes","Tamaños")}</b></p><div>${p.s.map(x=>`<span class="ch">${esc(tr(x))}</span>`).join("")}</div>${p.g.map(g=>`<p style="margin-top:10px"><b>${esc(tr(g[0]))}</b></p><div>${g[1].map(x=>`<span class="ch ${pm.includes(x)?"pm":""}">${esc(tr(x))}</span>`).join("")}</div>`).join("")}
-${pm.length?`<p class="sm">${_("Highlighted flavors are premium and may carry an additional charge, to be announced.","Los sabores resaltados son premium y pueden tener un cargo adicional, por anunciar.")}</p>`:""}${p.nt.map(n=>`<p>${esc(L(n))}</p>`).join("")}</div>
+<div class="info" style="margin-top:20px"><div id="cfg">${cfgHtml(p)}</div>${viewGroups(p).some(g=>g.c.some(c=>c.pm))?`<p class="sm">${_("Pink buttons are premium selections and may carry an additional charge. White buttons are standard.","Los botones rosados son selecciones premium y pueden tener un cargo adicional. Los botones blancos son estándar.")}</p>`:""}</div><div class="est" id="est" role="status" aria-live="polite">${estInner(p)}</div><div class="info">${p.nt.map(n=>`<p>${esc(L(n))}</p>`).join("")}</div>
 <div class="info"><p><b>${_("Allergen information","Información de alérgenos")}:</b> ${_("To be provided before ordering opens","Se publicará antes de abrir los pedidos")}</p><p><b>${_("Storage","Conservación")}:</b> ${_("To be provided before ordering opens","Se publicará antes de abrir los pedidos")}</p><p class="sm">${_("Prepared with shared equipment; cross-contact with allergens may occur.","Preparado con equipo compartido; puede ocurrir contacto cruzado con alérgenos.")}</p></div><div class="bt">${prodCta(p)}</div></div></div>
 ${rel.length?`<h2 style="margin-top:80px">${_("You may also like","También te puede gustar")}</h2><div class="g">${rel.map(card).join("")}</div>`:""}</div></section>`}
 
@@ -300,14 +377,16 @@ async function loadBackend(){
   if(q.some(x=>x.error))throw new Error("load");
   const [cs,ps,pr,bd,se]=q.map(x=>x.data||[]);
   if(cs.length){const ids=new Set(cs.map(c=>c.id));cs.forEach((r,i)=>{let c=C.find(x=>x.id===r.id);if(!c){c={id:r.id,h:C.length%4,n:[r.name_en,r.name_es],d:[r.desc_en||"",r.desc_es||r.desc_en||""]};C.push(c)}else{c.n=[r.name_en||c.n[0],r.name_es||c.n[1]];if(r.desc_en)c.d=[r.desc_en,r.desc_es||r.desc_en]}c._o=i});for(let i=C.length-1;i>=0;i--)if(!ids.has(C[i].id))C.splice(i,1);C.sort((a,b)=>a._o-b._o)}
-  {const ids=new Set(ps.map(r=>r.id));ps.forEach((r,i)=>{(((r.options||{}).cg)||[]).forEach(g=>[g,...(g.c||[])].forEach(x=>{if(x&&Array.isArray(x.n)&&typeof x.n[0]==="string"&&typeof x.n[1]==="string"&&!TR[x.n[0]])TR[x.n[0]]=x.n[1]}));const o0=r.options&&r.options.tr;if(o0&&typeof o0==="object")for(const e in o0)if(typeof o0[e]==="string"&&o0[e].length<=80&&!TR[e])TR[e]=o0[e];let p=pmem(r.id);if(!p){const o=r.options||{};p={id:r.id,c:r.collection_id,n:[r.name_en||r.id,r.name_es||r.name_en||r.id],d:[r.desc_en||"",r.desc_es||r.desc_en||""],g:o.g||[],s:o.s||[],nt:o.nt||[],cg:Array.isArray(o.cg)?o.cg.filter(g=>g&&Array.isArray(g.n)&&typeof g.n[0]==="string"):[]};P.push(p)}else{p.c=r.collection_id;if(r.name_en)p.n=[r.name_en,r.name_es||r.name_en];if(r.desc_en)p.d=[r.desc_en,r.desc_es||r.desc_en]}p.status=r.status;p.ft=r.featured?1:0;if(r.image_url)p.img=r.image_url;p._o=i});for(let i=P.length-1;i>=0;i--)if(!ids.has(P[i].id))P.splice(i,1);P.sort((a,b)=>a._o-b._o)}
+  {const vis=ps.filter(r=>r.active!==false&&!(r.options&&r.options.archived===true)),ids=new Set(vis.map(r=>r.id));vis.forEach((r,i)=>{(((r.options||{}).cg)||[]).forEach(g=>[g,...(g.c||[])].forEach(x=>{if(x&&Array.isArray(x.n)&&typeof x.n[0]==="string"&&typeof x.n[1]==="string"&&!TR[x.n[0]])TR[x.n[0]]=x.n[1]}));const o0=r.options&&r.options.tr;if(o0&&typeof o0==="object")for(const e in o0)if(typeof o0[e]==="string"&&o0[e].length<=80&&o0[e]){TRO[e]=o0[e];if(!TR[e])TR[e]=o0[e]}let p=pmem(r.id);if(!p){const o=r.options||{};p={id:r.id,c:r.collection_id,n:[r.name_en||r.id,r.name_es||r.name_en||r.id],d:[r.desc_en||"",r.desc_es||r.desc_en||""],g:o.g||[],s:o.s||[],nt:o.nt||[],cg:Array.isArray(o.cg)?o.cg.filter(g=>g&&Array.isArray(g.n)&&typeof g.n[0]==="string"):[]};P.push(p)}else{p.c=r.collection_id;if(r.name_en)p.n=[r.name_en,r.name_es||r.name_en];if(r.desc_en)p.d=[r.desc_en,r.desc_es||r.desc_en]}
+  {const o=r.options||{},cg=Array.isArray(o.cg)?o.cg.filter(g=>g&&Array.isArray(g.n)&&typeof g.n[0]==="string"):null;if(cg&&(cg.length||!(Array.isArray(o.g)&&o.g.length))){p.dm=1;p.cg=cg;p.s=Array.isArray(o.s)?o.s:[];p.nt=Array.isArray(o.nt)?o.nt:[];p.g=[];p.pm=[];p.mix=0}}
+  p.status=r.status;p.ft=r.featured?1:0;if(r.image_url)p.img=r.image_url;p._o=i});for(let i=P.length-1;i>=0;i--)if(!ids.has(P[i].id))P.splice(i,1);P.sort((a,b)=>a._o-b._o)}
   pr.forEach(r=>{DBS.prices[r.product_id+"|"+r.size]=r.price_cents});
   DBS.blocked=bd.map(x=>x.day);se.forEach(r=>{DBS.s[r.key]=r.value});DBS.open=DBS.s.ordering_open===true;DBS.ready=true;
   OI=OI.filter(x=>pmem(x.id));saveCart();
   /* hidden collections and their items leave every listing (also for a signed-in admin); Isla is kept */
   cs.forEach(r=>{if(r.active===false&&r.id!=="isla"){const i=ci(r.id);if(i>=0)C.splice(i,1)}});
   for(let i=P.length-1;i>=0;i--)if(!col(P[i].c))P.splice(i,1);
-  OI=OI.filter(x=>pmem(x.id));saveCart();applySite();layout();
+  OI=OI.filter(x=>pmem(x.id));saveCart();PG={id:"",s:"",q:1,sel:{},mix:{},txt:{}};applySite();layout();
   if(!/^#\/order/.test(location.hash)||!OI.length)route(true);else layout();
  }catch(e){DBS.ready=false;console.warn("Maison Dulce: could not reach the backend; the site stays in preview mode.")}
 }
@@ -329,25 +408,29 @@ TR.Standard="Estándar";
 const cgOn=p=>(p.cg||[]).filter(g=>g.on!==false),cgCh=g=>(Array.isArray(g.c)?g.c:[]).filter(c=>c&&c.on!==false&&Array.isArray(c.n)),cgP=c=>Math.max(0,Math.round(+c.p)||0),pl=c=>cgP(c)?` (+${money(cgP(c))})`:"";
 const cgLim=g=>{const ch=g.t==="single"||g.t==="dropdown";return[Math.max(+g.min||0,g.req?1:0),ch?1:(+g.max>0?+g.max:99)]};
 function cgHtml(p){return cgOn(p).map((g,gi)=>{const t=g.t||"single",ch=cgCh(g),[mn,mx]=cgLim(g),id="cg"+gi;let b;
- const rule=g.mx?_("Quantities must add up to the quantity you ordered.","Las cantidades deben sumar la cantidad que pediste."):(t==="multi"||t==="checkbox")?_(`Choose ${mn} to ${mx}.`,`Elige de ${mn} a ${mx}.`):"";
+ const rule=g.mb?_("Counts in each box must add up to the box size.","Las cantidades de cada caja deben sumar el tamaño de la caja."):g.mx?_("Quantities must add up to the quantity you ordered.","Las cantidades deben sumar la cantidad que pediste."):(t==="multi"||t==="checkbox")?_(`Choose ${mn} to ${mx}.`,`Elige de ${mn} a ${mx}.`):"";
  if(t==="text")b=`<input id="${id}" maxlength="200">`;else if(t==="textarea")b=`<textarea id="${id}" maxlength="500"></textarea>`;else if(t==="number")b=`<input id="${id}" type="number" step="any"${g.vmin!=null?` min="${+g.vmin}"`:""}${g.vmax!=null?` max="${+g.vmax}"`:""}>`;
- else if(g.mx)b=ch.map((c,i)=>`<label class="mxi"><span>${esc(L(c.n))+pl(c)}</span><input type="number" min="0" max="99" value="0" data-cg="${gi}" data-i="${i}" aria-label="${esc(L(c.n))}"></label>`).join("");
+ else if(g.mx||g.mb)b=ch.map((c,i)=>`<label class="mxi"><span>${esc(L(c.n))+pl(c)}</span><input type="number" min="0" max="99" value="0" data-cg="${gi}" data-i="${i}" aria-label="${esc(L(c.n))}"></label>`).join("");
  else if(t==="dropdown")b=`<select id="${id}"><option value="">${_("No preference","Sin preferencia")}</option>${ch.map((c,i)=>`<option value="${i}">${esc(L(c.n))+pl(c)}</option>`).join("")}</select>`;
  else if(t==="multi")b=`<select id="${id}" multiple size="${Math.min(6,ch.length)}">${ch.map((c,i)=>`<option value="${i}">${esc(L(c.n))+pl(c)}</option>`).join("")}</select>`;
  else b=ch.map((c,i)=>`<label class="mxi"><input type="${t==="single"?"radio":"checkbox"}" name="${id}" value="${i}" data-cg="${gi}"><span>${esc(L(c.n))+pl(c)}</span></label>`).join("");
  return `<fieldset class="mx"><legend>${esc(L(g.n))}${g.req?" *":""}</legend>${g.d?`<p class="sm">${esc(L(g.d))}</p>`:""}${rule?`<p class="sm">${rule}</p>`:""}${b}</fieldset>`}).join("")}
-function readCG(p,q){const r={o:[],mx:[],c:{},ex:0,err:""};
+function readCG(p,q,sz){const r={o:[],mx:[],c:{},ex:0,err:"",qt:0},mbs=[];
  for(const [gi,g] of cgOn(p).entries()){const t=g.t||"single",ch=cgCh(g),nm=g.n[0],lb=L(g.n),id="#cg"+gi,[mn,mx]=cgLim(g);
   if(t==="text"||t==="textarea"||t==="number"){const v=$(id).value.trim();if(!v){if(g.req){r.err=_(`Please fill in: ${lb}.`,`Completa: ${lb}.`);return r}continue}if(t==="number"&&(!isFinite(+v)||(g.vmin!=null&&+v<+g.vmin)||(g.vmax!=null&&+v>+g.vmax))){r.err=_(`${lb} must be a number${g.vmin!=null?" from "+g.vmin:""}${g.vmax!=null?" to "+g.vmax:""}.`,`${lb} debe ser un número${g.vmin!=null?" desde "+g.vmin:""}${g.vmax!=null?" hasta "+g.vmax:""}.`);return r}r.o.push([nm,v]);r.c[nm]=v;continue}
+  if(g.mb){const s=[];document.querySelectorAll(`[data-cg="${gi}"]`).forEach(e=>{let n=parseInt(e.value)||0;if(n<0||n>99)n=0;if(n>0)s.push([ch[+e.dataset.i],n])});const n=s.reduce((a,x)=>a+x[1],0);
+   if(n===0){if(g.req){r.err=_(`${lb}: enter how many of each choice go in each box.`,`${lb}: indica cuántos de cada opción van en cada caja.`);return r}continue}
+   mbs.push([lb,n]);s.forEach(([c,k])=>{r.mx.push([c.n[0],k]);r.ex+=cgP(c)*k*q;if(c.q)r.qt=1});r.c[nm]=Object.fromEntries(s.map(([c,k])=>[c.n[0],k]));continue}
   if(g.mx){const s=[];document.querySelectorAll(`[data-cg="${gi}"]`).forEach(e=>{let n=parseInt(e.value)||0;if(n<0||n>99)n=0;if(n>0)s.push([ch[+e.dataset.i],n])});const n=s.reduce((a,x)=>a+x[1],0);
    if(n===0&&!g.req)continue;if(n!==q){r.err=_(`${lb}: your choices add up to ${n}, but you ordered ${q}.`,`${lb}: tus opciones suman ${n}, pero pediste ${q}.`);return r}
-   s.forEach(([c,k])=>{r.mx.push([c.n[0],k,nm]);r.ex+=cgP(c)*k});r.c[nm]=Object.fromEntries(s.map(([c,k])=>[c.n[0],k]));continue}
+   s.forEach(([c,k])=>{r.mx.push([c.n[0],k,nm]);r.ex+=cgP(c)*k;if(c.q)r.qt=1});r.c[nm]=Object.fromEntries(s.map(([c,k])=>[c.n[0],k]));continue}
   let ix=t==="dropdown"?($(id).value===""?[]:[+$(id).value]):t==="multi"?[...$(id).selectedOptions].map(x=>+x.value):[...document.querySelectorAll(`[data-cg="${gi}"]:checked`)].map(x=>+x.value);
   if(ix.length<mn||ix.length>mx){r.err=_(`${lb}: choose ${mn===mx?mn:mn+" to "+mx}.`,`${lb}: elige ${mn===mx?mn:mn+" a "+mx}.`);return r}
-  ix.forEach(i=>{r.o.push([nm,ch[i].n[0]]);r.ex+=cgP(ch[i])*q});r.c[nm]=ix.map(i=>ch[i].n[0])}
+  ix.forEach(i=>{r.o.push([nm,ch[i].n[0]]);r.ex+=cgP(ch[i])*q;if(ch[i].q)r.qt=1});r.c[nm]=ix.map(i=>ch[i].n[0])}
+ if(mbs.length){const t=tgt(sz||"",r.o);for(const [lb,n] of mbs)if(t&&n!==t){r.err=_(`${lb}: your choices add up to ${n}, but each box holds ${t}.`,`${lb}: tus opciones suman ${n}, pero cada caja contiene ${t}.`);return r}}
  return r}
 function cgRestore(p,x){const c=x.c||{};cgOn(p).forEach((g,gi)=>{const v=c[g.n[0]],ch=cgCh(g),id="#cg"+gi;if(v==null||(!$(id)&&!document.querySelector(`[data-cg="${gi}"]`)))return;
- if(typeof v==="string"){$(id).value=v}else if(g.mx){document.querySelectorAll(`[data-cg="${gi}"]`).forEach(e=>e.value=v[ch[+e.dataset.i].n[0]]||0)}
+ if(typeof v==="string"){$(id).value=v}else if(g.mx||g.mb){document.querySelectorAll(`[data-cg="${gi}"]`).forEach(e=>e.value=v[ch[+e.dataset.i].n[0]]||0)}
  else if(g.t==="dropdown")$(id).value=ch.findIndex(k=>k.n[0]===v[0]);else if(g.t==="multi")[...$(id).options].forEach(o=>o.selected=v.includes(ch[+o.value].n[0]));
  else document.querySelectorAll(`[data-cg="${gi}"]`).forEach(e=>e.checked=v.includes(ch[+e.value].n[0]))})}
 const mixTot=p=>{const c=[];mixList(p).forEach((x,i)=>{const n=parseInt($("#mx"+i).value)||0;if(n>0)c.push([x,n])});return c};
@@ -355,7 +438,7 @@ function mixInfo(){const p=pmem(OD);if(!p||!p.mix||!$("#mt"))return;const r=read
 function bld(){const p=pmem(OD);if(!p)return `<p class="sm">${_("Choose a dessert to see its options.","Elige un postre para ver sus opciones.")}</p>`;
 const sel=(id,l,o,ph)=>`<div class="fld"><label for="${id}">${l}</label><select id="${id}"><option value="">${ph}</option>${o.map(x=>`<option value="${esc(x)}">${esc(tr(x))}</option>`).join("")}</select></div>`;
 return `<div class="f2">${p.s.length?sel("bs",_("Size","Tamaño"),p.s,_("Choose a size","Elige un tamaño")):""}${gs(p).map((g,i)=>sel("bg"+i,tr(g[0]),g[1],_("No preference","Sin preferencia"))).join("")}<div class="fld"><label for="bq">${p.mix?_("Number of boxes or portions","Número de cajas o porciones"):_("Quantity","Cantidad")}</label><input id="bq" type="number" min="1" max="99" value="1"></div></div>${p.mix?`<fieldset class="mx"><legend>${p.id==="dessert-boxes"?_("Choose desserts for your box","Elige los postres de tu caja"):_("Mix your selection (optional)","Arma tu mezcla (opcional)")}</legend><p class="sm" id="mt"></p><div class="mxg">${mixList(p).map((x,i)=>`<label class="mxi"><span>${esc(mixLab(p,x))}</span><input type="number" min="0" max="99" value="0" id="mx${i}" data-mx aria-label="${esc(mixLab(p,x))}"></label>`).join("")}</div></fieldset>`:""}${cgHtml(p)}<div class="fld"><label for="bn">${_("Toppings, decorations and customization details","Toppings, decoraciones y detalles de personalización")}</label><textarea id="bn" maxlength="500"></textarea></div><button type="button" class="btn o sm" data-a="addi">${_("Add to request","Añadir a la solicitud")}</button><div class="note" id="bm" role="status"></div>`}
-const lineP=x=>{const u=priceOf(x.id,x.s);return u==null?null:u*x.q+(+x.ex||0)};
+const lineP=x=>{const u=priceOf(x.id,x.s);return u==null||x.qt?null:u*x.q+(+x.ex||0)};
 function sum(){if(!OI.length)return `<p class="sm">${_("Your request is empty. Add your first dessert above.","Tu solicitud está vacía. Añade tu primer postre arriba.")}</p>`;
 let tot=0,q=false;
 const rows=OI.map((x,i)=>{const p=pmem(x.id),lp=lineP(x);if(lp==null)q=true;else tot+=lp;return `<li style="margin:0;border-bottom:1px solid var(--ln);padding:10px 0"><b>${x.q} × ${esc(L(p.n))}</b>, ${esc(tr(x.s))}${DBS.ready?` · ${lp!=null?money(lp):`<i>${_("Quote required","Requiere cotización")}</i>`}`:""}${x.o.map(([k,v])=>`<br><span class="sm">${esc(tr(k))}: ${esc(tr(v))}</span>`).join("")}${x.mx.length?`<br><span class="sm">${_("Mix","Mezcla")}: ${x.mx.map(([k,n])=>`${esc(mixLab(p,k))} ×${n}`).join(", ")}</span>`:""}${x.n?`<br><span class="sm">${esc(x.n)}</span>`:""}<br><button type="button" class="rm" style="margin:6px 12px 0 0" data-a="edi" data-i="${i}">${_("Edit","Editar")}</button><button type="button" class="rm" style="margin:6px 0 0 0" data-a="rmi" data-i="${i}">${_("Remove","Quitar")}</button></li>`}).join("");
@@ -369,8 +452,8 @@ if(orderOpen()&&!orderable(p)){el.textContent=_("This dessert isn't available to
 const r=readSel(p),q=parseInt($("#bq").value);
 if(!r.s){el.textContent=_("Please choose a size.","Elige un tamaño.");return}
 if(!(q>=1&&q<=99)){el.textContent=_("Quantity must be between 1 and 99.","La cantidad debe estar entre 1 y 99.");return}
-const cg=readCG(p,q);if(cg.err){el.textContent=cg.err;return}r.o.push(...cg.o);let mx=[];if(p.mix){mx=mixTot(p);const t=tgt(r.s,r.o),n=mx.reduce((a,x)=>a+x[1],0);if(t&&n&&n!==t){el.textContent=_(`Your mix adds up to ${n}, but each box holds ${t}.`,`Tu mezcla suma ${n}, pero cada caja contiene ${t}.`);return}}
-OI.push({id:p.id,s:r.s,o:r.o,mx:mx.concat(cg.mx),q,c:cg.c,ex:cg.ex,n:$("#bn").value.trim()});$("#ob").innerHTML=bld();upd();$("#oe").innerHTML=""}
+const cg=readCG(p,q,r.s);if(cg.err){el.textContent=cg.err;return}r.o.push(...cg.o);let mx=[];if(p.mix){mx=mixTot(p);const t=tgt(r.s,r.o),n=mx.reduce((a,x)=>a+x[1],0);if(t&&n&&n!==t){el.textContent=_(`Your mix adds up to ${n}, but each box holds ${t}.`,`Tu mezcla suma ${n}, pero cada caja contiene ${t}.`);return}}
+OI.push({id:p.id,s:r.s,o:r.o,mx:mx.concat(cg.mx),q,c:cg.c,ex:cg.ex,qt:cg.qt,n:$("#bn").value.trim()});$("#ob").innerHTML=bld();upd();$("#oe").innerHTML=""}
 function editItem(i){const x=OI[i],p=x&&pmem(x.id),em=$("#bm");if(!p)return;
  try{OD=x.id;$("#od").value=OD;$("#ob").innerHTML=bld();if($("#bs"))$("#bs").value=x.s;
   gs(p).forEach((g,j)=>{const o=x.o.find(([k])=>k===g[0]);if(o&&$("#bg"+j))$("#bg"+j).value=o[1]});
@@ -505,6 +588,8 @@ if(a==="menu"){const o=$("#nav").classList.toggle("open");t.setAttribute("aria-e
 else if(a==="lang"){lang=lang==="en"?"es":"en";try{localStorage.setItem("md_lang",lang)}catch(x){}route(true)}
 else if(a==="fav"){const i=t.dataset.id,k=fav.indexOf(i);k<0?fav.push(i):fav.splice(k,1);saveFav();document.querySelectorAll(`[data-a="fav"][data-id="${i}"]`).forEach(b=>b.setAttribute("aria-pressed",fav.includes(i)));if(location.hash==="#/favorites")route(true)}});
 document.addEventListener("input",e=>{if(e.target.id==="sq"){Q=e.target.value;$("#mg").innerHTML=grid()}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#cfg .opt");if(b)cfgPick(b)});
+document.addEventListener("input",e=>{const t=e.target;if(t.closest&&t.closest("#cfg"))cfgInput(t)});
 window.addEventListener("hashchange",()=>route());
 route();loadBackend();
 </script>
