@@ -394,13 +394,14 @@ async function loadBackend(){
  if(!SB.url||!keyOk()||!window.supabase){if(SB.key&&!keyOk())console.error("Maison Dulce: the key in SB.key is not a public (anon/publishable) key. It was ignored.");return}
  try{
   sb=window.supabase.createClient(SB.url,SB.key,{auth:{persistSession:false,autoRefreshToken:false}});
+  let zz=null,hh=[],ss=[];
+  const zP=sb.from("md_delivery_zones").select("zip_code,area,fee_cents").eq("active",true).then(r=>r.error?null:r.data||[]).catch(()=>null);
+  const hP=sb.from("md_holiday_schedules").select("holiday_date,recurring,closed").then(r=>r.error?[]:r.data||[]).catch(()=>[]);
+  const sP=sb.from("md_seasonal_periods").select("starts_on,ends_on,mode").eq("active",true).then(r=>r.error?[]:r.data||[]).catch(()=>[]);
   const q=await Promise.all([sb.from("collections").select("*").order("sort_order"),sb.from("products").select("*").order("sort_order"),sb.from("product_prices").select("*"),sb.from("blocked_dates").select("day"),sb.from("settings").select("key,value")]);
   if(q.some(x=>x.error))throw new Error("load");
   const [cs,ps,pr,bd,se]=q.map(x=>x.data||[]);
-  let zz=null,hh=[],ss=[];
-  try{const zr=await sb.from("md_delivery_zones").select("zip_code,area,fee_cents").eq("active",true);if(!zr.error)zz=zr.data||[]}catch(x){}
-  try{const hr=await sb.from("md_holiday_schedules").select("holiday_date,recurring,closed");if(!hr.error)hh=hr.data||[]}catch(x){}
-  try{const sr=await sb.from("md_seasonal_periods").select("starts_on,ends_on,mode").eq("active",true);if(!sr.error)ss=sr.data||[]}catch(x){}
+  zz=await zP;hh=await hP;ss=await sP;
   if(cs.length){const ids=new Set(cs.map(c=>c.id));cs.forEach((r,i)=>{let c=C.find(x=>x.id===r.id);if(!c){c={id:r.id,h:C.length%4,n:[r.name_en,r.name_es],d:[r.desc_en||"",r.desc_es||r.desc_en||""]};C.push(c)}else{c.n=[r.name_en||c.n[0],r.name_es||c.n[1]];if(r.desc_en)c.d=[r.desc_en,r.desc_es||r.desc_en]}c._o=i});for(let i=C.length-1;i>=0;i--)if(!ids.has(C[i].id))C.splice(i,1);C.sort((a,b)=>a._o-b._o)}
   {const vis=ps.filter(r=>r.active!==false&&!(r.options&&r.options.archived===true)),ids=new Set(vis.map(r=>r.id));vis.forEach((r,i)=>{(((r.options||{}).cg)||[]).forEach(g=>[g,...(g.c||[])].forEach(x=>{if(x&&Array.isArray(x.n)&&typeof x.n[0]==="string"&&typeof x.n[1]==="string"&&!TR[x.n[0]])TR[x.n[0]]=x.n[1]}));const o0=r.options&&r.options.tr;if(o0&&typeof o0==="object")for(const e in o0)if(typeof o0[e]==="string"&&o0[e].length<=80&&o0[e]){TRO[e]=o0[e];if(!TR[e])TR[e]=o0[e]}let p=pmem(r.id);if(!p){const o=r.options||{};p={id:r.id,c:r.collection_id,n:[r.name_en||r.id,r.name_es||r.name_en||r.id],d:[r.desc_en||"",r.desc_es||r.desc_en||""],g:o.g||[],s:o.s||[],nt:o.nt||[],cg:Array.isArray(o.cg)?o.cg.filter(g=>g&&Array.isArray(g.n)&&typeof g.n[0]==="string"):[]};P.push(p)}else{p.c=r.collection_id;if(r.name_en)p.n=[r.name_en,r.name_es||r.name_en];if(r.desc_en)p.d=[r.desc_en,r.desc_es||r.desc_en]}
   {const o=r.options||{},cg=Array.isArray(o.cg)?o.cg.filter(g=>g&&Array.isArray(g.n)&&typeof g.n[0]==="string"):null;if(cg&&(cg.length||!(Array.isArray(o.g)&&o.g.length))){p.dm=1;p.cg=cg;p.s=Array.isArray(o.s)?o.s:[];p.nt=Array.isArray(o.nt)?o.nt:[];p.g=[];p.pm=[];p.mix=0}}
