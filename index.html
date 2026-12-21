@@ -159,6 +159,38 @@ details{border-bottom:1px solid var(--ln);padding:18px 0}summary{cursor:pointer;
 .loycheck span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--ln);border-radius:99px;background:var(--wh);font:500 .62rem var(--f4);letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:860px){.loygrid{grid-template-columns:1fr}}
 @media(max-width:640px){.loyphysical{padding:20px 18px;background:repeating-linear-gradient(90deg,#E8C9CE 0 16px,#FBF2E8 16px 32px)}.loypaper{padding:20px 10px 16px}.loytitle{letter-spacing:.01em}.loycard-stamps{gap:14px 8px;margin:18px auto 16px}.loycard-stamp .loycheck{width:18px;height:18px;font-size:.6rem;top:-5px;right:-4px}.loycard{padding:20px}.loystats{gap:8px}.loystat{padding:10px 6px}}
+/* ---- Header spacing and Rewards account entry ---- */
+.ann{padding:12px 20px;line-height:1.6;letter-spacing:.13em}
+.hd{--hdh:86px}
+.hb{height:var(--hdh);gap:16px}
+.logo{display:flex;align-items:center;flex:0 0 auto;padding:8px 4px 8px 0}
+.logo svg{height:24px}
+.nav{display:flex;align-items:center;gap:17px;margin-left:auto}
+.nav a{padding:10px 0;line-height:1.25;white-space:nowrap}
+.hact{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.hb>.logo{order:0}
+.hb>.nav{order:2;margin-left:auto}
+.hb>.hrew{order:3;flex:0 0 auto}
+.hb>.hact{order:4}
+.hb>.hrew.hrew-left{order:1}
+.hrew-hide-d{display:none!important}
+@media(max-width:1180px){
+ .bg{display:grid}
+ .hb{height:auto;min-height:72px;flex-wrap:wrap;gap:10px 12px;padding-top:10px;padding-bottom:12px}
+ .logo{padding:4px 0}
+ .logo svg{height:22px}
+ .hb>.hact{order:2;margin-left:auto;gap:2px}
+ .hb>.hrew{order:3;flex:0 0 100%;justify-content:center;text-align:center;white-space:normal}
+ .hrew-hide-d{display:inline-flex!important}
+ .hrew-hide-m{display:none!important}
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--iv);flex-direction:column;align-items:stretch;gap:0;margin-left:0;padding:10px 22px 22px;border-bottom:1px solid var(--ln);max-height:calc(100vh - 130px);overflow-y:auto}
+ .nav.open{display:flex}
+ .nav a{padding:15px 0;border-bottom:1px solid var(--ln);font-size:.8rem}
+}
+@media(max-width:600px){
+ .ann{padding:10px 14px;font-size:.64rem;letter-spacing:.1em;line-height:1.65}
+ .logo svg{height:20px}
+}
 </style>
 <link rel="stylesheet" href="rewards-page.css">
 <script src="rewards-page.js"></script>
@@ -169,7 +201,8 @@ details{border-bottom:1px solid var(--ln);padding:18px 0}summary{cursor:pointer;
 <header class="hd"><div class="w hb">
 <a class="logo" href="#/" id="logo" aria-label="Home"></a>
 <nav class="nav" id="nav" aria-label="Main"></nav>
-<div style="display:flex">
+<a class="hrew" href="#/rewards" id="hrew"></a>
+<div class="hact">
 <button class="ic" data-a="lang" id="lgb" style="font:600 .72rem var(--f4);letter-spacing:.1em"></button><a class="ic" href="#/favorites" id="fvl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span class="cnt" id="cnt"></span></a>
 <button class="ic bg" data-a="menu" aria-label="Open menu" aria-expanded="false" id="bgr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></div></header>
@@ -193,6 +226,9 @@ const B={
    Paste ONLY the public "anon" or "publishable" key into key. NEVER paste a "service_role" or "secret" key here:
    this file is public on GitHub. The page refuses to use a secret key. */
 const SB={url:"https://utgxewulspzvxkpxjdcf.supabase.co",key:"sb_publishable_lbpX6urSgGB3AQaN_LYRWg_M6MnvLEd"};
+/* Admin-only safe preview mode. It reads no live settings and writes nothing. */
+const LOY_SITE_PREVIEW=/[?&]md_preview=1(?:&|$)/.test(location.search);
+let LOY_PREVIEW_CFG=null;
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),m=n=>"$"+(Number.isInteger(n)?n:n.toFixed(2));
 const ini=()=>B.name.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
 const SER="Cormorant Garamond,Georgia,serif";
@@ -412,7 +448,7 @@ function dateIssue(d){if(!d)return"";
  return""}
 const keyOk=()=>{const k=SB.key||"";if(!k||/^sb_secret_/.test(k))return false;try{const p=JSON.parse(atob(k.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));if(p.role&&p.role!=="anon")return false}catch(e){}return true};
 /* Separate session storage key: customer rewards sign-in must never touch the admin session. */
-const loyAuth=(SB.url&&keyOk()&&window.supabase)?window.supabase.createClient(SB.url,SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"md_loyalty_auth"}}):null;
+const loyAuth=(!LOY_SITE_PREVIEW&&SB.url&&keyOk()&&window.supabase)?window.supabase.createClient(SB.url,SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"md_loyalty_auth"}}):null;
 const API={
  submitOrder:async p=>{const r=await sb.rpc("submit_order",{p});if(r.error)throw r.error;return r.data},
  lookupOrder:async(n,e)=>{if(DBS.s.md_customer_lookup_enabled===false)throw new Error("lookup_disabled");const r=await sb.rpc("lookup_order",{p_number:n,p_email:e});if(r.error)throw r.error;return r.data},
@@ -539,16 +575,17 @@ function editItem(i){const x=OI[i],p=x&&pmem(x.id),em=$("#bm");if(!p)return;
  catch(e){console.warn("Maison Dulce: could not reopen item",e);if(em){em.className="note err";em.textContent=_("Sorry, this item could not be reopened. It is still in your request.","No se pudo reabrir este artículo. Sigue en tu solicitud.")}}}
 function order(b){if(b&&pmem(b)&&(!orderOpen()||orderable(pmem(b))))OD=b;if(OD&&orderOpen()&&!orderable(pmem(OD)))OD="";
 const f=(id,l,t="text",x="")=>`<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="${t}" ${x}></div>`,t=(id,l)=>`<div class="fld"><label for="${id}">${l}</label><textarea id="${id}" maxlength="500"></textarea></div>`;
-const open=orderOpen(),list=open?P.filter(orderable):P,photosOn=DBS.s.md_customer_photos_enabled!==false,promoOn=DBS.s.md_promotions_enabled===true,zonesOn=Array.isArray(DBS.zones)&&DBS.zones.length>0;
+const open=orderOpen(),list=open?P.filter(orderable):P,photosOn=DBS.s.md_customer_photos_enabled!==false,promoOn=DBS.s.md_promotions_enabled===true,zonesOn=Array.isArray(DBS.zones)&&DBS.zones.length>0,remCfg=((loyPageCfg()||{}).placements||{}).order_reminder||{},remPos=remCfg.position||"before_submit",remHtml=window.MDRewards?MDRewards.orderReminderHtml(loyPageCfg(),lang):"";
 return `<section class="sec"><div class="w" style="max-width:820px">${head(_("Order Request","Solicitud de pedido"),open?_("Choose your desserts, add them to your request and send it. Every request is reviewed before it is confirmed, and nothing is charged automatically.","Elige tus postres, añádelos a tu solicitud y envíala. Cada solicitud se revisa antes de confirmarse y no se cobra nada automáticamente."):_("When ordering opens, you'll send a detailed request here. Every request is reviewed before it is confirmed, and nothing is charged automatically.","Cuando abran los pedidos, enviarás aquí una solicitud detallada. Cada solicitud se revisa antes de confirmarse y no se cobra nada automáticamente."))}<div style="margin-top:30px">${pre()}</div>
 ${open?`<div class="note">${_("Pickup location, delivery fee and payment instructions are shared by Maison Dulce after your request is reviewed. Planned payment methods: Zelle, Cash App and cash. A 25% deposit confirms your order.","Maison Dulce comparte el lugar de recogida, la tarifa de entrega y las instrucciones de pago después de revisar tu solicitud. Métodos de pago previstos: Zelle, Cash App y efectivo. Un depósito del 25 % confirma tu pedido.")}</div>`:`<div class="note"><b>${_("Preview only.","Solo vista previa.")}</b> ${_("You can build and check a complete request below, but ordering is not open, so nothing is sent. Your dessert selections and item notes are saved only in this browser; your contact details are not stored. You'll be able to follow a request on the","Puedes armar y revisar una solicitud completa, pero los pedidos no están abiertos, así que no se envía nada. Tus selecciones de postres y sus notas se guardan solo en este navegador; tus datos de contacto no se almacenan. Podrás seguir una solicitud en la página de")} <a href="#/status" style="text-decoration:underline">${_("order status page","estado del pedido")}</a>.</div>`}
 <form class="form" id="of" novalidate style="max-width:none"><h3>${_("1. Your desserts","1. Tus postres")}</h3><div class="fld"><label for="od">${_("Dessert","Postre")}</label><select id="od"><option value="">${_("Choose a dessert","Elige un postre")}</option>${list.map(p=>`<option value="${p.id}" ${p.id===OD?"selected":""}>${esc(L(p.n))}</option>`).join("")}</select></div><div id="ob">${bld()}</div><h3 style="margin-top:26px">${_("Order summary","Resumen del pedido")}</h3><div id="os">${sum()}</div>
+${remPos==="after_summary"?remHtml:""}
 <h3 style="margin-top:30px">${_("2. Your details","2. Tus datos")}</h3><div class="f2">${f("o1",_("Full name","Nombre completo"),"text",'autocomplete="name" maxlength="120"')}${f("o2",_("Email","Correo electrónico"),"email",'autocomplete="email" maxlength="200"')}${f("o12",_("Phone number","Número de teléfono"),"tel",'autocomplete="tel" maxlength="40"')}<div class="fld"><label for="o3">${_("Preferred communication method","Método de comunicación preferido")}</label><select id="o3"><option value="">${_("Choose one","Elige una")}</option><option>Email</option><option>Instagram</option><option>Facebook</option></select></div><div class="fld"><label for="o5">${_("Pickup or delivery","Recoger o entrega")}</label><select id="o5"><option value="">${_("Choose one","Elige una")}</option><option value="pickup">${_("Pickup","Recoger")}</option><option value="delivery">${_("Delivery","Entrega")}</option></select></div>${f("o4",_("Requested date","Fecha solicitada"),"date",`min="${iso(minDays())}" max="${iso(maxDays())}"`)}${f("o6",_("Requested time or window (optional)","Hora o ventana solicitada (opcional)"),"text",'maxlength="120"')}</div><p class="sm" id="dh" style="margin:-6px 0 16px">${dhint()}</p><div id="oaw" style="display:none">${f("oa",_("Delivery address (NYC)","Dirección de entrega (Nueva York)"),"text",'autocomplete="street-address" maxlength="300"')}${zonesOn?`<div class="fld"><label for="o13">${_("Delivery ZIP code","Código postal de entrega")}</label><input id="o13" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g. 10001"><p class="sm">${_("We currently deliver to these ZIP codes:","Actualmente entregamos en estos códigos postales:")} ${esc(DBS.zones.slice(0,30).map(z=>z.zip_code).join(", "))}${DBS.zones.length>30?` +${DBS.zones.length-30} ${_("more","más")}`:""}.</p></div>`:""}<p class="sm" style="margin:-6px 0 16px">${_("Delivery fee and windows are set by Maison Dulce after review. A phone number is required for delivery.","Maison Dulce define la tarifa y las ventanas de entrega tras la revisión. Se requiere un teléfono para la entrega.")}</p></div>
 ${t("o7",_("Gift message (if applicable)","Mensaje de regalo (si aplica)"))}${t("o8",_("Allergies or ingredient concerns","Alergias o inquietudes sobre ingredientes"))}<p class="sm" style="margin:-8px 0 16px">${_("Shared equipment is used and cross-contact may occur. We cannot guarantee that any product is safe for people with allergies.","Se usa equipo compartido y puede ocurrir contacto cruzado. No podemos garantizar que ningún producto sea seguro para personas con alergias.")}</p>${t("o9",_("Additional notes","Notas adicionales"))}
 ${photosOn?`<div class="fld"><label for="o10">${_("Inspiration photos (custom designs, up to 5)","Fotos de inspiración (diseños personalizados, hasta 5)")}</label><input id="o10" type="file" accept="image/*" multiple ${open?"":"disabled"}><p class="sm">${open?_("Photos are resized and stored privately. Only Maison Dulce can see them.","Las fotos se reducen de tamaño y se guardan de forma privada. Solo Maison Dulce puede verlas."):_("Photo uploads are available once ordering opens.","Podrás adjuntar fotos cuando abran los pedidos.")}</p></div>`:""}
 ${promoOn?`<div class="fld"><label for="opc">${_("Promotion code (optional)","Código de promoción (opcional)")}</label><input id="opc" maxlength="40" autocomplete="off" placeholder="${_("Enter code","Escribe el código")}"><p class="sm" id="opcm"></p></div>`:""}
 <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="hp">Website</label><input id="hp" tabindex="-1" autocomplete="off"></div>
-<div class="fld"><label><input type="checkbox" id="o11" style="width:auto;margin-right:8px">${_("I have read and agree to the","He leído y acepto las")} <a href="#/policies" style="text-decoration:underline">${_("policies","políticas")}</a></label></div><div id="oe" role="alert"></div><button class="btn" type="submit" id="osb">${open?_("Send order request","Enviar solicitud"):_("Review my request (preview)","Revisar mi solicitud (vista previa)")}</button><div id="ofr" role="status"></div></form></div></section>`}
+${remPos==="before_submit"?remHtml:""}<div class="fld"><label><input type="checkbox" id="o11" style="width:auto;margin-right:8px">${_("I have read and agree to the","He leído y acepto las")} <a href="#/policies" style="text-decoration:underline">${_("policies","políticas")}</a></label></div><div id="oe" role="alert"></div><button class="btn" type="submit" id="osb">${open?_("Send order request","Enviar solicitud"):_("Review my request (preview)","Revisar mi solicitud (vista previa)")}</button><div id="ofr" role="status"></div>${remPos==="after_submit"?remHtml:""}</form></div></section>`}
 function orderText(){const g=i=>$("#"+i).value.trim();return [`${B.name}: order request`,"",...OI.map(x=>{const p=pmem(x.id);return `- ${x.q} × ${L(p.n)}, ${tr(x.s)}${x.o.map(([k,v])=>`; ${tr(k)}: ${tr(v)}`).join("")}${x.mx.length?`; ${_("Mix","Mezcla")}: ${x.mx.map(([k,n])=>`${mixLab(p,k)} ×${n}`).join(", ")}`:""}${x.n?`; ${x.n}`:""}`}),"",`${g("o1")} <${g("o2")}> ${g("o12")}`,`${$("#o3").value} · ${$("#o5").value} · ${g("o4")} ${g("o6")}`,g("oa"),`Gift: ${g("o7")}`,`Allergies: ${g("o8")}`,`Notes: ${g("o9")}`].join("\n")}
 async function shrink(file){const bmp=await createImageBitmap(file);const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(bmp.width*sc));c.height=Math.max(1,Math.round(bmp.height*sc));c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("blob")),"image/jpeg",.82))}
 function oerr(m){m=String((m&&m.message)||m||"");
@@ -819,7 +856,7 @@ function loyaltyWire(){const root=$("#loy");if(root)loyaltyLoad()}
 
 /* ---- Maison Dulce Rewards: admin-managed page rendering (additive) ---- */
 const LOY_AUTH={email:"",sent:false,msg:"",err:false};
-function loyPageCfg(){let raw=DBS&&DBS.s?DBS.s.md_rewards_page_published:null;return window.MDRewards?MDRewards.mergeConfig(raw||{}):null}
+function loyPageCfg(){if(LOY_PREVIEW_CFG&&window.MDRewards)return MDRewards.mergeConfig(LOY_PREVIEW_CFG);let raw=DBS&&DBS.s?DBS.s.md_rewards_page_published:null;return window.MDRewards?MDRewards.mergeConfig(raw||{}):null}
 function loyRender(root,d,flash){
  if(!root)return;
  if(!window.MDRewards){root.innerHTML=`<div class="note err" role="alert">${esc(_("The rewards page files are missing. Upload rewards-page.css and rewards-page.js.","Faltan los archivos de la página de recompensas. Sube rewards-page.css y rewards-page.js."))}</div>`;return}
@@ -879,19 +916,25 @@ async function loyaltyLoadNew(){
   const {data,error}=await loyAuth.auth.getSession();if(error)throw error;
   if(!data.session){loyRender(root,null);return}
   const r=await loyAuth.rpc("md_loyalty_dashboard");if(r.error)throw r.error;
-  const fl=LOYFLASH;LOYFLASH=null;loyRender(root,r.data||{},fl);
+  const d=r.data||{},em=(d.member&&d.member.email)||"";
+  if(em){try{const raw=localStorage.getItem("md_loy_stamps_"+em);if(raw!=null&&raw!==""){const prev=+raw;if(isFinite(prev))d.previous_punch_count=prev}localStorage.setItem("md_loy_stamps_"+em,String(+d.punch_count||0))}catch(e){}}
+  const fl=LOYFLASH;LOYFLASH=null;loyRender(root,d,fl);
  }catch(e){
   console.warn(e);
   root.innerHTML=`<div class="note err" role="alert">${esc(loyErr(e))}</div><div class="bt"><button type="button" class="btn o sm" data-a="loyout">${esc(_("Sign out","Cerrar sesión"))}</button></div>`;
  }
 }
-function loyaltyWireNew(){loyaltyLoadNew()}
+async function loyaltyWireNew(){await loyaltyLoadNew();if(/^#\/rewards\/access/.test(location.hash)){const el=document.querySelector(".mdr-type-access");if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),80)}}
 
 /* Layout */
-const NAV=()=>[[_("Home","Inicio"),"#/",""],[_("Menu","Menú"),"#/menu","menu"],[_("Gallery","Galería"),"#/gallery","gallery"],[_("About Us","Nosotros"),"#/about","about"],[_("Order Request","Solicitar pedido"),"#/order","order"],[_("Rewards","Recompensas"),"#/rewards","rewards"],[_("FAQ","Preguntas"),"#/faq","faq"],[_("Contact","Contacto"),"#/contact","contact"]];
+const NAV=()=>[[_("Home","Inicio"),"#/",""],[_("Menu","Menú"),"#/menu","menu"],[_("Gallery","Galería"),"#/gallery","gallery"],[_("About Us","Nosotros"),"#/about","about"],[_("Order Request","Solicitar pedido"),"#/order","order"],[_("FAQ","Preguntas"),"#/faq","faq"],[_("Contact","Contacto"),"#/contact","contact"]];
 function layout(){const a=location.hash.replace(/^#\/?/,"").split("/")[0],n=NAV();document.documentElement.lang=lang;$("#ann").textContent=annText();$("#logo").innerHTML=word();$(".skip").textContent=_("Skip to content","Saltar al contenido");$("#lgb").textContent=lang==="en"?"ES":"EN";$("#lgb").setAttribute("aria-label",_("Cambiar a español","Switch to English"));$("#fvl").setAttribute("aria-label",_("Favorites","Favoritos"));$("#bgr").setAttribute("aria-label",_("Menu","Menú"));
-$("#nav").innerHTML=n.map(x=>`<a href="${x[1]}" class="${(x[2]===a||(a==="c"&&x[2]==="menu")||(a==="p"&&x[2]==="menu"))?"on":""}">${x[0]}</a>`).join("");
-$("#ft").innerHTML=`<div class="w"><div class="fg"><div>${word("#F7F1E8")}<p>${lang==="es"?"Un sabor de herencia. Un toque de lujo.":esc(B.tag)}</p></div><div><h4>${_("Explore","Explorar")}</h4>${n.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join("")}</div><div><h4>${_("Connect","Conecta")}</h4><a href="${B.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${B.tiktok}" target="_blank" rel="noopener">TikTok</a><a href="${B.facebook}" target="_blank" rel="noopener">Facebook</a><a href="mailto:${B.email}">${B.email}</a></div><div><h4>${_("Information","Información")}</h4><a href="#/policies">${_("Policies","Políticas")}</a><a href="#/status">${_("Order status","Estado del pedido")}</a><a href="#/favorites">${_("Favorites","Favoritos")}</a><a href="#/reviews">${_("Reviews","Reseñas")}</a></div></div><div class="cp">&copy; ${new Date().getFullYear()} ${esc(B.name)}. ${(orderOpen()?_("Every order request is reviewed before it is confirmed.","Cada solicitud de pedido se revisa antes de confirmarse."):_("Still in development: ordering is not open yet.","Aún en desarrollo: los pedidos todavía no están abiertos."))}</div></div>`;saveFav()}
+ $("#nav").innerHTML=n.map(x=>`<a href="${x[1]}" class="${(x[2]===a||(a==="c"&&x[2]==="menu")||(a==="p"&&x[2]==="menu"))?"on":""}">${x[0]}</a>`).join("");
+ const hrew=$("#hrew"),hrewHtml=window.MDRewards?MDRewards.headerLinkHtml(loyPageCfg(),lang,{id:"hrew",active:a==="rewards"}):"";
+ if(hrew){if(hrewHtml)hrew.outerHTML=hrewHtml;else hrew.remove()}
+ else if(hrewHtml){const hb=$(".hb"),act=$(".hact");if(hb){if(act)act.insertAdjacentHTML("beforebegin",hrewHtml);else hb.insertAdjacentHTML("beforeend",hrewHtml)}}
+ const ftCfg=loyPageCfg(),ftPl=(ftCfg&&ftCfg.placements)||{},ftRewards=window.MDRewards?MDRewards.footerRewardsHtml(ftCfg,lang):"",ftPos=(ftPl.footer&&ftPl.footer.position)||"after_columns",ftFg=`<div class="fg"><div>${word("#F7F1E8")}<p>${lang==="es"?"Un sabor de herencia. Un toque de lujo.":esc(B.tag)}</p></div><div><h4>${_("Explore","Explorar")}</h4>${n.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join("")}</div><div><h4>${_("Connect","Conecta")}</h4><a href="${B.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${B.tiktok}" target="_blank" rel="noopener">TikTok</a><a href="${B.facebook}" target="_blank" rel="noopener">Facebook</a><a href="mailto:${B.email}">${B.email}</a></div><div><h4>${_("Information","Información")}</h4><a href="#/policies">${_("Policies","Políticas")}</a><a href="#/status">${_("Order status","Estado del pedido")}</a><a href="#/favorites">${_("Favorites","Favoritos")}</a><a href="#/reviews">${_("Reviews","Reseñas")}</a></div></div>`,ftCp=`<div class="cp">&copy; ${new Date().getFullYear()} ${esc(B.name)}. ${(orderOpen()?_("Every order request is reviewed before it is confirmed.","Cada solicitud de pedido se revisa antes de confirmarse."):_("Still in development: ordering is not open yet.","Aún en desarrollo: los pedidos todavía no están abiertos."))}</div>`;
+ $("#ft").innerHTML=`<div class="w">${ftPos==="before_columns"?ftRewards+ftFg+ftCp:ftPos==="after_copyright"?ftFg+ftCp+ftRewards:ftFg+ftRewards+ftCp}</div>`;if(!LOY_SITE_PREVIEW)saveFav()}
 function route(keep){if(document.body.classList.contains("maint-mode")){showMaintenance();return}const h=location.hash.replace(/^#\/?/,"").split("/"),a=h[0],b=h[1];let o;
 if(!a)o=home();else if(a==="menu")o=menu();else if(a==="c")o=coll(b);else if(a==="p")o=prod(b);else if(a==="gallery")o=gallery();else if(a==="about")o=about();else if(a==="order")o=order(b);else if(a==="status")o=ostat(b);else if(a==="policies")o=policies();else if(a==="faq")o=faq();else if(a==="contact")o=contact();else if(a==="reviews")o=reviews();else if(a==="favorites")o=favs();else if(a==="rewards")o=loyaltyNew();else o=nf();
 $("#main").innerHTML=o;if(!keep)window.scrollTo(0,0);$("#nav").classList.remove("open");$("#bgr").setAttribute("aria-expanded","false");layout();document.title=B.name+" | "+(lang==="es"?"Un sabor de herencia. Un toque de lujo.":B.tag);wire()}
@@ -899,7 +942,7 @@ function mail(el,subj,body){el.className="note";el.textContent=_("Your email app
 function wire(){wire2();if(/^#\/p\//.test(location.hash))cfgSync();if(/^#\/rewards/.test(location.hash))loyaltyWireNew();wireForms()}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a;
 if(a==="menu"){const o=$("#nav").classList.toggle("open");t.setAttribute("aria-expanded",o)}
-else if(a==="lang"){lang=lang==="en"?"es":"en";try{localStorage.setItem("md_lang",lang)}catch(x){}route(true)}
+else if(a==="lang"){lang=lang==="en"?"es":"en";if(!LOY_SITE_PREVIEW)try{localStorage.setItem("md_lang",lang)}catch(x){}route(true)}
 else if(a==="fav"){const i=t.dataset.id,k=fav.indexOf(i);k<0?fav.push(i):fav.splice(k,1);saveFav();document.querySelectorAll(`[data-a="fav"][data-id="${i}"]`).forEach(b=>b.setAttribute("aria-pressed",fav.includes(i)));if(location.hash==="#/favorites")route(true)}
 else if(a==="loyout"){if(loyAuth)loyAuth.auth.signOut().then(()=>{LOYFLASH=null;LOY_AUTH.email="";LOY_AUTH.sent=false;LOY_AUTH.msg="";LOY_AUTH.err=false;loyaltyLoadNew()})}});
 document.addEventListener("input",e=>{if(e.target.id==="sq"){Q=e.target.value;$("#mg").innerHTML=grid()}});
@@ -913,7 +956,9 @@ if(loyAuth){loyAuth.auth.onAuthStateChange((ev,s)=>{
  }else if(ev==="SIGNED_OUT"&&/^#\/rewards/.test(location.hash)){LOYFLASH=null;LOY_AUTH.email="";LOY_AUTH.sent=false;LOY_AUTH.msg="";LOY_AUTH.err=false;loyaltyLoadNew()}
 });}
 document.addEventListener("submit",e=>{const f=e.target;if(!f)return;if(f.id==="loyform"){e.preventDefault();loySendLink()}else if(f.id==="loycodeform"){e.preventDefault();loyVerifyCode()}else if(f.classList&&f.classList.contains("loyredeemform")){e.preventDefault();loyRedeem(f)}});
-route();loadBackend();
+window.addEventListener("message",e=>{if(e.source!==window.parent)return;const d=e.data||{};if(d.type==="md-preview-config"){LOY_PREVIEW_CFG=d.config||{};if(d.lang==="es"||d.lang==="en")lang=d.lang;route(true);window.parent.postMessage({type:"md-preview-applied"},"*")}});
+if(LOY_SITE_PREVIEW)window.parent.postMessage({type:"md-preview-ready"},"*");
+route();if(!LOY_SITE_PREVIEW)loadBackend();
 </script>
 </body>
 </html>
