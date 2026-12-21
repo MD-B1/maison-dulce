@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&family=Montserrat:wght@500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<link rel="stylesheet" href="rewards-page.css">
+<script src="rewards-page.js"></script>
 <style>
 :root{--iv:#F7F1E8;--bu:#49383D;--bl:#F4DDE3;--go:#D9C4A5;--es:#49383D;--ln:rgba(217,196,165,.7);--bd:rgba(73,56,61,.45)}
 *{box-sizing:border-box;margin:0}body{background:var(--iv);color:var(--es);font:400 .98rem/1.6 Lato,system-ui,sans-serif}
@@ -63,6 +65,54 @@ ul.l{list-style:none;padding:0}ul.l li{padding:8px 0;border-bottom:1px solid var
 .alog{list-style:none;padding:0}.alog li{padding:9px 0;border-bottom:1px solid var(--ln);font-size:.88rem;overflow-wrap:anywhere}.alog pre{white-space:pre-wrap;font-size:.72rem;background:var(--bl);border-radius:8px;padding:8px;margin-top:6px;max-height:240px;overflow:auto}
 .ses{width:100%;border-collapse:collapse;font-size:.86rem}.ses th,.ses td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:top}.ses th{font:600 .62rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}.ua{max-width:260px;overflow-wrap:anywhere}
 @media(max-width:600px){.ses thead{display:none}.ses tr{display:block;border-bottom:1px solid var(--ln);padding:8px 0}.ses td{display:block;border:0;padding:3px 0}}
+.loym details{margin-top:8px;border-top:1px solid var(--ln);padding-top:8px}.loym summary{cursor:pointer;font:600 .76rem Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:6px 0}.loym .bg{margin:0 4px}.loym ul.l li{overflow-wrap:anywhere}
+/* Rewards page editor */
+main.wide{max-width:1680px}
+.rpe-top{background:var(--bl);border:1px solid var(--go);border-radius:12px;padding:14px 16px;margin-bottom:14px;display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.rpe-top h1{margin:0 0 3px}.rpe-top .sub{margin:0}
+.rpe-top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rpe-top .btn{padding:12px 20px;font-size:.72rem}
+.rpe-state{background:#fff;border:1px solid var(--go);border-radius:10px;padding:8px 12px;font-size:.78rem;line-height:1.45}.rpe-state b{font:600 .64rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:block;color:var(--es)}
+.rpe-msg{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--bl);font-size:.86rem}.rpe-msg:empty{display:none}.rpe-msg.err{background:#f1d3d3}.rpe-msg.ok{background:#dfe9d7}
+.rpe-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,44%);gap:16px;align-items:start}
+.rpe-edit{max-height:calc(100vh - 230px);overflow:auto;padding-right:4px;min-width:0}
+.rpe-side{position:sticky;top:16px;min-width:0}
+.rpe-prevbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.rpe-prevbar .rpe-ui{padding:7px 11px;border:1px solid var(--go);border-radius:99px;background:var(--iv);color:var(--es);font:600 .6rem Montserrat,sans-serif;letter-spacing:.07em;text-transform:uppercase}.rpe-prevbar .rpe-ui.on{background:var(--bu);color:var(--iv);border-color:var(--bu)}
+.rpe-prevnote{font-size:.78rem;margin:0 0 8px;color:rgba(73,56,61,.78)}
+.rpe-frame-wrap{width:100%;margin:0 auto;background:#fff;border:1px solid var(--go);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(73,56,61,.10)}
+.rpe-frame-wrap.mobile{width:390px;max-width:100%}
+.rpe-frame{display:block;width:100%;height:720px;border:0;background:#F7F1E8}
+.rpe-edit details.rpe-group{background:var(--iv);border:1px solid var(--go);border-radius:10px;margin-bottom:10px;padding:0 12px 10px}
+.rpe-edit details.rpe-group>summary{cursor:pointer;padding:12px 0;font:600 .76rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.rpe-edit details.rpe-sub{border-top:1px dashed var(--ln);margin-top:10px;padding-top:8px}
+.rpe-edit details.rpe-sub>summary{cursor:pointer;font:600 .68rem Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 0 8px}
+.rpe-edit .rpe-f{margin-bottom:8px;min-width:0}
+.rpe-edit .rpe-f>label{margin:0 0 4px;font-size:.58rem;letter-spacing:.08em}
+.rpe-edit input,.rpe-edit select,.rpe-edit textarea{padding:8px 9px;font-size:.86rem;border-radius:8px;background:#fff;min-width:0}
+.rpe-edit textarea{min-height:52px}
+.rpe-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.rpe-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+.rpe-bi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.rpe-bi .rpe-f{margin:0}.rpe-bi .rpe-flag{font-size:.58rem;font-weight:400;letter-spacing:.04em;text-transform:none;opacity:.75}
+.rpe-color{display:flex;gap:6px;align-items:center}.rpe-color input[type=color]{width:42px;height:35px;padding:2px;flex:none;cursor:pointer}.rpe-color input[type=text]{flex:1;min-width:0}
+.rpe-check{display:flex;align-items:center;gap:8px;margin:7px 0;font:400 .84rem Lato,sans-serif;letter-spacing:0;text-transform:none}.rpe-check input{width:auto;margin:0;padding:0}
+.rpe-range{display:flex;align-items:center;gap:8px}.rpe-range input[type=range]{flex:1;padding:0;accent-color:var(--bu)}.rpe-rv{font:600 .64rem Montserrat,sans-serif;letter-spacing:.04em;color:var(--bu);background:var(--bl);border-radius:99px;padding:2px 7px;min-width:34px;text-align:center}
+.rpe-h4{margin:12px 0 6px;font:600 .68rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bu)}
+.rpe-img{display:flex;gap:8px;align-items:center}.rpe-img input[type=text]{flex:1;min-width:0}.rpe-img input[type=file]{font-size:.72rem;max-width:170px;padding:5px}
+.rpe-sec{border:1px solid var(--go);border-radius:10px;margin-bottom:10px;background:#fff;overflow:hidden}
+.rpe-sec.rpe-hidden{opacity:.72}
+.rpe-sec-head{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:7px 9px;background:var(--bl)}
+.rpe-sec-title{border:0;background:none;color:var(--bu);font:600 .72rem Montserrat,sans-serif;letter-spacing:.04em;text-align:left;padding:4px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rpe-sec-actions{display:flex;gap:4px;flex-wrap:wrap}
+.rpe-mini{border:1px solid var(--bd);background:var(--iv);color:var(--es);border-radius:7px;padding:5px 8px;font:600 .58rem Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase}.rpe-mini:hover{background:var(--bl)}.rpe-mini.danger{border-color:#a55;color:#7d2a2a}.rpe-mini:disabled{opacity:.35;cursor:not-allowed}
+.rpe-sec-body{padding:10px}
+.rpe-item{border:1px dashed var(--bd);border-radius:9px;padding:8px 9px;margin-bottom:8px;background:var(--iv)}
+.rpe-item-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px;font:600 .64rem Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.rpe-chip{display:inline-block;font:600 .54rem Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--go);border-radius:99px;padding:2px 6px;background:var(--iv)}
+.rpe-addrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.rpe-addrow select{flex:1;min-width:170px}
+.rpe-edit .rpe-hint{font-size:.76rem;margin:0 0 8px;opacity:.8}
+@media(max-width:1050px){.rpe-layout{grid-template-columns:1fr}.rpe-edit{max-height:none;padding-right:0}.rpe-side{position:static}.rpe-frame{height:680px}}
+@media(max-width:620px){.rpe-grid2,.rpe-grid3,.rpe-bi{grid-template-columns:1fr}.rpe-top{padding:12px}.rpe-top-actions{width:100%}.rpe-top-actions .btn{flex:1}.rpe-frame{height:600px}.rpe-img{flex-wrap:wrap}.rpe-img input[type=file]{max-width:none}}
 </style>
 </head>
 <body>
@@ -79,7 +129,7 @@ const ST=["Pending Review","Accepted","Awaiting Payment","In Preparation","Ready
 const SIZES={"cake-pops":["Individual pop","Box of 6","Box of 12","Box of 24"],cupcakes:["Mini","Classic","Gourmet"],"dessert-cups":["Mini","Regular","Large"],"mini-cakes":["Mini","Small","Medium (6 inch)"],strawberries:["Box of 6","Box of 12","Box of 24"],flan:["Mini","Individual","Family-size","Party-size"],flancocho:["Mini","Individual","Family-size","Party-size"],"tres-leches":["Cups","Slices","Whole cakes"],tembleque:["Individual cup"],coquito:["8 oz","16 oz","32 oz"],"specialty-cakes":["6 inch","8 inch","10 inch","12 inch"],"dessert-boxes":["Small","Medium","Large"]};
 const PSTAT=["coming_soon","available","limited","unavailable"];
 let V="overview",SEL=null,QS="",QF="",QD="",idle=null,CALM="",BLOCKED={},CUR_ORDER=null,PROMO=[];
-const VIEWS=[["overview","Overview"],["orders","Orders"],["customers","Customers"],["menu","Menu"],["collections","Collections"],["inventory","Inventory"],["money","Money"],["reports","Reports"],["gallery","Gallery"],["reviews","Reviews"],["messages","Messages"],["website","Website text"],["media","Media"],["emails","Emails"],["promotions","Promotions"],["operations","Operations"],["security","Admin log"],["settings","Settings"],["later","Newsletter"]];
+const VIEWS=[["overview","Overview"],["orders","Orders"],["customers","Customers"],["loyalty","Loyalty rewards"],["rewardspage","Rewards page"],["menu","Menu"],["collections","Collections"],["inventory","Inventory"],["money","Money"],["reports","Reports"],["gallery","Gallery"],["reviews","Reviews"],["messages","Messages"],["website","Website text"],["media","Media"],["emails","Emails"],["promotions","Promotions"],["operations","Operations"],["security","Admin log"],["settings","Settings"],["later","Newsletter"]];
 const cap=(l,n)=>l.length>=n?`<div class="hint err">Incomplete: only the newest ${n} records are included.</div>`:"";
 const today=()=>new Date().toLocaleDateString("en-CA");
 const q=async p=>{const r=await p;if(r.error)throw r.error;return r.data};
@@ -99,7 +149,7 @@ function resetIdle(){if(!$("#app").classList.contains("on"))return;localStorage.
 function showApp(){$("#lg").style.display="none";$("#app").classList.add("on");["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true}));resetIdle();
  const h=location.hash.match(/^#order=(.+)$/);if(h){V="orders";SEL={n:decodeURIComponent(h[1])}}render()}
 function nav(){$("#nv").innerHTML=VIEWS.map(v=>`<button class="${v[0]===V?"on":""}" data-a="v" data-v="${v[0]}">${v[1]}</button>`).join("")}
-async function render(){nav();const f={overview,orders,customers,menu,collections,inventory,money,reports,website,media,emails,settings,later,gallery:galleryAdmin,reviews:reviewsAdmin,messages:messagesAdmin,promotions:promotionsAdmin,operations:operationsAdmin,security:securityAdmin}[V];$("#mn").innerHTML='<p>Loading…</p>';try{$("#mn").innerHTML=await f()}catch(e){fail(e);$("#mn").innerHTML=`<div class="hint err">Could not load this screen: ${esc(e.message||e)}. Check that the SQL setup finished.</div>`}$("#mn").focus({preventScroll:true})}
+async function render(){nav();const f={overview,orders,customers,loyalty:loyaltyAdmin,rewardspage:rewardsEditorAdmin,menu,collections,inventory,money,reports,website,media,emails,settings,later,gallery:galleryAdmin,reviews:reviewsAdmin,messages:messagesAdmin,promotions:promotionsAdmin,operations:operationsAdmin,security:securityAdmin}[V];$("#mn").classList.toggle("wide",V==="rewardspage");$("#mn").innerHTML='<p>Loading…</p>';try{$("#mn").innerHTML=await f()}catch(e){fail(e);$("#mn").innerHTML=`<div class="hint err">Could not load this screen: ${esc(e.message||e)}. Check that the SQL setup finished.</div>`}$("#mn").focus({preventScroll:true});if(V==="rewardspage"&&typeof rpeAfterRender==="function")setTimeout(rpeAfterRender,0)}
 const go=v=>{V=v;SEL=null;render()};
 
 /* ---------- overview ---------- */
@@ -350,6 +400,37 @@ async function securityAdmin(){
  <div class="card"><h2>Admin activity log</h2><div class="bar"><input id="actq" type="search" placeholder="Filter by admin, action, table or record" aria-label="Filter activity log"></div><ul class="alog">${logs}</ul></div>`;
 }
 
+/* ---------- loyalty rewards dashboard ---------- */
+const LOYRT={discount_10:"10% OFF",discount_20:"20% OFF",free_treat:"FREE TREAT (regular dessert cup)"};
+async function loyaltyAdmin(){
+ const [ms,ps,rs,reds,evs]=await Promise.all([
+  q(sb.from("md_loyalty_members").select("*").order("created_at",{ascending:false}).limit(1000)),
+  q(sb.from("md_loyalty_punches").select("*").order("awarded_at",{ascending:false}).limit(5000)),
+  q(sb.from("md_loyalty_rewards").select("*").order("issued_at",{ascending:false}).limit(2000)),
+  q(sb.from("md_loyalty_redemptions").select("*").order("redeemed_at",{ascending:false}).limit(2000)),
+  q(sb.from("md_loyalty_events").select("*").order("id",{ascending:false}).limit(300))
+ ]);
+ const mEmail=id=>{const m=ms.find(x=>x.id===id);return m?m.email:"";};
+ const active=ps.filter(p=>p.status==="active"),avail=rs.filter(r=>r.status==="available"),redeemed=rs.filter(r=>r.status==="redeemed");
+ const redByReward={};reds.forEach(r=>{(redByReward[r.reward_id]=redByReward[r.reward_id]||[]).push(r)});
+ const orderCounts={};ps.filter(p=>p.order_number).forEach(p=>{orderCounts[p.order_number]=(orderCounts[p.order_number]||0)+1});
+ const duplicates=Object.entries(orderCounts).filter(([,n])=>n>1),manual=ps.filter(p=>p.source==="manual"),reversed=ps.filter(p=>p.status==="reversed"),cancelledRed=reds.filter(r=>r.status==="cancelled");
+ const mismatch=ms.flatMap(m=>{const mp=ps.filter(p=>p.member_id===m.id),a=mp.filter(p=>p.status==="active").length,allowed=Math.floor(a/8)*3+(a%8>=6?2:a%8>=3?1:0),av=rs.filter(r=>r.member_id===m.id&&r.status==="available").length;return (av>allowed||a>mp.length)?[{m,text:`${m.email}: ${av} available reward(s), ${a} active stamp(s), ${mp.length} total stamp(s)`}]:[]});
+ const stats=[["Members",ms.length],["Active stamps",active.length],["Available rewards",avail.length],["Redeemed rewards",redeemed.length],["Order stamps",ps.filter(p=>p.source==="order").length],["Reversed stamps",reversed.length],["Manual adjustments",manual.length]];
+ const rewardRow=r=>{const last=(redByReward[r.id]||[])[0];return `<li><b>${esc(LOYRT[r.reward_type]||r.reward_type)}</b> · card ${r.cycle_no}, stamp ${r.milestone} · <span class="bg ${r.status==="available"?"ok":r.status==="void"?"no":""}">${esc(r.status)}</span> <span style="font-size:.82rem">${esc(new Date(r.issued_at).toLocaleString())}</span>${last?`<br><span style="font-size:.82rem">${last.status==="active"?"Redeemed":"Returned"}: ${esc(last.order_number)} · ${esc(new Date(last.redeemed_at).toLocaleString())}${last.cancel_reason?" · "+esc(last.cancel_reason):""}</span>`:""} ${r.status==="available"?`<button class="btn o s" data-a="loyreward" data-id="${r.id}" data-act="void">Void</button>`:r.status==="void"?`<button class="btn o s" data-a="loyreward" data-id="${r.id}" data-act="restore">Restore</button>`:`<button class="btn o s" data-a="loyreward" data-id="${r.id}" data-act="return">Return to account</button>`}</li>`};
+ const cards=ms.map(m=>{const mp=ps.filter(p=>p.member_id===m.id),mr=rs.filter(r=>r.member_id===m.id),ma=mp.filter(p=>p.status==="active").length,mv=mr.filter(r=>r.status==="available").length,md=mr.filter(r=>r.status==="redeemed").length;
+  return `<div class="card loym" data-s="${esc(((m.email||"")+" "+(m.full_name||"")).toLowerCase())}"><div class="row"><div><b>${esc(m.full_name||"Member")}</b> · ${esc(m.email)} ${m.user_id?'<span class="bg ok">Verified sign-in</span>':'<span class="bg">Order-based</span>'}<br><span style="font-size:.85rem">${ma} active stamp(s) · ${mv} available · ${md} redeemed · since ${esc(new Date(m.created_at).toLocaleDateString())}</span></div></div><div class="bar" style="margin:10px 0 0"><input class="loyreason" placeholder="Reason for manual stamp (required)" aria-label="Reason for manual stamp"><button class="btn o s" data-a="loyadd" data-email="${esc(m.email)}">Award one stamp</button></div><details><summary>Stamp history (${mp.length})</summary><ul class="l">${mp.length?mp.map(p=>`<li>${p.source==="manual"?"Manual":"Order"} ${p.order_number?"· "+esc(p.order_number):""} · <span class="bg ${p.status==="active"?"ok":"no"}">${esc(p.status)}</span> · ${esc(new Date(p.awarded_at).toLocaleString())}${p.award_reason?" · "+esc(p.award_reason):""}${p.reversal_reason?" · Reversed: "+esc(p.reversal_reason):""} <button class="btn o s" data-a="loypunch" data-id="${p.id}" data-status="${p.status==="active"?"reversed":"active"}">${p.status==="active"?"Reverse":"Restore"}</button></li>`).join(""):"<li>No stamps yet.</li>"}</ul></details><details><summary>Rewards and redemptions (${mr.length})</summary>${mr.length?`<ul class="l">${mr.map(rewardRow).join("")}</ul>`:"<p class=\"sub\">No rewards yet.</p>"}</details></div>`}).join("")||"<p>No loyalty members yet.</p>";
+ const flagList=[];
+ if(duplicates.length)flagList.push(`<li><b>Duplicate order stamps:</b> ${duplicates.map(([o,n])=>esc(o)+" ("+n+")").join(", ")}</li>`);
+ if(mismatch.length)flagList.push(`<li><b>Reward balance mismatch:</b> ${mismatch.map(x=>esc(x.text)).join("; ")}</li>`);
+ if(manual.length)flagList.push(`<li><b>Manual stamps to review (${manual.length}):</b> ${manual.slice(0,20).map(p=>esc(mEmail(p.member_id))+" · "+esc(p.award_reason||"no reason")).join("; ")}</li>`);
+ if(reversed.length)flagList.push(`<li><b>Reversed stamps (${reversed.length}):</b> ${reversed.slice(0,20).map(p=>esc(p.order_number||"manual")+" · "+esc(p.reversal_reason||"no reason")).join("; ")}</li>`);
+ if(cancelledRed.length)flagList.push(`<li><b>Cancelled reward redemptions (${cancelledRed.length}):</b> ${cancelledRed.slice(0,20).map(r=>esc(mEmail(r.member_id))+" · "+esc(r.order_number)+" · "+esc(r.cancel_reason||"")).join("; ")}</li>`);
+ const flags=flagList.length?`<ul class="l">${flagList.join("")}</ul>`:"<p class=\"sub\">No duplicate or suspicious loyalty transactions found.</p>";
+ const log=evs.map(e=>`<li>${esc(new Date(e.created_at).toLocaleString())} · <b>${esc(e.action)}</b> · ${esc(mEmail(e.member_id))}${e.order_number?" · "+esc(e.order_number):""} · ${esc(e.actor_type)}${e.actor_email?" ("+esc(e.actor_email)+")":""}${e.reason?" · "+esc(e.reason):""}</li>`).join("")||"<li>No loyalty activity yet.</li>";
+ return `<div class="row"><div><h1>Loyalty rewards</h1></div><button class="btn o s" data-a="v" data-v="rewardspage">Rewards page editor</button></div><p class="sub">Digital rewards card: stamp 3 = 10% OFF, stamp 6 = 20% OFF, stamp 8 = FREE TREAT. Stamps are awarded automatically for completed, fully paid orders of $25 or more. Physical cards are unchanged.</p><div class="grid">${stats.map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("")}</div><div class="card"><h2>Search customers</h2><div class="bar"><input id="loyq" type="search" placeholder="Search loyalty customers by name or email" aria-label="Search loyalty customers"></div><p class="sub" id="loynone" hidden>No loyalty members match.</p></div><div id="loylist">${cards}</div><div class="card"><h2>Suspicious or duplicate transactions</h2>${flags}</div><div class="card"><h2>Recent loyalty activity</h2><ul class="l">${log}</ul></div>`;
+}
+
 /* ---------- photo cleanup after order deletion ---------- */
 const getLeft=()=>{try{return JSON.parse(localStorage.getItem("md_left"))||[]}catch(e){return[]}},setLeft=v=>localStorage.setItem("md_left",JSON.stringify(v));
 async function cleanPhotos(){const keep=[];for(const x of getLeft()){try{if(await q(sb.from("orders").select("id").eq("id",x.id).maybeSingle()))continue;
@@ -373,6 +454,9 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]")
  else if(a==="forgot"){const em=$("#le").value.trim();if(!em){toast("Type your email first.",true);return}await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});toast("If that account exists, a reset email was sent.")}
  else if(a==="open"){SEL={id:t.dataset.id};render()}else if(a==="openn"){e.preventDefault();V="orders";SEL={n:t.dataset.n};render()}else if(a==="back"){SEL=null;render()}else if(a==="dlconf"){downloadConfirmation(CUR_ORDER)}
  else if(a==="cust"){QS=t.dataset.e;QF="";QD="";go("orders")}
+ else if(a==="loyadd"){const reason=t.closest(".loym").querySelector(".loyreason").value.trim();if(!reason){toast("Enter a reason for the manual stamp.",true);return}await rpc("md_loyalty_admin_award_punch",{p_email:t.dataset.email,p_reason:reason},"Stamp awarded.")}
+ else if(a==="loypunch"){const to=t.dataset.status,reason=prompt(to==="reversed"?"Reason for reversing this stamp (required):":"Reason for restoring this stamp (required):");if(reason===null)return;if(!reason.trim()){toast("A reason is required.",true);return}await rpc("md_loyalty_admin_set_punch_status",{p_punch_id:t.dataset.id,p_status:to,p_reason:reason.trim()},to==="reversed"?"Stamp reversed.":"Stamp restored.")}
+ else if(a==="loyreward"){const act=t.dataset.act,label=act==="void"?"void this reward":act==="restore"?"restore this reward":"return this reward to the account",reason=prompt("Reason required to "+label+":");if(reason===null)return;if(!reason.trim()){toast("A reason is required.",true);return}await rpc("md_loyalty_admin_reward_action",{p_reward_id:t.dataset.id,p_action:act,p_reason:reason.trim()},"Reward updated.")}
  else if(a==="st"||a==="stq"){const s=a==="stq"?t.dataset.s:g("ns");await rpc("admin_set_status",{p_order:oid(),p_status:s,p_note:g("nt")||null,p_visible:$("#nv2").checked},"Status updated.")}
  else if(a==="res"){await rpc("admin_resolve_request",{p_request:t.dataset.id,p_outcome:t.dataset.o,p_note:$("#rn"+t.dataset.id).value||null},"Request "+t.dataset.o+".")}
  else if(a==="ip"){await rpc("admin_set_item_price",{p_item:t.dataset.id,p_unit_cents:toC($("#ip"+t.dataset.id).value)},"Price saved.")}
@@ -453,7 +537,7 @@ document.addEventListener("change",async e=>{const t=e.target;if(t.id==="qf"||t.
 document.addEventListener("change",e=>{const t=e.target,r=t.closest&&t.closest(".og");if(!r||!r.querySelector(".g5"))return;if(t.classList.contains("g5")){r.dataset.t=t.value;if(t.value==="single"||t.value==="dropdown"){r.querySelector(".g9").checked=false;r.querySelector(".g13").checked=false}}
  if(t.classList.contains("g9")&&t.checked)r.querySelector(".g13").checked=false;if(t.classList.contains("g13")&&t.checked)r.querySelector(".g9").checked=false;
  if(t.classList.contains("g9")||t.classList.contains("g13")||t.classList.contains("g5"))r.dataset.mx=((r.querySelector(".g9").checked||r.querySelector(".g13").checked)&&!["text","textarea","number"].includes(r.querySelector(".g5").value))?"1":"0"});
-let qt;document.addEventListener("input",e=>{if(e.target.id==="cq"){const v=e.target.value.toLowerCase();document.querySelectorAll(".cu").forEach(c=>c.hidden=!c.querySelector(".row").textContent.toLowerCase().includes(v))}if(e.target.id==="actq"){const v=e.target.value.toLowerCase();document.querySelectorAll(".act").forEach(x=>x.hidden=!x.dataset.s.includes(v))}if(e.target.id==="qs"){QS=e.target.value;clearTimeout(qt);qt=setTimeout(async()=>{try{$("#ol").innerHTML=await olist()}catch(x){fail(x)}},300)}});
+let qt;document.addEventListener("input",e=>{if(e.target.id==="cq"){const v=e.target.value.toLowerCase();document.querySelectorAll(".cu").forEach(c=>c.hidden=!c.querySelector(".row").textContent.toLowerCase().includes(v))}if(e.target.id==="actq"){const v=e.target.value.toLowerCase();document.querySelectorAll(".act").forEach(x=>x.hidden=!x.dataset.s.includes(v))}if(e.target.id==="loyq"){const v=e.target.value.toLowerCase(),cards=[...document.querySelectorAll(".loym")];let shown=0;cards.forEach(c=>{const ok=c.dataset.s.includes(v);c.hidden=!ok;if(ok)shown++});const n=$("#loynone");if(n)n.hidden=shown>0}if(e.target.id==="qs"){QS=e.target.value;clearTimeout(qt);qt=setTimeout(async()=>{try{$("#ol").innerHTML=await olist()}catch(x){fail(x)}},300)}});
 async function saveProduct(id){const g=i=>$("#"+i).value,isNew=id==="new";let pid=id;
  if(isNew){pid=g("pi").trim().toLowerCase();if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(pid)){toast("Item id: lowercase letters, numbers and dashes only.",true);return}if(!g("p1").trim()){toast("Enter an English name.",true);return}}
  const prev=(SEL&&SEL.po)||{},arch=prev.archived===true;
@@ -603,6 +687,190 @@ document.addEventListener("change",async e=>{if(e.target.id!=="timp")return;
  try{const f=e.target.files[0];if(!f)return;const j=JSON.parse(await f.text());if(!j||typeof j!=="object"||Array.isArray(j))throw new Error("That file is not a Maison Dulce text export.");
   const ov=await sv("site_text",{});let n=0;for(const [k,v] of Object.entries(j))if(v&&typeof v==="object"&&typeof v.en==="string"&&typeof v.es==="string"&&k.length<1500&&v.en.length<=1500&&v.es.length<=1500&&(v.en.trim()||v.es.trim())){ov[k]={en:v.en.trim(),es:v.es.trim()};n++}
   await setS("site_text",ov,true);toast(n+" text(s) imported.");await render()}catch(x){fail(x)}});
+/* ---------- rewards page customization editor ---------- */
+const RPE={working:null,published:null,draft:null,dirty:false,previewMode:"draft",viewport:"desktop",sample:"signedin",lang:"en",open:null};
+function rpeGetPath(o,p){return String(p).split(".").reduce((x,k)=>x==null?undefined:x[k],o)}
+function rpeSetPath(o,p,v){const a=String(p).split(".");let x=o;for(let i=0;i<a.length-1;i++){const k=a[i];if(x[k]==null||typeof x[k]!=="object")x[k]=/^\d+$/.test(a[i+1])?[]:{};x=x[k]}x[a[a.length-1]]=v}
+const rpeVal=(p,d)=>{const v=rpeGetPath(RPE.working,p);return v===undefined||v===null?d:v};
+function rpeHex(v){v=String(v||"").trim();if(/^#[0-9a-f]{6}$/i.test(v))return v;if(/^#[0-9a-f]{3}$/i.test(v))return "#"+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];return "#49383D"}
+const RPE_ICONS=["blank","dot","md","heart","star","flower","check","none"];
+function rpeText(label,path,ph,rows){const v=rpeVal(path,"");return `<div class="rpe-f"><label>${esc(label)}</label>${rows?`<textarea data-rpe="${esc(path)}" rows="${rows}" placeholder="${esc(ph||"")}">${esc(v)}</textarea>`:`<input type="text" data-rpe="${esc(path)}" value="${esc(v)}" placeholder="${esc(ph||"")}">`}</div>`}
+function rpeNumber(label,path,min,max,step){const v=rpeVal(path,0);return `<div class="rpe-f"><label>${esc(label)}</label><input type="number" data-rpe="${esc(path)}" data-type="number" value="${esc(v)}" min="${min}" max="${max}" step="${step||1}"></div>`}
+function rpeRange(label,path,min,max,step){const v=rpeVal(path,0);return `<div class="rpe-f"><label>${esc(label)} <span class="rpe-rv" data-rpev="${esc(path)}">${esc(v)}</span></label><div class="rpe-range"><input type="range" data-rpe="${esc(path)}" data-type="number" value="${esc(v)}" min="${min}" max="${max}" step="${step||1}"></div></div>`}
+function rpeCheck(label,path,val){const v=val===undefined?!!rpeVal(path,false):!!val;return `<label class="rpe-check"><input type="checkbox" data-rpe="${esc(path)}" ${v?"checked":""}><span>${esc(label)}</span></label>`}
+function rpeSel(label,path,val,opts){const v=String(val===undefined?rpeVal(path,""):val);return `<div class="rpe-f"><label>${esc(label)}</label><select data-rpe="${esc(path)}">${opts.map(o=>{const k=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<option value="${esc(k)}" ${String(k)===v?"selected":""}>${esc(l)}</option>`}).join("")}</select></div>`}
+function rpeColor(label,path,val){const v=val===undefined?rpeVal(path,""):val;return `<div class="rpe-f"><label>${esc(label)}</label><div class="rpe-color"><input type="color" data-rpe="${esc(path)}" data-rpe-color="1" value="${rpeHex(v)}" aria-label="${esc(label)} picker"><input class="rpe-color-text" type="text" data-rpe="${esc(path)}" value="${esc(v)}" placeholder="#49383D or rgba(...)"></div></div>`}
+function rpeBi(label,base,rows){const en=rpeVal(base+".en",""),es=rpeVal(base+".es","");const ctl=(suffix,v,flag)=>`<div class="rpe-f"><label>${esc(label)} <span class="rpe-flag">${flag}</span></label>${rows?`<textarea data-rpe="${esc(base+suffix)}" rows="${rows}">${esc(v)}</textarea>`:`<input type="text" data-rpe="${esc(base+suffix)}" value="${esc(v)}">`}</div>`;return `<div class="rpe-bi">${ctl(".en",en,"English")}${ctl(".es",es,"Spanish")}</div>`}
+function rpeImageBox(label,path){const v=rpeVal(path,"");return `<div class="rpe-f"><label>${esc(label)}</label><div class="rpe-img"><input type="text" data-rpe="${esc(path)}" value="${esc(v)}" placeholder="Image URL or upload"><input type="file" accept="image/jpeg,image/png,image/webp" data-rpe-img="${esc(path)}" aria-label="Upload ${esc(label)}"></div></div>`}
+function rpeGroup(title,open,body){return `<details class="rpe-group" ${open?"open":""}><summary>${esc(title)}</summary>${body}</details>`}
+function rpePagePanel(){
+ let h=`<div class="rpe-grid2">${rpeColor("Page background","page.background")}${rpeColor("Main text","page.text")}</div><div class="rpe-grid2">${rpeColor("Muted text","page.muted")}${rpeColor("Accent","page.accent")}</div><div class="rpe-grid2">${rpeColor("Gold / second accent","page.accent2")}${rpeColor("Card surface","page.surface")}</div>`;
+ h+=`<div class="rpe-grid2">${rpeSel("Decorative graphics","page.decorative",rpeVal("page.decorative","none"),[["none","None"],["stars","Stars"],["dots","Dots"],["flourish","Flourish"],["md","MD monogram"]])}${rpeRange("Image overlay (0–0.8)","page.bg_overlay",0,0.8,0.05)}</div>`+rpeImageBox("Page background image","page.bg_image");
+ h+=`<div class="rpe-grid3">${rpeRange("Max width","page.max_width",600,1600,20)}${rpeRange("Space between sections","page.section_gap",0,80,2)}${rpeRange("Corner radius","page.radius",0,40,1)}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Top padding","page.padding_top",0,160,4)}${rpeRange("Bottom padding","page.padding_bottom",0,160,4)}${rpeRange("Side padding","page.padding_x",0,60,2)}</div>`;
+ h+=`<div class="rpe-grid3">${rpeSel("Heading font","page.heading_font",rpeVal("page.heading_font","Cormorant Garamond"),MDRewards.FONTS)}${rpeSel("Body font","page.body_font",rpeVal("page.body_font","Lato"),MDRewards.FONTS)}${rpeSel("Card columns default","page.desktop_columns",rpeVal("page.desktop_columns",3),[[1,"1"],[2,"2"],[3,"3"],[4,"4"]])}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Heading size","page.heading_size",24,84,1)}${rpeRange("Body size","page.body_size",12,24,1)}${rpeRange("Heading letter spacing","page.letter_spacing",-0.02,0.2,0.01)}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Line height","page.line_height",1.2,2,0.05)}${rpeRange("Global border width","page.border_width",0,8,1)}${rpeSel("Global border style","page.border_style",rpeVal("page.border_style","solid"),[["solid","Solid"],["dashed","Dashed"],["dotted","Dotted"]])}</div>`+rpeColor("Global border color","page.border_color");
+ h+=`<h4 class="rpe-h4">Buttons</h4><div class="rpe-grid2">${rpeColor("Button background","page.button_bg")}${rpeColor("Button text","page.button_text")}</div><div class="rpe-grid2">${rpeColor("Button hover background","page.button_bg_hover")}${rpeColor("Button hover text","page.button_text_hover")}</div><div class="rpe-grid3">${rpeRange("Button corner radius","page.button_radius",0,999,1)}${rpeRange("Button vertical padding","page.button_padding_y",4,28,1)}${rpeRange("Button horizontal padding","page.button_padding_x",8,56,1)}</div><div class="rpe-grid2">${rpeRange("Button font size","page.button_font_size",9,20,1)}${rpeCheck("Uppercase button text","page.button_uppercase",rpeVal("page.button_uppercase",true))}</div>`;
+ h+=`<details class="rpe-sub"><summary>Mobile presentation</summary><div class="rpe-grid3">${rpeRange("Mobile top padding","page.mobile.padding_top",0,100,2)}${rpeRange("Mobile bottom padding","page.mobile.padding_bottom",0,100,2)}${rpeRange("Mobile side padding","page.mobile.padding_x",0,40,1)}</div><div class="rpe-grid3">${rpeRange("Mobile heading scale %","page.mobile.heading_scale",50,120,2)}${rpeRange("Mobile body size","page.mobile.body_size",11,22,1)}${rpeRange("Mobile section gap","page.mobile.section_gap",0,60,2)}</div></details>`;
+ return h;
+}
+function rpeCardPanel(){
+ let h=`<div class="rpe-grid2">${rpeCheck("Striped outer border","card.background_stripes",rpeVal("card.background_stripes",true))}${rpeCheck("Show rewards summary (earned / available / redeemed)","card.show_stats",rpeVal("card.show_stats",true))}</div><div class="rpe-grid2">${rpeColor("Stripe color","card.stripe_color")}${rpeColor("Stripe alternate color","card.stripe_alt")}</div><div class="rpe-grid2">${rpeColor("Card inner background","card.inner_bg")}${rpeColor("Card border color","card.border_color")}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Outer border padding","card.outer_padding",8,80,2)}${rpeRange("Inner padding","card.inner_padding",8,64,2)}${rpeRange("Corner radius","card.border_radius",0,44,1)}</div><div class="rpe-grid3">${rpeRange("Border width","card.border_width",0,8,1)}${rpeSel("Border style","card.border_style",rpeVal("card.border_style","solid"),[["solid","Solid"],["dashed","Dashed"],["dotted","Dotted"]])}${rpeRange("Shadow strength (0 = none)","card.shadow",0,40,1)}</div>`;
+ h+=rpeImageBox("Card background image (behind content)","card.bg_image")+`<div class="rpe-grid2">${rpeImageBox("Top decorative image","card.top_image")}${rpeImageBox("Bottom decorative image","card.bottom_image")}</div>`;
+ h+=`<div class="rpe-grid3">${rpeCheck("Show tagline","card.show_tagline",rpeVal("card.show_tagline",true))}${rpeCheck("Show title","card.show_title",rpeVal("card.show_title",true))}${rpeCheck("Show subtitle","card.show_subtitle",rpeVal("card.show_subtitle",true))}</div><div class="rpe-grid2">${rpeCheck("Show website footer","card.show_footer",rpeVal("card.show_footer",true))}${rpeText("Website footer text","card.footer_url","www.shopmaisondulce.com")}</div>`;
+ h+=`<h4 class="rpe-h4">Card text and typography</h4>`+rpeBi("Tagline","card.tagline",0)+rpeBi("Card title","card.title",0)+rpeBi("Subtitle","card.subtitle",2)+`<div class="rpe-grid3">${rpeColor("Title color","card.title_color")}${rpeColor("Card text color","card.text_color")}${rpeSel("Title font","card.title_font",rpeVal("card.title_font","Cormorant Garamond"),MDRewards.FONTS)}</div><div class="rpe-grid3">${rpeRange("Title size","card.title_size",22,100,1)}${rpeRange("Title letter spacing","card.title_spacing",-2,10,0.5)}${rpeRange("Subtitle size","card.subtitle_size",10,30,1)}</div><div class="rpe-grid3">${rpeRange("Tagline size","card.tagline_size",8,22,1)}${rpeRange("Footer size","card.footer_size",9,24,1)}${rpeRange("Stamp columns","card.stamp_columns",1,4,1)}</div>`;
+ h+=`<h4 class="rpe-h4">Milestone labels</h4>`+rpeBi("Stamp 3 label (line breaks allowed)","card.label3",2)+rpeBi("Stamp 6 label (line breaks allowed)","card.label6",2)+rpeBi("Stamp 8 label (line breaks allowed)","card.label8",2);
+ h+=`<h4 class="rpe-h4">Stamps and icons</h4><div class="rpe-grid3">${rpeRange("Stamp size","card.stamp_size",36,128,1)}${rpeRange("Horizontal gap","card.gap_x",0,64,1)}${rpeRange("Vertical gap","card.gap_y",0,56,1)}</div><div class="rpe-grid3">${rpeColor("Stamp outline color","card.stamp_border_color")}${rpeRange("Stamp outline width","card.stamp_border_width",0,8,1)}${rpeColor("Stamp background","card.stamp_bg")}</div><div class="rpe-grid3">${rpeColor("Reward stamp background","card.reward_bg")}${rpeColor("Earned stamp background","card.earned_bg")}${rpeColor("Earned stamp outline","card.earned_border")}</div><div class="rpe-grid3">${rpeColor("Stamp text color","card.stamp_text_color")}${rpeColor("Earned icon/text color","card.earned_text_color")}${rpeSel("Stamp font","card.stamp_font",rpeVal("card.stamp_font","Cormorant Garamond"),MDRewards.FONTS)}</div><div class="rpe-grid3">${rpeRange("Stamp font size","card.stamp_font_size",9,40,1)}${rpeSel("Earned stamp icon","card.earned_icon",rpeVal("card.earned_icon","check"),RPE_ICONS)}${rpeSel("Empty stamp icon","card.unearned_icon",rpeVal("card.unearned_icon","blank"),RPE_ICONS)}</div>`;
+ h+=`<details class="rpe-sub"><summary>Mobile card presentation</summary><div class="rpe-grid3">${rpeRange("Mobile outer padding","card.mobile.outer_padding",4,60,1)}${rpeRange("Mobile inner padding","card.mobile.inner_padding",4,50,1)}${rpeRange("Mobile title size","card.mobile.title_size",14,48,1)}</div><div class="rpe-grid3">${rpeRange("Mobile title spacing","card.mobile.title_spacing",-1,5,0.1)}${rpeRange("Mobile subtitle size","card.mobile.subtitle_size",9,22,1)}${rpeRange("Mobile tagline size","card.mobile.tagline_size",7,18,1)}</div><div class="rpe-grid3">${rpeRange("Mobile footer size","card.mobile.footer_size",8,20,1)}${rpeRange("Mobile stamp size","card.mobile.stamp_size",30,96,1)}${rpeRange("Mobile stamp font size","card.mobile.stamp_font_size",8,30,1)}</div><div class="rpe-grid2">${rpeRange("Mobile horizontal gap","card.mobile.gap_x",0,40,1)}${rpeRange("Mobile vertical gap","card.mobile.gap_y",0,40,1)}</div></details>`;
+ return h;
+}
+function rpeMilestoneLabel(stamp){stamp=+stamp||3;const c=RPE.working.card||{};const l=stamp===6?c.label6:stamp===8?c.label8:c.label3;return MDRewards.getText(l,"en")||("Stamp "+stamp)}
+function rpeTypeFields(s,i){
+ const b=`sections.${i}`,t=s.type;
+ if(t==="digital_card")return rpeCheck("Show earned / available / redeemed summary",`${b}.show_stats`,s.show_stats!==false);
+ if(t==="access")return `<h4 class="rpe-h4">Sign-in labels and messages</h4>`+rpeBi("Email field label",`${b}.options.email_label`,0)+rpeBi("Email code field label",`${b}.options.code_label`,0)+rpeBi("Email code help text",`${b}.options.code_help`,2)+rpeBi("Verify code button text",`${b}.options.code_button`,0)+rpeBi("Message after sending the email",`${b}.options.sent_message`,3)+rpeBi("Signed-in account heading",`${b}.options.signed_title`,0)+rpeBi("Sign-out button text",`${b}.options.signout_label`,0);
+ if(t==="available_rewards")return `<h4 class="rpe-h4">Available rewards messages</h4>`+rpeBi("Ready counter word",`${b}.options.ready_label`,0)+rpeBi("Message when no rewards are available",`${b}.options.empty_text`,2)+rpeBi("Message for signed-out visitors",`${b}.options.login_text`,2);
+ if(t==="reward_history")return `<h4 class="rpe-h4">History blocks</h4>`+`<div class="rpe-grid3">${rpeCheck("Show redeemed rewards",`${b}.options.show_redemptions`,rpeVal(`${b}.options.show_redemptions`,true))}${rpeCheck("Show qualifying orders",`${b}.options.show_orders`,rpeVal(`${b}.options.show_orders`,true))}${rpeCheck("Show recent activity",`${b}.options.show_activity`,rpeVal(`${b}.options.show_activity`,true))}</div>`+rpeBi("Message for signed-out visitors",`${b}.options.login_text`,2);
+ if(t==="milestones")return rpeItems(s,i,"milestones");
+ if(t==="how_it_works"||t==="redemption_instructions")return rpeItems(s,i,"steps");
+ if(t==="terms")return rpeItems(s,i,"terms");
+ if(t==="faq")return rpeItems(s,i,"faq");
+ return "";
+}
+function rpeItems(s,i,kind){
+ const b=`sections.${i}`,items=s.items||[];let h=`<h4 class="rpe-h4">${kind==="milestones"?"Milestone cards":kind==="steps"?"Steps or cards":kind==="terms"?"Rules list":"Questions and answers"}</h4>`;
+ if(kind==="milestones")h+=`<p class="rpe-hint">The big label comes from Digital loyalty card → Milestone labels.</p>`;
+ h+=items.map((it,j)=>{
+  let body="";
+  if(kind==="milestones")body=`<div class="rpe-grid2">${rpeRange("Stamp number",`${b}.items.${j}.stamp`,1,8,1)}<div class="rpe-f"><label>Card label</label><input type="text" value="${esc(rpeMilestoneLabel(it.stamp))}" disabled></div></div>`+rpeBi("Description",`${b}.items.${j}.body`,2);
+  else if(kind==="steps")body=`<div class="rpe-grid2">${rpeText("Icon or step number",`${b}.items.${j}.icon`,"1")}${rpeBi("Title",`${b}.items.${j}.title`,0)}</div>`+rpeBi("Description",`${b}.items.${j}.body`,2);
+  else if(kind==="terms")body=rpeBi("Rule text",`${b}.items.${j}.text`,2);
+  else body=rpeBi("Question",`${b}.items.${j}.q`,2)+rpeBi("Answer",`${b}.items.${j}.a`,3);
+  return `<div class="rpe-item"><div class="rpe-item-head"><span>Item ${j+1}</span><button type="button" class="rpe-mini danger" data-rpeact="delitem" data-i="${i}" data-j="${j}">Remove</button></div>${body}</div>`;
+ }).join("")||`<p class="rpe-hint">No items yet.</p>`;
+ h+=`<button type="button" class="rpe-mini" data-rpeact="additem" data-i="${i}">Add item</button>`;
+ return h;
+}
+function rpeSecFields(s,i){
+ const b=`sections.${i}`,btn=s.button||{};
+ let h=`<div class="rpe-grid2">${rpeText("Section name (admin label)",`${b}.name`)}<div class="rpe-f"><label>Section type</label><input type="text" value="${esc((MDRewards.SECTION_TYPES.find(x=>x.type===s.type)||{}).label||s.type)}" disabled></div></div>`;
+ h+=`<div class="rpe-grid2">${rpeColor("Section background",`${b}.background`,s.background)}${rpeColor("Text color override",`${b}.text_color`,s.text_color||"")}</div>`+rpeColor("Accent color override",`${b}.accent_color`,s.accent_color||"")+rpeImageBox("Section background image",`${b}.background_image`);
+ h+=`<div class="rpe-grid3">${rpeSel("Alignment",`${b}.align`,s.align||"left",[["left","Left"],["center","Center"],["right","Right"]])}${rpeSel("Layout",`${b}.layout`,s.layout||"default",[["default","Default"],["split","Text and image side by side"]])}${rpeSel("Columns",`${b}.columns`,s.columns||3,[[1,"1"],[2,"2"],[3,"3"],[4,"4"]])}</div>`;
+ h+=`<div class="rpe-grid3">${rpeNumber("Max width (0 = page width)",`${b}.max_width`,0,1600,10)}${rpeRange("Top padding",`${b}.padding_top`,0,100,2)}${rpeRange("Bottom padding",`${b}.padding_bottom`,0,100,2)}</div><div class="rpe-grid3">${rpeRange("Side padding",`${b}.padding_x`,0,60,2)}${rpeRange("Top margin",`${b}.margin_top`,0,80,2)}${rpeRange("Bottom margin",`${b}.margin_bottom`,0,80,2)}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Border width",`${b}.border_width`,0,8,1)}${rpeSel("Border style",`${b}.border_style`,s.border_style||"solid",[["solid","Solid"],["dashed","Dashed"],["dotted","Dotted"]])}${rpeRange("Corner radius",`${b}.border_radius`,0,40,1)}</div>`+rpeColor("Border color",`${b}.border_color`,s.border_color||"");
+ h+=rpeImageBox("Section image",`${b}.image`)+rpeBi("Image alt text",`${b}.image_alt`,0)+`<div class="rpe-grid2">${rpeSel("Image position",`${b}.image_side`,s.image_side||"right",[["right","Right"],["left","Left"],["top","Top"],["bottom","Bottom"]])}${rpeRange("Image corner radius",`${b}.image_radius`,0,40,1)}</div>`;
+ h+=`<h4 class="rpe-h4">Content</h4>`+rpeBi("Small heading above the title",`${b}.eyebrow`,0)+rpeBi("Title",`${b}.title`,0)+rpeBi("Subtitle",`${b}.subtitle`,2)+rpeBi("Body text",`${b}.body`,3);
+ h+=`<h4 class="rpe-h4">Button (optional)</h4>`+rpeBi("Button text",`${b}.button.label`,0)+`<div class="rpe-grid2">${rpeText("Button link",`${b}.button.url`,"#/menu")}${rpeSel("Button style",`${b}.button.style`,btn.style||"solid",[["solid","Solid"],["outline","Outline"]])}</div><div class="rpe-grid2">${rpeColor("Button background override",`${b}.button.background`,btn.background||"")}${rpeColor("Button text override",`${b}.button.text_color`,btn.text_color||"")}</div>`;
+ h+=rpeTypeFields(s,i);
+ return h;
+}
+function rpeSecCard(s,i){
+ const typeLabel=(MDRewards.SECTION_TYPES.find(x=>x.type===s.type)||{}).label||s.type,open=RPE.open===i;
+ return `<div class="rpe-sec${s.visible===false?" rpe-hidden":""}"><div class="rpe-sec-head"><button type="button" class="rpe-sec-title" data-rpeact="fold" data-i="${i}"><span>${open?"▾":"▸"}</span><span>${i+1}. ${esc(s.name||typeLabel)}</span><span class="rpe-chip">${esc(typeLabel)}</span>${s.visible===false?'<span class="rpe-chip">Hidden</span>':""}</button><div class="rpe-sec-actions"><button type="button" class="rpe-mini" data-rpeact="up" data-i="${i}" ${i===0?"disabled":""} aria-label="Move section up">↑</button><button type="button" class="rpe-mini" data-rpeact="down" data-i="${i}" ${i===(RPE.working.sections||[]).length-1?"disabled":""} aria-label="Move section down">↓</button><button type="button" class="rpe-mini" data-rpeact="toggle" data-i="${i}">${s.visible===false?"Show":"Hide"}</button><button type="button" class="rpe-mini" data-rpeact="dup" data-i="${i}">Duplicate</button><button type="button" class="rpe-mini danger" data-rpeact="del" data-i="${i}">Delete</button></div></div>${open?`<div class="rpe-sec-body">${rpeSecFields(s,i)}</div>`:""}</div>`;
+}
+function rpeEditHtml(){
+ const secs=RPE.working.sections||[],opts=MDRewards.SECTION_TYPES.map(x=>`<option value="${esc(x.type)}">${esc(x.label)}</option>`).join(""),secHtml=secs.map((s,i)=>rpeSecCard(s,i)).join("")||'<p class="rpe-hint">No sections yet. Add one above.</p>';
+ return rpeGroup("Page style, colors, fonts and buttons",false,rpePagePanel())+rpeGroup("Digital loyalty card",false,rpeCardPanel())+rpeGroup("Page sections",true,`<p class="rpe-hint">Add, hide, reorder, duplicate or delete sections. Changes stay in the draft until you publish.</p><div class="rpe-addrow"><select id="rpeNewType" aria-label="New section type">${opts}</select><button type="button" class="btn s" data-rpeact="addsec">Add section</button></div>`+secHtml);
+}
+function rpeShell(){
+ return `<div class="rpe-top"><div style="flex:1;min-width:240px"><h1>Rewards page editor</h1><p class="sub">Design the full customer Rewards page without code. Save Draft stays private. Publish Changes updates the live page.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><div class="rpe-state" id="rpeDraftState"></div><div class="rpe-state" id="rpePubState"></div></div></div><div class="rpe-top-actions"><button type="button" class="btn o" data-rpeact="save">SAVE DRAFT</button><button type="button" class="btn" data-rpeact="publish">PUBLISH CHANGES</button></div></div><div class="rpe-msg" id="rpeMsg" role="status"></div>
+ <div class="rpe-layout"><div class="rpe-edit" id="rpeEdit">${rpeEditHtml()}</div><div class="rpe-side"><div class="rpe-prevbar"><button type="button" class="rpe-ui" data-rpeui="draft">Draft preview</button><button type="button" class="rpe-ui" data-rpeui="published">Published page</button><span style="flex:1"></span><button type="button" class="rpe-ui" data-rpeui="desktop">Desktop</button><button type="button" class="rpe-ui" data-rpeui="mobile">Mobile</button></div><div class="rpe-prevbar"><button type="button" class="rpe-ui" data-rpeui="signedin">Customer signed in</button><button type="button" class="rpe-ui" data-rpeui="signedout">Signed out</button><span style="flex:1"></span><button type="button" class="rpe-ui" data-rpeui="en">EN</button><button type="button" class="rpe-ui" data-rpeui="es">ES</button></div><p class="rpe-prevnote">Preview only. Draft preview shows your saved draft plus current editor changes. The live page changes only after you click Publish Changes and confirm.</p><div class="rpe-frame-wrap" id="rpeFrameWrap"><iframe id="rpePreview" class="rpe-frame" title="Rewards page live preview" sandbox="allow-same-origin"></iframe></div></div></div>`;
+}
+async function rewardsEditorAdmin(){
+ const [d,p]=await Promise.all([sv("md_rewards_page_draft",null),sv("md_rewards_page_published",null)]);
+ RPE.published=MDRewards.mergeConfig(p||{});
+ RPE.draft=d?MDRewards.mergeConfig(d):null;
+ RPE.working=RPE.draft?MDRewards.clone(RPE.draft):MDRewards.clone(RPE.published);
+ RPE.dirty=false;RPE.previewMode="draft";RPE.viewport="desktop";RPE.sample="signedin";RPE.lang="en";RPE.open=null;
+ return rpeShell();
+}
+function rpeStatus(){
+ const ds=$("#rpeDraftState"),ps=$("#rpePubState");
+ if(ds)ds.innerHTML=`<b>Draft</b>${RPE.draft&&RPE.draft.meta&&RPE.draft.meta.updated_at?"Saved "+esc(new Date(RPE.draft.meta.updated_at).toLocaleString()):"No saved draft yet"}${RPE.dirty?" • Unsaved editor changes":""}`;
+ if(ps)ps.innerHTML=`<b>Live page</b>${RPE.published&&RPE.published.meta&&RPE.published.meta.published_at?"Published "+esc(new Date(RPE.published.meta.published_at).toLocaleString()):"Built-in default design (not published yet)"}`;
+}
+function rpeSyncUI(){
+ const map={draft:RPE.previewMode==="draft",published:RPE.previewMode==="published",desktop:RPE.viewport==="desktop",mobile:RPE.viewport==="mobile",signedin:RPE.sample==="signedin",signedout:RPE.sample==="signedout",en:RPE.lang==="en",es:RPE.lang==="es"};
+ document.querySelectorAll("[data-rpeui]").forEach(b=>b.classList.toggle("on",!!map[b.dataset.rpeui]));
+ const fw=$("#rpeFrameWrap");if(fw)fw.classList.toggle("mobile",RPE.viewport==="mobile");
+ rpeStatus();
+}
+function rpePreview(){
+ const ifr=$("#rpePreview");if(!ifr||!window.MDRewards||!RPE.working)return;
+ const cfg=RPE.previewMode==="published"?RPE.published:RPE.working,signed=RPE.sample==="signedin";
+ const html=MDRewards.render({config:cfg,lang:RPE.lang,data:signed?MDRewards.sampleData():null,signedIn:signed,mode:"preview",authState:{email:"",sent:false,msg:"",err:false}});
+ let sc=0;try{sc=ifr.contentWindow.scrollY||0}catch(e){}
+ ifr.onload=()=>{try{ifr.contentWindow.scrollTo(0,sc)}catch(e){}};
+ const base=new URL("./",location.href).href,css=new URL("rewards-page.css",location.href).href;
+ ifr.srcdoc=`<!DOCTYPE html><html lang="${RPE.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${esc(base)}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="${esc(css)}"><style>html,body{margin:0;padding:0;background:#F7F1E8}body{overflow-x:hidden}</style></head><body>${html}</body></html>`;
+}
+function rpeAfterRender(){rpeSyncUI();rpePreview();rpeStatus()}
+function rpeRefreshEditor(){const box=$("#rpeEdit");if(!box)return;const sc=box.scrollTop;box.innerHTML=rpeEditHtml();box.scrollTop=sc;rpePreview();rpeStatus()}
+function rpeSetMsg(text,err){const m=$("#rpeMsg");if(!m)return;m.className="rpe-msg"+(err?" err":text?" ok":"");m.textContent=text||""}
+async function rpeEditorEmail(){try{const s=await sb.auth.getSession();return (s.data&&s.data.session&&s.data.session.user&&s.data.session.user.email)||""}catch(e){return ""}}
+async function rpeSaveDraft(){
+ try{
+  const c=MDRewards.mergeConfig(MDRewards.clone(RPE.working)),now=new Date().toISOString(),email=await rpeEditorEmail();
+  c.meta=Object.assign({},c.meta||{},{updated_at:now,updated_by:email});delete c.meta.published_at;
+  await setS("md_rewards_page_draft",c,false);
+  RPE.draft=MDRewards.clone(c);RPE.working=MDRewards.clone(c);RPE.dirty=false;
+  rpeStatus();rpeRefreshEditor();
+  rpeSetMsg("Draft saved privately at "+new Date(now).toLocaleString()+". The live customer page did not change.",false);
+  toast("Draft saved privately. The live page is unchanged.");
+ }catch(e){fail(e);rpeSetMsg("Draft was not saved. "+((e&&e.message)||"Unknown error."),true)}
+}
+async function rpePublish(){
+ if(!confirm("Publish these changes to the live customer-facing Rewards page?\n\nCustomers will see the new page immediately. The previous live version will be replaced."))return;
+ const base=MDRewards.mergeConfig(MDRewards.clone(RPE.working)),email=await rpeEditorEmail(),now=new Date().toISOString();
+ const draftCfg=MDRewards.clone(base);draftCfg.meta=Object.assign({},base.meta||{},{updated_at:now,updated_by:email});delete draftCfg.meta.published_at;
+ const pubCfg=MDRewards.clone(base);pubCfg.meta=Object.assign({},base.meta||{},{updated_at:now,published_at:now,published_by:email});
+ try{await setS("md_rewards_page_draft",draftCfg,false);RPE.draft=MDRewards.clone(draftCfg);RPE.working=MDRewards.clone(draftCfg);RPE.dirty=false;rpeStatus();}
+ catch(e){fail(e);rpeSetMsg("Publishing stopped because the draft could not be saved. The live page did not change.",true);return}
+ try{
+  await setS("md_rewards_page_published",pubCfg,true);
+  RPE.published=MDRewards.clone(pubCfg);RPE.dirty=false;
+  rpeStatus();rpePreview();
+  rpeSetMsg("Published successfully at "+new Date(now).toLocaleString()+". The live customer page now uses these changes.",false);
+  toast("Published. The live Rewards page was updated.");
+ }catch(e){fail(e);rpeSetMsg("Publishing failed. The previous published page is still live. Your draft was saved and is safe.",true)}
+}
+let RPE_TIMER=null;
+function rpeQueuePreview(){clearTimeout(RPE_TIMER);RPE_TIMER=setTimeout(()=>rpePreview(),180)}
+function rpeHandleInput(t,immediate){
+ if(!t||!t.dataset||!t.dataset.rpe||!RPE.working)return;
+ const path=t.dataset.rpe;let v;
+ if(t.type==="checkbox")v=t.checked;else if(t.dataset.type==="number")v=t.value===""?0:+t.value;else v=t.value;
+ rpeSetPath(RPE.working,path,v);
+ const box=t.closest(".rpe-color");
+ if(box){if(t.type==="color"){const sib=box.querySelector(".rpe-color-text");if(sib)sib.value=v}else if(/^#[0-9a-f]{6}$/i.test(String(v).trim())){const p=box.querySelector('input[type="color"]');if(p)p.value=String(v).trim()}}
+ const show=t.dataset.type==="number"?Math.round(v*100)/100:v;
+ document.querySelectorAll("[data-rpev]").forEach(x=>{if(x.dataset.rpev===path)x.textContent=show});
+ RPE.dirty=true;rpeStatus();if(immediate)rpePreview();else rpeQueuePreview();
+}
+document.addEventListener("input",e=>rpeHandleInput(e.target,false));
+document.addEventListener("change",async e=>{
+ const t=e.target;if(!t||!t.dataset)return;
+ if(t.dataset.rpeImg){const f=t.files&&t.files[0];if(!f)return;try{toast("Uploading image…");const n=await upImg(f);rpeSetPath(RPE.working,t.dataset.rpeImg,n.url);document.querySelectorAll('.rpe-img input[type="text"][data-rpe]').forEach(x=>{if(x.dataset.rpe===t.dataset.rpeImg)x.value=n.url});RPE.dirty=true;rpeStatus();rpePreview();toast("Image uploaded into the draft preview.")}catch(err){fail(err)}finally{t.value=""}return}
+ if(t.dataset.rpe)rpeHandleInput(t,true);
+});
+document.addEventListener("click",async e=>{
+ const ui=e.target.closest("[data-rpeui]");if(ui){const k=ui.dataset.rpeui;if(k==="draft"||k==="published")RPE.previewMode=k;else if(k==="desktop"||k==="mobile")RPE.viewport=k;else if(k==="signedin"||k==="signedout")RPE.sample=k;else if(k==="en"||k==="es")RPE.lang=k;rpeSyncUI();rpePreview();return}
+ const b=e.target.closest("[data-rpeact]");if(!b||!RPE.working)return;const a=b.dataset.rpeact,secs=RPE.working.sections||[],i=+b.dataset.i;
+ if(a==="save"){if(b.disabled)return;b.disabled=true;try{await rpeSaveDraft()}finally{b.disabled=false}return}
+ if(a==="publish"){if(b.disabled)return;b.disabled=true;try{await rpePublish()}finally{b.disabled=false}return}
+ if(a==="addsec"){const sel=$("#rpeNewType"),type=sel?sel.value:"custom",base=(MDRewards.DEFAULT_CONFIG.sections||[]).find(x=>x.type===type)||MDRewards.DEFAULT_CONFIG.sections[MDRewards.DEFAULT_CONFIG.sections.length-1],s=MDRewards.clone(base);s.id=MDRewards.uid(type);s.name=(MDRewards.SECTION_TYPES.find(x=>x.type===type)||{}).label||type;s.visible=true;RPE.working.sections=secs;RPE.working.sections.push(s);RPE.open=RPE.working.sections.length-1;RPE.dirty=true;rpeRefreshEditor();return}
+ if(a==="fold"){RPE.open=RPE.open===i?null:i;rpeRefreshEditor();return}
+ if(a==="up"||a==="down"){const j=i+(a==="up"?-1:1);if(j<0||j>=secs.length)return;[secs[i],secs[j]]=[secs[j],secs[i]];if(RPE.open===i)RPE.open=j;else if(RPE.open===j)RPE.open=i;RPE.dirty=true;rpeRefreshEditor();return}
+ if(a==="toggle"){secs[i].visible=secs[i].visible===false;RPE.dirty=true;rpeRefreshEditor();return}
+ if(a==="dup"){const s=MDRewards.clone(secs[i]);s.id=MDRewards.uid(s.type);s.name=(s.name||"Section")+" copy";s.visible=true;secs.splice(i+1,0,s);RPE.open=i+1;RPE.dirty=true;rpeRefreshEditor();return}
+ if(a==="del"){if(!confirm("Delete the section \""+(secs[i].name||secs[i].type)+"\"? This removes it from the draft. You can still publish the current live page unchanged."))return;secs.splice(i,1);if(RPE.open===i)RPE.open=null;else if(RPE.open>i)RPE.open--;RPE.dirty=true;rpeRefreshEditor();return}
+ if(a==="additem"){const s=secs[i],t=s.type;if(!t)return;let it={};if(t==="milestones")it={stamp:3,body:{en:"",es:""}};else if(t==="how_it_works"||t==="redemption_instructions")it={icon:"✦",title:{en:"New step",es:"Nuevo paso"},body:{en:"",es:""}};else if(t==="terms")it={text:{en:"",es:""}};else if(t==="faq")it={q:{en:"Question",es:"Pregunta"},a:{en:"",es:""}};else return;s.items=s.items||[];s.items.push(it);RPE.open=i;RPE.dirty=true;rpeRefreshEditor();return}
+ if(a==="delitem"){const s=secs[i],j=+b.dataset.j;if(!s||!Array.isArray(s.items))return;s.items.splice(j,1);RPE.open=i;RPE.dirty=true;rpeRefreshEditor();return}
+});
+window.addEventListener("beforeunload",e=>{if(RPE.dirty){e.preventDefault();e.returnValue=""}});
+
 /* ---------- start ---------- */
 if(sb){sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_OUT"){clearTimeout(idle);localStorage.removeItem("md_last");showLogin()}if(ev==="PASSWORD_RECOVERY")showRecovery()});sb.auth.getSession().then(({data})=>{if(data.session&&stale())sb.auth.signOut();else if(data.session)enter();else showLogin()})}else showLogin();
 </script>
