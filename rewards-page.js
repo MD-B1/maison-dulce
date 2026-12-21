@@ -65,6 +65,42 @@ const DEFAULT_CONFIG={
   bg_image:"",top_image:"",bottom_image:"",show_stats:true,
   mobile:{outer_padding:20,inner_padding:14,stamp_size:59,gap_x:8,gap_y:14,title_size:21,subtitle_size:13,tagline_size:11,footer_size:12,title_spacing:0.6,stamp_font_size:15}
  },
+ placements:{
+  header:{
+   visible:true,show_desktop:true,show_mobile:true,
+   text:T("Sign In / Sign Up","Iniciar sesión / Crear cuenta"),
+   url:"#/rewards/access",position:"right",
+   padding_y:10,padding_x:18,radius:999,font_size:12,letter_spacing:0.12,
+   margin_left:0,margin_right:0,
+   background:"#F4DDE3",text_color:"#49383D",border_color:"#D9C4A5",border_width:1,
+   font:"Montserrat"
+  },
+  footer:{
+   visible:true,position:"after_columns",
+   heading:T("Maison Dulce Rewards","Recompensas Maison Dulce"),
+   description:T("Join Maison Dulce Rewards and earn sweet rewards with qualifying orders.","Únete a Maison Dulce Rewards y obtén dulces recompensas con pedidos que cumplan los requisitos."),
+   link_label:T("Sign In / Sign Up","Iniciar sesión / Crear cuenta"),
+   url:"#/rewards/access",
+   background:"rgba(247,241,232,.04)",text_color:"#F7F1E8",heading_color:"#D9C4A5",
+   link_background:"#D9C4A5",link_text:"#49383D",link_border_color:"#D9C4A5",link_border_width:1,
+   padding_top:22,padding_bottom:22,padding_x:24,margin_top:32,margin_bottom:0,
+   border_width:1,border_color:"rgba(217,196,165,.3)",border_style:"solid",radius:14,align:"left",
+   heading_font:"Montserrat",body_font:"Lato",heading_size:12,body_size:14,link_font_size:11,
+   heading_spacing:0.14,link_radius:999,link_padding_y:11,link_padding_x:20
+  },
+  order_reminder:{
+   visible:true,show_desktop:true,show_mobile:true,
+   position:"before_submit",
+   text:T("Have you joined Maison Dulce Rewards? Earn sweet rewards with qualifying orders.","¿Ya formas parte de Maison Dulce Rewards? Obtén recompensas con pedidos que cumplan los requisitos."),
+   link_label:T("Sign In / Sign Up","Iniciar sesión / Crear cuenta"),
+   url:"#/rewards/access",
+   background:"#FCF6EF",text_color:"#49383D",
+   link_background:"#49383D",link_text:"#F7F1E8",link_border_color:"#49383D",link_border_width:1,
+   border_width:1,border_color:"rgba(217,196,165,.6)",border_style:"solid",radius:14,
+   padding_top:18,padding_bottom:18,padding_x:20,margin_top:24,margin_bottom:18,
+   align:"left",font:"Lato",text_size:15,link_font_size:11,link_radius:999,link_padding_y:11,link_padding_x:20
+  }
+ },
  sections:[
   sec("intro","intro","Rewards introduction",{
    eyebrow:T("Maison Dulce Rewards","Maison Dulce Rewards"),
@@ -73,14 +109,15 @@ const DEFAULT_CONFIG={
    layout:"split",image_alt:T("Maison Dulce desserts","Postres de Maison Dulce"),
    button:{label:T("",""),url:"#/menu",style:"solid",background:"",text_color:""}
   }),
-  sec("digital_card","digital_card","Digital loyalty card",{align:"center",show_stats:true}),
   sec("access","access","Account access",{
-   title:T("Access your rewards","Accede a tus recompensas"),
-   subtitle:T("Enter the email used on your Maison Dulce orders. We will send a secure sign-in link. No password is needed, and guest ordering stays the same.","Escribe el correo usado en tus pedidos de Maison Dulce. Te enviaremos un enlace seguro para iniciar sesión. No necesitas contraseña y los pedidos como invitado siguen igual."),
+   title:T("Create Account / Sign In","Crear cuenta / Iniciar sesión"),
+   subtitle:T("Enter your email to create your Maison Dulce Rewards account or sign in. We will send a secure sign-in link or code to your email. No password is needed, and guest ordering stays available.","Escribe tu correo para crear tu cuenta de Maison Dulce Rewards o iniciar sesión. Te enviaremos un enlace o código seguro a tu correo. No necesitas contraseña y los pedidos como invitado siguen disponibles."),
    body:T("",""),
-   button:{label:T("Email me a secure link","Envíame un enlace seguro"),url:"",style:"solid",background:"",text_color:""},
+   background:"#FCF6EF",border_width:1,border_color:"rgba(217,196,165,.6)",border_radius:16,padding_top:30,padding_bottom:30,padding_x:26,
+   button:{label:T("Create Account / Sign In","Crear cuenta / Iniciar sesión"),url:"",style:"solid",background:"",text_color:""},
    options:{email_label:T("Email","Correo electrónico"),code_label:T("Email code","Código del correo"),code_help:T("If your email shows a code instead of a link, enter it here.","Si tu correo muestra un código en lugar de un enlace, escríbelo aquí."),code_button:T("Verify code","Verificar código"),sent_message:T("Check your email for a secure sign-in link. Opening it on this device brings you back to your rewards. If your email shows a code, enter it above.","Revisa tu correo para ver el enlace seguro de inicio de sesión. Al abrirlo en este dispositivo vuelves a tus recompensas. Si tu correo muestra un código, escríbelo arriba."),signed_title:T("Your rewards account","Tu cuenta de recompensas"),signout_label:T("Sign out","Cerrar sesión")}
   }),
+  sec("digital_card","digital_card","Digital loyalty card",{align:"center",show_stats:true}),
   sec("milestones","milestones","Reward milestones",{
    title:T("Reward milestones","Niveles de recompensa"),
    subtitle:T("Three sweet milestones on every card.","Tres dulces logros en cada tarjeta."),
@@ -140,7 +177,7 @@ const DEFAULT_CONFIG={
    items:[
     {q:T("How do I earn a stamp?","¿Cómo gano un sello?"),a:T("Each completed, fully paid order of $25 or more earns one stamp automatically.","Cada pedido completado y pagado en su totalidad de $25 o más gana un sello automáticamente.")},
     {q:T("When can I use a reward?","¿Cuándo puedo usar una recompensa?"),a:T("Rewards are redeemed on a future eligible order and cannot be combined with other promotions.","Las recompensas se canjean en un pedido futuro que califique y no se pueden combinar con otras promociones.")},
-    {q:T("Do I need an account?","¿Necesito una cuenta?"),a:T("No password is needed. Verify your order email with a secure link to view and redeem rewards. Guest ordering stays available.","No necesitas contraseña. Verifica tu correo de pedido con un enlace seguro para ver y canjear recompensas. Los pedidos como invitado siguen disponibles.")},
+    {q:T("Do I need an account?","¿Necesito una cuenta?"),a:T("You can create a rewards account or sign in with your email. No password is needed. We send a secure link or code to your email. Guest ordering stays available.","Puedes crear una cuenta de recompensas o iniciar sesión con tu correo. No necesitas contraseña. Te enviamos un enlace o código seguro a tu correo. Los pedidos como invitado siguen disponibles.")},
     {q:T("Are physical punch cards still valid?","¿Las tarjetas físicas siguen siendo válidas?"),a:T("Yes. The digital card supplements the physical program.","Sí. La tarjeta digital complementa el programa físico.")}
    ]
   }),
@@ -316,12 +353,17 @@ function renderCard(cfg,lang,data,signedIn){
  const active=signedIn&&data?(+data.punch_count||0):0;
  const cardStart=active===0?0:Math.floor((active-1)/8)*8;
  const cardPos=active===0?0:active-cardStart;
+ const reduceMotion=typeof window!=="undefined"&&window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const prev=data&&data.previous_punch_count!=null?+data.previous_punch_count:NaN;
+ const fresh=[];
+ if(signedIn&&isFinite(prev)&&active>prev)for(let pos=1;pos<=cardPos;pos++)if(cardStart+pos>prev)fresh.push(pos);
  const labels=[1,2,3,4,5,6,7,8].map(pos=>{
   const reward=pos===3||pos===6||pos===8,filled=pos<=cardPos;
   const label=reward?cardLabel(c,pos,lang):"";
   const mark=filled?iconHtml(c.earned_icon):(reward?"":iconHtml(c.unearned_icon));
   const badge=filled&&iconMark(c.earned_icon)?`<i class="mdr-stamp-check" aria-hidden="true">${esc(iconMark(c.earned_icon))}</i>`:"";
-  return `<div class="mdr-stamp${filled?" mdr-filled":""}${reward?" mdr-reward":""}" aria-label="${esc((reward?label.replace(/\n/g," ")+" — ":"")+(filled?"stamp collected":"empty stamp"))}">${reward?`<span class="mdr-stamp-label">${fmtRewardLabel(label)}</span>`:""}${mark}${badge}</div>`;
+  const isNew=!reduceMotion&&fresh.includes(pos);
+  return `<div class="mdr-stamp${filled?" mdr-filled":""}${reward?" mdr-reward":""}${isNew?" mdr-card-stamp-new":""}" aria-label="${esc((reward?label.replace(/\n/g," ")+" — ":"")+(filled?"stamp collected":"empty stamp"))}">${reward?`<span class="mdr-stamp-label">${fmtRewardLabel(label)}</span>`:""}${mark}${badge}</div>`;
  }).join("");
  const title=getText(c.title,lang),tagline=getText(c.tagline,lang),subtitle=getText(c.subtitle,lang);
  const innerBg=c.bg_image?`background-image:linear-gradient(rgba(252,246,239,.86),rgba(252,246,239,.86)),url("${esc(c.bg_image)}")`:"";
@@ -514,5 +556,71 @@ function sampleData(){
   ]
  };
 }
-window.MDRewards={DEFAULT_CONFIG,mergeConfig,render,sampleData,FONTS,ICONS,SECTION_TYPES,uid,clone,getText};
+/* ---- Shared header, footer and Order Request placement components ---- */
+function pTxt(v,lang,en,es){const t=getText(v,lang);return t||(lang==="es"?es:en)}
+function pNum(v,d){const n=+v;return isFinite(n)?n:d}
+function pFont(v,fb){return `'${String(v||fb||"Montserrat").replace(/'/g,"")}',${fb==="Lato"?"system-ui,sans-serif":"Georgia,serif"}`}
+function pCfg(cfg,key){return (cfg&&cfg.placements&&cfg.placements[key])||{}}
+function headerLinkHtml(config,lang,opts){
+ const cfg=mergeConfig(config||{}),c=pCfg(cfg,"header");
+ if(c.visible===false)return "";
+ const label=pTxt(c.text,lang,"Sign In / Sign Up","Iniciar sesión / Crear cuenta");
+ const cls="hrew mdl-hlink"+(c.position==="left"?" hrew-left":"")+(!(opts&&opts.noHide)&&c.show_desktop===false?" hrew-hide-d":"")+(!(opts&&opts.noHide)&&c.show_mobile===false?" hrew-hide-m":"")+(opts&&opts.active?" on":"");
+ const st=[
+  `--mdl-h-bg:${esc(c.background||"#F4DDE3")}`,`--mdl-h-text:${esc(c.text_color||"#49383D")}`,`--mdl-h-border:${esc(c.border_color||"#D9C4A5")}`,
+  `--mdl-h-bw:${pNum(c.border_width,1)}px`,`--mdl-h-radius:${pNum(c.radius,999)}px`,`--mdl-h-py:${pNum(c.padding_y,10)}px`,`--mdl-h-px:${pNum(c.padding_x,18)}px`,
+  `--mdl-h-fs:${pNum(c.font_size,12)}px`,`--mdl-h-ls:${pNum(c.letter_spacing,0.12)}em`,`--mdl-h-font:${esc(pFont(c.font,"Montserrat"))}`,
+  `margin-left:${pNum(c.margin_left,0)}px`,`margin-right:${pNum(c.margin_right,0)}px`
+ ].join(";");
+ return `<a class="${cls}"${opts&&opts.id?` id="${esc(opts.id)}"`: ""} href="${esc(c.url||"#/rewards/access")}" style="${st}">${esc(label)}</a>`;
+}
+function footerRewardsHtml(config,lang){
+ const cfg=mergeConfig(config||{}),c=pCfg(cfg,"footer");
+ if(c.visible===false)return "";
+ const heading=pTxt(c.heading,lang,"Maison Dulce Rewards","Recompensas Maison Dulce");
+ const desc=pTxt(c.description,lang,"Join Maison Dulce Rewards and earn sweet rewards with qualifying orders.","Únete a Maison Dulce Rewards y obtén dulces recompensas con pedidos que cumplan los requisitos.");
+ const label=pTxt(c.link_label,lang,"Sign In / Sign Up","Iniciar sesión / Crear cuenta");
+ if(!heading&&!desc&&!label)return "";
+ const st=[
+  `--mdl-f-bg:${esc(c.background||"rgba(247,241,232,.04)")}`,`--mdl-f-text:${esc(c.text_color||"#F7F1E8")}`,`--mdl-f-head:${esc(c.heading_color||"#D9C4A5")}`,
+  `--mdl-f-lbg:${esc(c.link_background||"#D9C4A5")}`,`--mdl-f-ltext:${esc(c.link_text||"#49383D")}`,`--mdl-f-lbc:${esc(c.link_border_color||"#D9C4A5")}`,`--mdl-f-lbw:${pNum(c.link_border_width,1)}px`,
+  `--mdl-f-pt:${pNum(c.padding_top,22)}px`,`--mdl-f-pb:${pNum(c.padding_bottom,22)}px`,`--mdl-f-px:${pNum(c.padding_x,24)}px`,`--mdl-f-mt:${pNum(c.margin_top,32)}px`,`--mdl-f-mb:${pNum(c.margin_bottom,0)}px`,
+  `--mdl-f-bw:${pNum(c.border_width,1)}px`,`--mdl-f-bs:${esc(c.border_style||"solid")}`,`--mdl-f-bc:${esc(c.border_color||"rgba(217,196,165,.3)")}`,`--mdl-f-rad:${pNum(c.radius,14)}px`,
+  `--mdl-f-hfont:${esc(pFont(c.heading_font,"Montserrat"))}`,`--mdl-f-bfont:${esc(pFont(c.body_font,"Lato"))}`,`--mdl-f-hfs:${pNum(c.heading_size,12)}px`,`--mdl-f-hls:${pNum(c.heading_spacing,0.14)}em`,`--mdl-f-bfs:${pNum(c.body_size,14)}px`,
+  `--mdl-f-lfs:${pNum(c.link_font_size,11)}px`,`--mdl-f-lrad:${pNum(c.link_radius,999)}px`,`--mdl-f-lpy:${pNum(c.link_padding_y,11)}px`,`--mdl-f-lpx:${pNum(c.link_padding_x,20)}px`
+ ].join(";");
+ return `<div class="mdl-ftrew mdl-ftrew-${esc(c.align||"left")}" style="${st}"><div class="mdl-ftrew-copy">${heading?`<h4>${esc(heading)}</h4>`:""}${desc?`<p>${esc(desc)}</p>`:""}</div>${label?`<a class="mdl-ftrew-link" href="${esc(c.url||"#/rewards/access")}">${esc(label)}</a>`:""}</div>`;
+}
+function orderReminderHtml(config,lang,opts){
+ const cfg=mergeConfig(config||{}),c=pCfg(cfg,"order_reminder");
+ if(c.visible===false)return "";
+ const text=pTxt(c.text,lang,"Have you joined Maison Dulce Rewards? Earn sweet rewards with qualifying orders.","¿Ya formas parte de Maison Dulce Rewards? Obtén recompensas con pedidos que cumplan los requisitos.");
+ const label=pTxt(c.link_label,lang,"Sign In / Sign Up","Iniciar sesión / Crear cuenta");
+ if(!text&&!label)return "";
+ const cls="mdl-ordrem mdl-ordrem-"+esc(c.align||"left")+(!(opts&&opts.noHide)&&c.show_desktop===false?" mdl-ordrem-hide-desktop":"")+(!(opts&&opts.noHide)&&c.show_mobile===false?" mdl-ordrem-hide-mobile":"");
+ const st=[
+  `--mdl-o-bg:${esc(c.background||"#FCF6EF")}`,`--mdl-o-text:${esc(c.text_color||"#49383D")}`,`--mdl-o-lbg:${esc(c.link_background||"#49383D")}`,`--mdl-o-ltext:${esc(c.link_text||"#F7F1E8")}`,`--mdl-o-lbc:${esc(c.link_border_color||"#49383D")}`,`--mdl-o-lbw:${pNum(c.link_border_width,1)}px`,
+  `--mdl-o-pt:${pNum(c.padding_top,18)}px`,`--mdl-o-pb:${pNum(c.padding_bottom,18)}px`,`--mdl-o-px:${pNum(c.padding_x,20)}px`,`--mdl-o-mt:${pNum(c.margin_top,24)}px`,`--mdl-o-mb:${pNum(c.margin_bottom,18)}px`,
+  `--mdl-o-bw:${pNum(c.border_width,1)}px`,`--mdl-o-bs:${esc(c.border_style||"solid")}`,`--mdl-o-bc:${esc(c.border_color||"rgba(217,196,165,.6)")}`,`--mdl-o-rad:${pNum(c.radius,14)}px`,
+  `--mdl-o-font:${esc(pFont(c.font,"Lato"))}`,`--mdl-o-fs:${pNum(c.text_size,15)}px`,`--mdl-o-lfs:${pNum(c.link_font_size,11)}px`,`--mdl-o-lrad:${pNum(c.link_radius,999)}px`,`--mdl-o-lpy:${pNum(c.link_padding_y,11)}px`,`--mdl-o-lpx:${pNum(c.link_padding_x,20)}px`
+ ].join(";");
+ return `<div class="${cls}" role="note" style="${st}"><p class="mdl-ordrem-text">${esc(text)}</p>${label?`<a class="mdl-ordrem-link" href="${esc(c.url||"#/rewards/access")}">${esc(label)}</a>`:""}</div>`;
+}
+function placementPreviewHtml(config,lang,viewport){
+ const cfg=mergeConfig(config||{}),mobile=viewport==="mobile",hc=pCfg(cfg,"header"),oc=pCfg(cfg,"order_reminder"),fc=pCfg(cfg,"footer");
+ const showH=hc.visible!==false&&(mobile?hc.show_mobile!==false:hc.show_desktop!==false);
+ const showO=oc.visible!==false&&(mobile?oc.show_mobile!==false:oc.show_desktop!==false);
+ const off=`<span class="mdl-prev-off">Hidden on this screen size</span>`;
+ const posO={after_summary:"After the order summary",before_submit:"Before the final submission area",after_submit:"After the submit button"}[oc.position]||"Before the final submission area";
+ const posF={before_columns:"Before footer columns",after_columns:"After footer columns",after_copyright:"After copyright"}[fc.position]||"After footer columns";
+ const h=showH?headerLinkHtml(cfg,lang,{noHide:true}):off;
+ const o=showO?orderReminderHtml(cfg,lang,{noHide:true}):off;
+ const f=footerRewardsHtml(cfg,lang)||off;
+ return `<div class="mdl-prev${mobile?" mdl-prev-mobile":""}">
+  <div class="mdl-prev-block"><p class="mdl-prev-label">Header link · ${mobile?"mobile":"desktop"}</p><div class="mdl-prev-head"><span class="mdl-prev-brand">MAISON DULCE</span><span class="mdl-prev-nav">MENU · GALLERY · ABOUT</span>${h}</div></div>
+  <div class="mdl-prev-block"><p class="mdl-prev-label">Order Request reminder · ${esc(posO)}</p>${o}</div>
+  <div class="mdl-prev-block"><p class="mdl-prev-label">Footer Rewards section · ${esc(posF)}</p><div class="mdl-prev-footer-sample">${f}</div></div>
+ </div>`;
+}
+window.MDRewards={DEFAULT_CONFIG,mergeConfig,render,sampleData,FONTS,ICONS,SECTION_TYPES,uid,clone,getText,headerLinkHtml,footerRewardsHtml,orderReminderHtml,placementPreviewHtml};
 })();
