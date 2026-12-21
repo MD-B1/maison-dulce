@@ -82,6 +82,7 @@ main.wide{max-width:1680px}
 .rpe-prevnote{font-size:.78rem;margin:0 0 8px;color:rgba(73,56,61,.78)}
 .rpe-frame-wrap{width:100%;margin:0 auto;background:#fff;border:1px solid var(--go);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(73,56,61,.10)}
 .rpe-frame-wrap.mobile{width:390px;max-width:100%}
+.rpe-frame-wrap[hidden]{display:none!important}
 .rpe-frame{display:block;width:100%;height:720px;border:0;background:#F7F1E8}
 .rpe-edit details.rpe-group{background:var(--iv);border:1px solid var(--go);border-radius:10px;margin-bottom:10px;padding:0 12px 10px}
 .rpe-edit details.rpe-group>summary{cursor:pointer;padding:12px 0;font:600 .76rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}
@@ -688,7 +689,7 @@ document.addEventListener("change",async e=>{if(e.target.id!=="timp")return;
   const ov=await sv("site_text",{});let n=0;for(const [k,v] of Object.entries(j))if(v&&typeof v==="object"&&typeof v.en==="string"&&typeof v.es==="string"&&k.length<1500&&v.en.length<=1500&&v.es.length<=1500&&(v.en.trim()||v.es.trim())){ov[k]={en:v.en.trim(),es:v.es.trim()};n++}
   await setS("site_text",ov,true);toast(n+" text(s) imported.");await render()}catch(x){fail(x)}});
 /* ---------- rewards page customization editor ---------- */
-const RPE={working:null,published:null,draft:null,dirty:false,previewMode:"draft",viewport:"desktop",sample:"signedin",lang:"en",open:null};
+const RPE={working:null,published:null,draft:null,dirty:false,previewMode:"draft",previewTab:"page",viewport:"desktop",sample:"signedin",lang:"en",open:null};
 function rpeGetPath(o,p){return String(p).split(".").reduce((x,k)=>x==null?undefined:x[k],o)}
 function rpeSetPath(o,p,v){const a=String(p).split(".");let x=o;for(let i=0;i<a.length-1;i++){const k=a[i];if(x[k]==null||typeof x[k]!=="object")x[k]=/^\d+$/.test(a[i+1])?[]:{};x=x[k]}x[a[a.length-1]]=v}
 const rpeVal=(p,d)=>{const v=rpeGetPath(RPE.working,p);return v===undefined||v===null?d:v};
@@ -770,33 +771,67 @@ function rpeSecCard(s,i){
  const typeLabel=(MDRewards.SECTION_TYPES.find(x=>x.type===s.type)||{}).label||s.type,open=RPE.open===i;
  return `<div class="rpe-sec${s.visible===false?" rpe-hidden":""}"><div class="rpe-sec-head"><button type="button" class="rpe-sec-title" data-rpeact="fold" data-i="${i}"><span>${open?"▾":"▸"}</span><span>${i+1}. ${esc(s.name||typeLabel)}</span><span class="rpe-chip">${esc(typeLabel)}</span>${s.visible===false?'<span class="rpe-chip">Hidden</span>':""}</button><div class="rpe-sec-actions"><button type="button" class="rpe-mini" data-rpeact="up" data-i="${i}" ${i===0?"disabled":""} aria-label="Move section up">↑</button><button type="button" class="rpe-mini" data-rpeact="down" data-i="${i}" ${i===(RPE.working.sections||[]).length-1?"disabled":""} aria-label="Move section down">↓</button><button type="button" class="rpe-mini" data-rpeact="toggle" data-i="${i}">${s.visible===false?"Show":"Hide"}</button><button type="button" class="rpe-mini" data-rpeact="dup" data-i="${i}">Duplicate</button><button type="button" class="rpe-mini danger" data-rpeact="del" data-i="${i}">Delete</button></div></div>${open?`<div class="rpe-sec-body">${rpeSecFields(s,i)}</div>`:""}</div>`;
 }
+function rpePlacementsPanel(){
+ let h=`<p class="rpe-hint">Edit the header sign-in link, the footer Rewards section and the Order Request reminder. These changes stay private in the draft until you publish. Use the <b>Header, footer &amp; Order Request</b> tab on the right to see these changes in the real website layout as an unsaved draft. Previewing does not save or publish anything.</p><button type="button" class="btn o sm" data-rpeact="opensite">Open full website preview</button>`;
+ h+=`<h4 class="rpe-h4">Header sign-in link</h4><div class="rpe-grid3">${rpeCheck("Show link","placements.header.visible",rpeVal("placements.header.visible",true))}${rpeCheck("Visible on desktop","placements.header.show_desktop",rpeVal("placements.header.show_desktop",true))}${rpeCheck("Visible on mobile","placements.header.show_mobile",rpeVal("placements.header.show_mobile",true))}</div>`+rpeBi("Link text","placements.header.text",0)+`<div class="rpe-grid2">${rpeText("Link destination","placements.header.url","#/rewards/access")}${rpeSel("Position","placements.header.position",rpeVal("placements.header.position","right"),[["right","Before header icons"],["left","Next to logo"]])}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Vertical padding","placements.header.padding_y",4,24,1)}${rpeRange("Horizontal padding","placements.header.padding_x",8,40,1)}${rpeRange("Corner radius","placements.header.radius",0,999,1)}</div><div class="rpe-grid3">${rpeRange("Font size","placements.header.font_size",8,18,1)}${rpeRange("Letter spacing (em)","placements.header.letter_spacing",0,0.3,0.01)}${rpeRange("Border width","placements.header.border_width",0,4,1)}</div><div class="rpe-grid2">${rpeRange("Left margin","placements.header.margin_left",0,40,1)}${rpeRange("Right margin","placements.header.margin_right",0,40,1)}</div><div class="rpe-grid3">${rpeColor("Background","placements.header.background")}${rpeColor("Text color","placements.header.text_color")}${rpeColor("Border color","placements.header.border_color")}</div>`+rpeSel("Font","placements.header.font",rpeVal("placements.header.font","Montserrat"),MDRewards.FONTS);
+ h+=`<h4 class="rpe-h4">Footer Rewards section</h4><div class="rpe-grid2">${rpeCheck("Show footer Rewards section","placements.footer.visible",rpeVal("placements.footer.visible",true))}${rpeSel("Position in footer","placements.footer.position",rpeVal("placements.footer.position","after_columns"),[["before_columns","Before footer columns"],["after_columns","After footer columns"],["after_copyright","After copyright"]])}</div>`+rpeBi("Heading","placements.footer.heading",0)+rpeBi("Description","placements.footer.description",2)+rpeBi("Link label","placements.footer.link_label",0)+`<div class="rpe-grid2">${rpeText("Link destination","placements.footer.url","#/rewards/access")}${rpeSel("Alignment","placements.footer.align",rpeVal("placements.footer.align","left"),[["left","Left"],["center","Center"],["right","Right"]])}</div>`;
+ h+=`<div class="rpe-grid3">${rpeColor("Background","placements.footer.background")}${rpeColor("Text color","placements.footer.text_color")}${rpeColor("Heading color","placements.footer.heading_color")}</div><div class="rpe-grid3">${rpeColor("Link background","placements.footer.link_background")}${rpeColor("Link text color","placements.footer.link_text")}${rpeColor("Link border color","placements.footer.link_border_color")}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Top padding","placements.footer.padding_top",0,80,2)}${rpeRange("Bottom padding","placements.footer.padding_bottom",0,80,2)}${rpeRange("Side padding","placements.footer.padding_x",0,60,2)}</div><div class="rpe-grid3">${rpeRange("Top margin","placements.footer.margin_top",0,100,2)}${rpeRange("Bottom margin","placements.footer.margin_bottom",0,100,2)}${rpeRange("Corner radius","placements.footer.radius",0,40,1)}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Border width","placements.footer.border_width",0,8,1)}${rpeSel("Border style","placements.footer.border_style",rpeVal("placements.footer.border_style","solid"),[["solid","Solid"],["dashed","Dashed"],["dotted","Dotted"]])}${rpeColor("Border color","placements.footer.border_color")}</div>`;
+ h+=`<div class="rpe-grid3">${rpeSel("Heading font","placements.footer.heading_font",rpeVal("placements.footer.heading_font","Montserrat"),MDRewards.FONTS)}${rpeSel("Body font","placements.footer.body_font",rpeVal("placements.footer.body_font","Lato"),MDRewards.FONTS)}${rpeRange("Heading size","placements.footer.heading_size",9,30,1)}</div><div class="rpe-grid3">${rpeRange("Description size","placements.footer.body_size",10,24,1)}${rpeRange("Heading letter spacing (em)","placements.footer.heading_spacing",0,0.3,0.01)}${rpeRange("Link font size","placements.footer.link_font_size",8,18,1)}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Link padding vertical","placements.footer.link_padding_y",4,24,1)}${rpeRange("Link padding horizontal","placements.footer.link_padding_x",8,40,1)}${rpeRange("Link corner radius","placements.footer.link_radius",0,999,1)}</div><div class="rpe-grid2">${rpeRange("Link border width","placements.footer.link_border_width",0,4,1)}<div></div></div>`;
+ h+=`<h4 class="rpe-h4">Order Request Rewards reminder</h4><div class="rpe-grid3">${rpeCheck("Show reminder","placements.order_reminder.visible",rpeVal("placements.order_reminder.visible",true))}${rpeCheck("Visible on desktop","placements.order_reminder.show_desktop",rpeVal("placements.order_reminder.show_desktop",true))}${rpeCheck("Visible on mobile","placements.order_reminder.show_mobile",rpeVal("placements.order_reminder.show_mobile",true))}</div>`+rpeSel("Placement in the Order Request page","placements.order_reminder.position",rpeVal("placements.order_reminder.position","before_submit"),[["after_summary","After the order summary"],["before_submit","Before the final submission area"],["after_submit","After the submit button"]])+rpeBi("Reminder text","placements.order_reminder.text",2)+rpeBi("Link label","placements.order_reminder.link_label",0)+`<div class="rpe-grid2">${rpeText("Link destination","placements.order_reminder.url","#/rewards/access")}${rpeSel("Alignment","placements.order_reminder.align",rpeVal("placements.order_reminder.align","left"),[["left","Left"],["center","Center"],["right","Right"]])}</div>`;
+ h+=`<div class="rpe-grid3">${rpeColor("Background","placements.order_reminder.background")}${rpeColor("Text color","placements.order_reminder.text_color")}${rpeColor("Border color","placements.order_reminder.border_color")}</div><div class="rpe-grid3">${rpeColor("Link background","placements.order_reminder.link_background")}${rpeColor("Link text color","placements.order_reminder.link_text")}${rpeColor("Link border color","placements.order_reminder.link_border_color")}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Top padding","placements.order_reminder.padding_top",0,60,2)}${rpeRange("Bottom padding","placements.order_reminder.padding_bottom",0,60,2)}${rpeRange("Side padding","placements.order_reminder.padding_x",0,50,2)}</div><div class="rpe-grid3">${rpeRange("Top margin","placements.order_reminder.margin_top",0,80,2)}${rpeRange("Bottom margin","placements.order_reminder.margin_bottom",0,80,2)}${rpeRange("Corner radius","placements.order_reminder.radius",0,40,1)}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Border width","placements.order_reminder.border_width",0,8,1)}${rpeSel("Border style","placements.order_reminder.border_style",rpeVal("placements.order_reminder.border_style","solid"),[["solid","Solid"],["dashed","Dashed"],["dotted","Dotted"]])}${rpeSel("Text font","placements.order_reminder.font",rpeVal("placements.order_reminder.font","Lato"),MDRewards.FONTS)}</div>`;
+ h+=`<div class="rpe-grid3">${rpeRange("Text size","placements.order_reminder.text_size",11,24,1)}${rpeRange("Link font size","placements.order_reminder.link_font_size",8,18,1)}${rpeRange("Link padding vertical","placements.order_reminder.link_padding_y",4,24,1)}</div><div class="rpe-grid3">${rpeRange("Link padding horizontal","placements.order_reminder.link_padding_x",8,40,1)}${rpeRange("Link corner radius","placements.order_reminder.link_radius",0,999,1)}${rpeRange("Link border width","placements.order_reminder.link_border_width",0,4,1)}</div>`;
+ return h;
+}
 function rpeEditHtml(){
  const secs=RPE.working.sections||[],opts=MDRewards.SECTION_TYPES.map(x=>`<option value="${esc(x.type)}">${esc(x.label)}</option>`).join(""),secHtml=secs.map((s,i)=>rpeSecCard(s,i)).join("")||'<p class="rpe-hint">No sections yet. Add one above.</p>';
- return rpeGroup("Page style, colors, fonts and buttons",false,rpePagePanel())+rpeGroup("Digital loyalty card",false,rpeCardPanel())+rpeGroup("Page sections",true,`<p class="rpe-hint">Add, hide, reorder, duplicate or delete sections. Changes stay in the draft until you publish.</p><div class="rpe-addrow"><select id="rpeNewType" aria-label="New section type">${opts}</select><button type="button" class="btn s" data-rpeact="addsec">Add section</button></div>`+secHtml);
+ return rpeGroup("Page style, colors, fonts and buttons",false,rpePagePanel())+rpeGroup("Digital loyalty card",false,rpeCardPanel())+rpeGroup("Header, footer and Order Request link settings",true,rpePlacementsPanel())+rpeGroup("Page sections",true,`<p class="rpe-hint">Add, hide, reorder, duplicate or delete sections. Changes stay in the draft until you publish.</p><div class="rpe-addrow"><select id="rpeNewType" aria-label="New section type">${opts}</select><button type="button" class="btn s" data-rpeact="addsec">Add section</button></div>`+secHtml);
 }
 function rpeShell(){
- return `<div class="rpe-top"><div style="flex:1;min-width:240px"><h1>Rewards page editor</h1><p class="sub">Design the full customer Rewards page without code. Save Draft stays private. Publish Changes updates the live page.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><div class="rpe-state" id="rpeDraftState"></div><div class="rpe-state" id="rpePubState"></div></div></div><div class="rpe-top-actions"><button type="button" class="btn o" data-rpeact="save">SAVE DRAFT</button><button type="button" class="btn" data-rpeact="publish">PUBLISH CHANGES</button></div></div><div class="rpe-msg" id="rpeMsg" role="status"></div>
- <div class="rpe-layout"><div class="rpe-edit" id="rpeEdit">${rpeEditHtml()}</div><div class="rpe-side"><div class="rpe-prevbar"><button type="button" class="rpe-ui" data-rpeui="draft">Draft preview</button><button type="button" class="rpe-ui" data-rpeui="published">Published page</button><span style="flex:1"></span><button type="button" class="rpe-ui" data-rpeui="desktop">Desktop</button><button type="button" class="rpe-ui" data-rpeui="mobile">Mobile</button></div><div class="rpe-prevbar"><button type="button" class="rpe-ui" data-rpeui="signedin">Customer signed in</button><button type="button" class="rpe-ui" data-rpeui="signedout">Signed out</button><span style="flex:1"></span><button type="button" class="rpe-ui" data-rpeui="en">EN</button><button type="button" class="rpe-ui" data-rpeui="es">ES</button></div><p class="rpe-prevnote">Preview only. Draft preview shows your saved draft plus current editor changes. The live page changes only after you click Publish Changes and confirm.</p><div class="rpe-frame-wrap" id="rpeFrameWrap"><iframe id="rpePreview" class="rpe-frame" title="Rewards page live preview" sandbox="allow-same-origin"></iframe></div></div></div>`;
+ return `<div class="rpe-top"><div style="flex:1;min-width:240px"><h1>Rewards page editor</h1><p class="sub">Design the full customer Rewards page, header sign-in link, footer Rewards section and Order Request reminder without code. Save Draft stays private. Publish Changes updates the live website.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><div class="rpe-state" id="rpeDraftState"></div><div class="rpe-state" id="rpePubState"></div></div></div><div class="rpe-top-actions"><button type="button" class="btn o" data-rpeact="save">SAVE DRAFT</button><button type="button" class="btn" data-rpeact="publish">PUBLISH CHANGES</button></div></div><div class="rpe-msg" id="rpeMsg" role="status"></div>
+ <div class="rpe-layout"><div class="rpe-edit" id="rpeEdit">${rpeEditHtml()}</div><div class="rpe-side"><div class="rpe-prevbar"><button type="button" class="rpe-ui" data-rpeui="tab-page">Rewards page</button><button type="button" class="rpe-ui" data-rpeui="tab-site">Header, footer &amp; Order Request</button><button type="button" class="rpe-ui" data-rpeui="draft">Draft preview</button><button type="button" class="rpe-ui" data-rpeui="published">Published page</button><span style="flex:1"></span><button type="button" class="rpe-ui" data-rpeui="desktop">Desktop</button><button type="button" class="rpe-ui" data-rpeui="mobile">Mobile</button></div><div class="rpe-prevbar"><button type="button" class="rpe-ui" data-rpeui="signedin">Customer signed in</button><button type="button" class="rpe-ui" data-rpeui="signedout">Signed out</button><span style="flex:1"></span><button type="button" class="rpe-ui" data-rpeui="en">EN</button><button type="button" class="rpe-ui" data-rpeui="es">ES</button></div><p class="rpe-prevnote" id="rpePrevNote">Preview only. Draft preview shows your saved draft plus current editor changes. The live website changes only after you click Publish Changes and confirm.</p><div class="rpe-frame-wrap" id="rpeFrameWrap"><iframe id="rpePreview" class="rpe-frame" title="Rewards page live preview" sandbox="allow-same-origin"></iframe></div><div class="rpe-frame-wrap" id="rpeSiteWrap" hidden><iframe id="rpeSitePreview" class="rpe-frame" title="Website header, footer and Order Request preview" src="about:blank" sandbox="allow-same-origin allow-scripts"></iframe></div></div></div>`;
 }
 async function rewardsEditorAdmin(){
  const [d,p]=await Promise.all([sv("md_rewards_page_draft",null),sv("md_rewards_page_published",null)]);
  RPE.published=MDRewards.mergeConfig(p||{});
  RPE.draft=d?MDRewards.mergeConfig(d):null;
  RPE.working=RPE.draft?MDRewards.clone(RPE.draft):MDRewards.clone(RPE.published);
- RPE.dirty=false;RPE.previewMode="draft";RPE.viewport="desktop";RPE.sample="signedin";RPE.lang="en";RPE.open=null;
+ RPE.dirty=false;RPE.previewMode="draft";RPE.previewTab="page";RPE.viewport="desktop";RPE.sample="signedin";RPE.lang="en";RPE.open=null;
  return rpeShell();
 }
 function rpeStatus(){
  const ds=$("#rpeDraftState"),ps=$("#rpePubState");
  if(ds)ds.innerHTML=`<b>Draft</b>${RPE.draft&&RPE.draft.meta&&RPE.draft.meta.updated_at?"Saved "+esc(new Date(RPE.draft.meta.updated_at).toLocaleString()):"No saved draft yet"}${RPE.dirty?" • Unsaved editor changes":""}`;
- if(ps)ps.innerHTML=`<b>Live page</b>${RPE.published&&RPE.published.meta&&RPE.published.meta.published_at?"Published "+esc(new Date(RPE.published.meta.published_at).toLocaleString()):"Built-in default design (not published yet)"}`;
+ if(ps)ps.innerHTML=`<b>Live website</b>${RPE.published&&RPE.published.meta&&RPE.published.meta.published_at?"Published "+esc(new Date(RPE.published.meta.published_at).toLocaleString()):"Built-in defaults (not published yet)"}`;
 }
 function rpeSyncUI(){
- const map={draft:RPE.previewMode==="draft",published:RPE.previewMode==="published",desktop:RPE.viewport==="desktop",mobile:RPE.viewport==="mobile",signedin:RPE.sample==="signedin",signedout:RPE.sample==="signedout",en:RPE.lang==="en",es:RPE.lang==="es"};
+ const map={draft:RPE.previewMode==="draft",published:RPE.previewMode==="published","tab-page":RPE.previewTab==="page","tab-site":RPE.previewTab==="site",desktop:RPE.viewport==="desktop",mobile:RPE.viewport==="mobile",signedin:RPE.sample==="signedin",signedout:RPE.sample==="signedout",en:RPE.lang==="en",es:RPE.lang==="es"};
  document.querySelectorAll("[data-rpeui]").forEach(b=>b.classList.toggle("on",!!map[b.dataset.rpeui]));
- const fw=$("#rpeFrameWrap");if(fw)fw.classList.toggle("mobile",RPE.viewport==="mobile");
+ document.querySelectorAll('[data-rpeui="draft"],[data-rpeui="published"],[data-rpeui="signedin"],[data-rpeui="signedout"]').forEach(b=>{b.hidden=RPE.previewTab==="site"});
+ const fw=$("#rpeFrameWrap"),sw=$("#rpeSiteWrap");
+ if(fw){fw.classList.toggle("mobile",RPE.viewport==="mobile");fw.hidden=RPE.previewTab!=="page"}
+ if(sw){sw.classList.toggle("mobile",RPE.viewport==="mobile");sw.hidden=RPE.previewTab!=="site"}
+ const note=$("#rpePrevNote");if(note)note.textContent=RPE.previewTab==="site"?"Preview only. This shows your current editor changes in the real website layout as an unsaved draft. It does not save or publish anything. Header, footer and Order Request use the real site styles and content.":"Preview only. Draft preview shows your saved draft plus current editor changes. The live website changes only after you click Publish Changes and confirm.";
  rpeStatus();
 }
+function rpeSitePreviewSend(){
+ const ifr=$("#rpeSitePreview");if(!ifr||!ifr.contentWindow||!window.MDRewards||!RPE.working)return;
+ const cfg=MDRewards.mergeConfig(MDRewards.clone(RPE.working));
+ try{ifr.contentWindow.postMessage({type:"md-preview-config",config:cfg,lang:RPE.lang},"*")}catch(e){}
+}
+function rpeSitePreviewLoad(){
+ const ifr=$("#rpeSitePreview");if(!ifr)return;
+ if(ifr.dataset.loaded==="1"){rpeSitePreviewSend();return}
+ ifr.dataset.loaded="1";
+ ifr.onload=()=>{rpeSitePreviewSend();setTimeout(rpeSitePreviewSend,150)};
+ ifr.src=new URL("index.html?md_preview=1#/order",location.href).href;
+}
+window.addEventListener("message",e=>{const ifr=$("#rpeSitePreview");if(!ifr||e.source!==ifr.contentWindow)return;if(e.data&&e.data.type==="md-preview-ready")rpeSitePreviewSend();});
 function rpePreview(){
  const ifr=$("#rpePreview");if(!ifr||!window.MDRewards||!RPE.working)return;
  const cfg=RPE.previewMode==="published"?RPE.published:RPE.working,signed=RPE.sample==="signedin";
@@ -805,6 +840,7 @@ function rpePreview(){
  ifr.onload=()=>{try{ifr.contentWindow.scrollTo(0,sc)}catch(e){}};
  const base=new URL("./",location.href).href,css=new URL("rewards-page.css",location.href).href;
  ifr.srcdoc=`<!DOCTYPE html><html lang="${RPE.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${esc(base)}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="${esc(css)}"><style>html,body{margin:0;padding:0;background:#F7F1E8}body{overflow-x:hidden}</style></head><body>${html}</body></html>`;
+ if(RPE.previewTab==="site")rpeSitePreviewLoad();
 }
 function rpeAfterRender(){rpeSyncUI();rpePreview();rpeStatus()}
 function rpeRefreshEditor(){const box=$("#rpeEdit");if(!box)return;const sc=box.scrollTop;box.innerHTML=rpeEditHtml();box.scrollTop=sc;rpePreview();rpeStatus()}
@@ -817,24 +853,24 @@ async function rpeSaveDraft(){
   await setS("md_rewards_page_draft",c,false);
   RPE.draft=MDRewards.clone(c);RPE.working=MDRewards.clone(c);RPE.dirty=false;
   rpeStatus();rpeRefreshEditor();
-  rpeSetMsg("Draft saved privately at "+new Date(now).toLocaleString()+". The live customer page did not change.",false);
-  toast("Draft saved privately. The live page is unchanged.");
+  rpeSetMsg("Draft saved privately at "+new Date(now).toLocaleString()+". The live website did not change.",false);
+  toast("Draft saved privately. The live website is unchanged.");
  }catch(e){fail(e);rpeSetMsg("Draft was not saved. "+((e&&e.message)||"Unknown error."),true)}
 }
 async function rpePublish(){
- if(!confirm("Publish these changes to the live customer-facing Rewards page?\n\nCustomers will see the new page immediately. The previous live version will be replaced."))return;
+ if(!confirm("Publish these changes to the live website?\n\nThis updates the Rewards page, header sign-in link, footer Rewards section and Order Request reminder. Customers will see the changes immediately. The previous live version will be replaced."))return;
  const base=MDRewards.mergeConfig(MDRewards.clone(RPE.working)),email=await rpeEditorEmail(),now=new Date().toISOString();
  const draftCfg=MDRewards.clone(base);draftCfg.meta=Object.assign({},base.meta||{},{updated_at:now,updated_by:email});delete draftCfg.meta.published_at;
  const pubCfg=MDRewards.clone(base);pubCfg.meta=Object.assign({},base.meta||{},{updated_at:now,published_at:now,published_by:email});
  try{await setS("md_rewards_page_draft",draftCfg,false);RPE.draft=MDRewards.clone(draftCfg);RPE.working=MDRewards.clone(draftCfg);RPE.dirty=false;rpeStatus();}
- catch(e){fail(e);rpeSetMsg("Publishing stopped because the draft could not be saved. The live page did not change.",true);return}
+ catch(e){fail(e);rpeSetMsg("Publishing stopped because the draft could not be saved. The live website did not change.",true);return}
  try{
   await setS("md_rewards_page_published",pubCfg,true);
   RPE.published=MDRewards.clone(pubCfg);RPE.dirty=false;
   rpeStatus();rpePreview();
-  rpeSetMsg("Published successfully at "+new Date(now).toLocaleString()+". The live customer page now uses these changes.",false);
-  toast("Published. The live Rewards page was updated.");
- }catch(e){fail(e);rpeSetMsg("Publishing failed. The previous published page is still live. Your draft was saved and is safe.",true)}
+  rpeSetMsg("Published successfully at "+new Date(now).toLocaleString()+". The live website now uses these changes.",false);
+  toast("Published. The live website and Rewards page were updated.");
+ }catch(e){fail(e);rpeSetMsg("Publishing failed. The previous published version is still live. Your draft was saved and is safe.",true)}
 }
 let RPE_TIMER=null;
 function rpeQueuePreview(){clearTimeout(RPE_TIMER);RPE_TIMER=setTimeout(()=>rpePreview(),180)}
@@ -856,8 +892,9 @@ document.addEventListener("change",async e=>{
  if(t.dataset.rpe)rpeHandleInput(t,true);
 });
 document.addEventListener("click",async e=>{
- const ui=e.target.closest("[data-rpeui]");if(ui){const k=ui.dataset.rpeui;if(k==="draft"||k==="published")RPE.previewMode=k;else if(k==="desktop"||k==="mobile")RPE.viewport=k;else if(k==="signedin"||k==="signedout")RPE.sample=k;else if(k==="en"||k==="es")RPE.lang=k;rpeSyncUI();rpePreview();return}
+ const ui=e.target.closest("[data-rpeui]");if(ui){const k=ui.dataset.rpeui;if(k==="draft"||k==="published")RPE.previewMode=k;else if(k==="tab-page"||k==="tab-site")RPE.previewTab=k==="tab-site"?"site":"page";else if(k==="desktop"||k==="mobile")RPE.viewport=k;else if(k==="signedin"||k==="signedout")RPE.sample=k;else if(k==="en"||k==="es")RPE.lang=k;rpeSyncUI();rpePreview();return}
  const b=e.target.closest("[data-rpeact]");if(!b||!RPE.working)return;const a=b.dataset.rpeact,secs=RPE.working.sections||[],i=+b.dataset.i;
+ if(a==="opensite"){RPE.previewTab="site";rpeSyncUI();rpePreview();return}
  if(a==="save"){if(b.disabled)return;b.disabled=true;try{await rpeSaveDraft()}finally{b.disabled=false}return}
  if(a==="publish"){if(b.disabled)return;b.disabled=true;try{await rpePublish()}finally{b.disabled=false}return}
  if(a==="addsec"){const sel=$("#rpeNewType"),type=sel?sel.value:"custom",base=(MDRewards.DEFAULT_CONFIG.sections||[]).find(x=>x.type===type)||MDRewards.DEFAULT_CONFIG.sections[MDRewards.DEFAULT_CONFIG.sections.length-1],s=MDRewards.clone(base);s.id=MDRewards.uid(type);s.name=(MDRewards.SECTION_TYPES.find(x=>x.type===type)||{}).label||type;s.visible=true;RPE.working.sections=secs;RPE.working.sections.push(s);RPE.open=RPE.working.sections.length-1;RPE.dirty=true;rpeRefreshEditor();return}
