@@ -308,6 +308,101 @@
   .mdr-faq summary{font-size:1.08em}
   .mdr-page input,.mdr-page textarea,.mdr-page select{font-size:16px}
 }
+/* ---- Shared header, footer and Order Request placement components ---- */
+.mdl-hlink{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:var(--mdl-h-py,10px) var(--mdl-h-px,18px);
+  border:var(--mdl-h-bw,1px) solid var(--mdl-h-border,#D9C4A5);
+  border-radius:var(--mdl-h-radius,999px);
+  background:var(--mdl-h-bg,#F4DDE3);color:var(--mdl-h-text,#49383D);
+  font-family:var(--mdl-h-font,'Montserrat',system-ui,sans-serif);
+  font-size:var(--mdl-h-fs,12px);font-weight:600;letter-spacing:var(--mdl-h-ls,.12em);
+  text-transform:uppercase;line-height:1.2;text-decoration:none;white-space:nowrap;
+  transition:background .25s,color .25s,border-color .25s;
+}
+.mdl-hlink:hover,.mdl-hlink:focus-visible,.mdl-hlink.on{background:var(--mdl-h-text,#49383D);border-color:var(--mdl-h-text,#49383D);color:var(--mdl-h-bg,#F4DDE3)}
+.mdl-ftrew{
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;box-sizing:border-box;
+  padding:var(--mdl-f-pt,22px) var(--mdl-f-px,24px) var(--mdl-f-pb,22px);
+  margin-top:var(--mdl-f-mt,32px);margin-bottom:var(--mdl-f-mb,0);
+  background:var(--mdl-f-bg,rgba(247,241,232,.04));color:var(--mdl-f-text,#F7F1E8);
+  border:var(--mdl-f-bw,1px) var(--mdl-f-bs,solid) var(--mdl-f-bc,rgba(217,196,165,.3));
+  border-radius:var(--mdl-f-rad,14px);
+}
+.mdl-ftrew-copy{min-width:0;flex:1 1 280px}
+.mdl-ftrew h4{
+  font-family:var(--mdl-f-hfont,'Montserrat',system-ui,sans-serif);font-size:var(--mdl-f-hfs,12px);font-weight:600;
+  letter-spacing:var(--mdl-f-hls,.14em);text-transform:uppercase;color:var(--mdl-f-head,#D9C4A5);margin:0 0 6px;line-height:1.35;
+}
+.mdl-ftrew p{
+  font-family:var(--mdl-f-bfont,'Lato',system-ui,sans-serif);font-size:var(--mdl-f-bfs,14px);line-height:1.6;
+  color:var(--mdl-f-text,#F7F1E8);margin:0;max-width:62ch;
+}
+.mdl-ftrew .mdl-ftrew-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:var(--mdl-f-lpy,11px) var(--mdl-f-lpx,20px);
+  border:var(--mdl-f-lbw,1px) solid var(--mdl-f-lbc,#D9C4A5);border-radius:var(--mdl-f-lrad,999px);
+  background:var(--mdl-f-lbg,#D9C4A5);color:var(--mdl-f-ltext,#49383D);
+  font-family:var(--mdl-f-hfont,'Montserrat',system-ui,sans-serif);font-size:var(--mdl-f-lfs,11px);font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;line-height:1.2;text-decoration:none;white-space:nowrap;transition:opacity .2s;
+}
+.mdl-ftrew .mdl-ftrew-link:hover{opacity:.88}
+.mdl-ftrew-center{justify-content:center;text-align:center}
+.mdl-ftrew-center .mdl-ftrew-copy{flex:0 1 auto}
+.mdl-ftrew-right{justify-content:flex-end;text-align:right}
+.mdl-ftrew-right .mdl-ftrew-copy{order:2}
+.mdl-ftrew-right .mdl-ftrew-link{order:1}
+.mdl-ordrem{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;box-sizing:border-box;
+  padding:var(--mdl-o-pt,18px) var(--mdl-o-px,20px) var(--mdl-o-pb,18px);
+  margin-top:var(--mdl-o-mt,24px);margin-bottom:var(--mdl-o-mb,18px);
+  background:var(--mdl-o-bg,#FCF6EF);color:var(--mdl-o-text,#49383D);
+  border:var(--mdl-o-bw,1px) var(--mdl-o-bs,solid) var(--mdl-o-bc,rgba(217,196,165,.6));
+  border-radius:var(--mdl-o-rad,14px);
+}
+.mdl-ordrem-text{
+  font-family:var(--mdl-o-font,'Lato',system-ui,sans-serif);font-size:var(--mdl-o-fs,15px);line-height:1.55;
+  color:var(--mdl-o-text,#49383D);margin:0;flex:1 1 240px;text-align:left;
+}
+.mdl-ordrem .mdl-ordrem-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:var(--mdl-o-lpy,11px) var(--mdl-o-lpx,20px);
+  border:var(--mdl-o-lbw,1px) solid var(--mdl-o-lbc,#49383D);border-radius:var(--mdl-o-lrad,999px);
+  background:var(--mdl-o-lbg,#49383D);color:var(--mdl-o-ltext,#F7F1E8);
+  font-family:'Montserrat',system-ui,sans-serif;font-size:var(--mdl-o-lfs,11px);font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s;
+}
+.mdl-ordrem .mdl-ordrem-link:hover{background:var(--mdl-o-text,#49383D);border-color:var(--mdl-o-text,#49383D);color:var(--mdl-o-bg,#FCF6EF)}
+.mdl-ordrem-center{justify-content:center;text-align:center}
+.mdl-ordrem-center .mdl-ordrem-text{flex:0 1 auto;text-align:center}
+.mdl-ordrem-right{justify-content:flex-end;text-align:right}
+.mdl-ordrem-right .mdl-ordrem-text{text-align:right}
+.mdl-ordrem-hide-desktop{display:none!important}
+@media(max-width:760px){
+  .mdl-ordrem-hide-desktop{display:flex!important}
+  .mdl-ordrem-hide-mobile{display:none!important}
+  .mdl-ordrem{flex-direction:column;align-items:stretch}
+  .mdl-ordrem-text{flex:0 1 auto}
+  .mdl-ordrem .mdl-ordrem-link{width:100%}
+  .mdl-ftrew{flex-direction:column;align-items:flex-start}
+  .mdl-ftrew-copy{flex:0 1 auto}
+  .mdl-ftrew-center{align-items:center}
+  .mdl-ftrew-right{align-items:flex-end}
+  .mdl-ftrew .mdl-ftrew-link{width:100%}
+  .mdl-ftrew-center .mdl-ftrew-link,.mdl-ftrew-right .mdl-ftrew-link{width:auto}
+}
+/* Placement preview used inside the admin editor */
+.mdl-prev{display:flex;flex-direction:column;gap:12px;background:#F7F1E8;border:1px solid #D9C4A5;border-radius:12px;padding:14px;margin:10px 0 14px;overflow:hidden}
+.mdl-prev.mdl-prev-mobile{max-width:360px}
+.mdl-prev-block{border:1px dashed rgba(73,56,61,.22);border-radius:10px;padding:12px;background:#fff;min-width:0}
+.mdl-prev-label{font:600 .56rem 'Montserrat',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#745F65;margin:0 0 8px}
+.mdl-prev-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mdl-prev-brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem;letter-spacing:.16em;color:#49383D}
+.mdl-prev-nav{font:500 .56rem 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#745F65;flex:1;min-width:0}
+.mdl-prev-footer-sample{background:#49383D;border-radius:10px;padding:12px;overflow:hidden}
+.mdl-prev-footer-sample .mdl-ftrew{margin:0!important}
+.mdl-prev-off{font:500 .68rem 'Montserrat',sans-serif;color:#745F65;font-style:italic}
+
 @media(prefers-reduced-motion:reduce){
   .mdr-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
