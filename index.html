@@ -120,7 +120,48 @@ details{border-bottom:1px solid var(--ln);padding:18px 0}summary{cursor:pointer;
 .maint-mode .ann,.maint-mode .hd,.maint-mode .ft,.maint-mode .skip{display:none!important}.maint{min-height:100vh;display:grid;place-items:center;padding:28px}.maint .box{max-width:640px;text-align:center;background:var(--wh);border:1px solid var(--ln);border-radius:16px;padding:48px 34px}.maint h1{font-size:clamp(2.1rem,5vw,3.4rem);margin:16px 0}.maint p{margin:10px auto 0;max-width:52ch}.stars{color:#9a7436;letter-spacing:.08em;font-size:.98rem;margin:4px 0 6px}.sw{display:flex;align-items:center;gap:9px;margin:10px 0}.sw input{width:auto;margin:0;accent-color:var(--bu)}.sw label{margin:0;text-transform:none;letter-spacing:.03em;font:400 .95rem var(--f3)}
 .pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{display:inline-flex;align-items:center;gap:9px;margin:0;padding:9px 14px;border:1px solid rgba(73,56,61,.45);border-radius:14px;background:var(--wh);font:500 .72rem var(--f4);letter-spacing:.04em;text-transform:none;cursor:pointer}.pick label.pm{background:var(--bl);border-color:var(--go)}.pick label.on{border-color:var(--bu);box-shadow:inset 0 0 0 1px var(--bu);font-weight:700}.pick input{width:auto;margin:0;padding:0;accent-color:var(--bu)}.og2 select[multiple]{padding:8px}
 .gal .gmain{border-radius:14px}.gnv{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(247,241,232,.92);color:var(--bu);font-size:1.5rem;line-height:1}.gnv.l{left:10px}.gnv.r{right:10px}.gct{position:absolute;bottom:10px;right:12px;z-index:3;background:rgba(247,241,232,.92);color:var(--bu);font:600 .66rem var(--f4);padding:4px 10px;border-radius:99px}.gth{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}.gth button{flex:0 0 68px;height:68px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--bl)}.gth button[aria-pressed=true]{border-color:var(--bu)}.gth img{width:100%;height:100%;object-fit:cover}
+/* ---- Maison Dulce Rewards: physical-card design + dashboard ---- */
+.loyphysical{background:repeating-linear-gradient(90deg,#E8C9CE 0 28px,#FBF2E8 28px 56px);padding:36px 42px;border-radius:18px;border:1px solid rgba(217,196,165,.6);box-shadow:0 14px 36px rgba(73,56,61,.10);margin:0 0 24px}
+.loypaper{background:#FCF6EF;border:1px solid rgba(217,196,165,.55);padding:30px 26px 22px;text-align:center}
+.loytag{font:500 clamp(.62rem,1.7vw,.85rem) var(--f3);letter-spacing:.06em;color:#49383D;text-transform:uppercase;margin-bottom:2px}
+.loytitle{font:500 clamp(1.15rem,5.4vw,4rem)/1 var(--f1);letter-spacing:.035em;color:#C48D9A;margin:0 0 12px;white-space:nowrap}
+.loycopy{font:400 clamp(.82rem,2vw,1.15rem)/1.45 var(--f3);color:#49383D;max-width:640px;margin:0 auto}
+.loycard-stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 34px;max-width:610px;margin:26px auto 22px;align-items:center;justify-items:center}
+.loycard-stamp{position:relative;width:clamp(52px,15vw,92px);aspect-ratio:1;border-radius:50%;border:2px solid #C7A22B;background:rgba(255,255,255,.28);display:grid;place-items:center;color:#C48D9A;font:500 clamp(.86rem,2.25vw,1.32rem)/1.02 var(--f1);letter-spacing:.02em;text-align:center;box-shadow:0 0 0 1px rgba(199,162,43,.15)}
+.loycard-stamp.reward{background:rgba(244,221,227,.30)}
+.loycard-stamp.filled{background:radial-gradient(circle at 35% 28%,#F8E7EA,#EBC1CA);border-color:#C48D9A;box-shadow:0 0 0 3px #FCF6EF,0 0 0 5px #C7A22B}
+.loycard-stamp.filled:not(.reward) b{font:600 clamp(.9rem,2.3vw,1.4rem) var(--f1);color:#B57082;letter-spacing:.04em}
+.loycard-stamp .loycheck{position:absolute;top:-6px;right:-5px;width:22px;height:22px;border-radius:50%;background:#B57082;color:#fff;font:700 .72rem var(--f3);font-style:normal;display:grid;place-items:center;border:2px solid #FCF6EF}
+.loycard-stamp.stamp-new{animation:loyStamp .65s ease-out both}
+@keyframes loyStamp{0%{transform:scale(.72) rotate(-8deg);opacity:.35}60%{transform:scale(1.08) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.loyurl{font:400 clamp(.78rem,1.7vw,1.05rem) var(--f3);letter-spacing:.04em;color:#49383D;margin:0}
+.loygrid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+.loycard{background:var(--wh);border:1px solid var(--ln);border-radius:16px;padding:26px}
+.loynum{font:500 3.2rem/1 var(--f1);color:var(--bu)}
+.loyrow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.loystats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}
+.loystat{background:var(--wh);border:1px solid var(--ln);border-radius:12px;padding:14px;text-align:center}
+.loystat b{display:block;font:500 2rem/1 var(--f1);color:var(--bu)}
+.loystat span{font:500 .6rem var(--f4);letter-spacing:.1em;text-transform:uppercase}
+.stamps{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:18px 0 10px}
+.stamp{aspect-ratio:1;border-radius:50%;border:1px solid var(--go);display:grid;place-items:center;background:var(--iv);color:var(--bu);font:600 .72rem var(--f4)}
+.stamp.on{background:var(--bu);border-color:var(--bu);color:var(--iv)}
+.loyreward{border:1px solid var(--go);border-radius:14px;padding:16px;margin:0 0 12px;background:var(--iv)}
+.loyreward h3{font-size:1.15rem;margin-bottom:4px}
+.loylist{list-style:none;padding:0;margin:0}
+.loylist li{padding:10px 0;border-bottom:1px solid var(--ln);font-size:.9rem}
+.loylist li:last-child{border-bottom:0}
+.loymeta{font-size:.78rem;color:rgba(73,56,61,.72)}
+.loyform{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.loyform .fld{flex:1;min-width:190px;margin:0}
+.loynote{margin-top:14px}.loynote:empty{display:none}
+.loycheck{display:flex;gap:10px;flex-wrap:wrap}
+.loycheck span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--ln);border-radius:99px;background:var(--wh);font:500 .62rem var(--f4);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:860px){.loygrid{grid-template-columns:1fr}}
+@media(max-width:640px){.loyphysical{padding:20px 18px;background:repeating-linear-gradient(90deg,#E8C9CE 0 16px,#FBF2E8 16px 32px)}.loypaper{padding:20px 10px 16px}.loytitle{letter-spacing:.01em}.loycard-stamps{gap:14px 8px;margin:18px auto 16px}.loycard-stamp .loycheck{width:18px;height:18px;font-size:.6rem;top:-5px;right:-4px}.loycard{padding:20px}.loystats{gap:8px}.loystat{padding:10px 6px}}
 </style>
+<link rel="stylesheet" href="rewards-page.css">
+<script src="rewards-page.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -370,6 +411,8 @@ function dateIssue(d){if(!d)return"";
  if(!hs.some(x=>!x.closed)&&!days.includes(dw))return _("Maison Dulce does not take orders for that weekday. Please choose another date.","Maison Dulce no toma pedidos para ese día de la semana. Elige otra fecha.");
  return""}
 const keyOk=()=>{const k=SB.key||"";if(!k||/^sb_secret_/.test(k))return false;try{const p=JSON.parse(atob(k.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));if(p.role&&p.role!=="anon")return false}catch(e){}return true};
+/* Separate session storage key: customer rewards sign-in must never touch the admin session. */
+const loyAuth=(SB.url&&keyOk()&&window.supabase)?window.supabase.createClient(SB.url,SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"md_loyalty_auth"}}):null;
 const API={
  submitOrder:async p=>{const r=await sb.rpc("submit_order",{p});if(r.error)throw r.error;return r.data},
  lookupOrder:async(n,e)=>{if(DBS.s.md_customer_lookup_enabled===false)throw new Error("lookup_disabled");const r=await sb.rpc("lookup_order",{p_number:n,p_email:e});if(r.error)throw r.error;return r.data},
@@ -670,24 +713,206 @@ function infoHtml(p){const i=p.info;if(!i)return "";const hid=i.hide||{},rows=[[
 function favs(){const l=fav.map(pmem).filter(Boolean);return `<section class="sec"><div class="w">${head(_("Favorites","Favoritos"),_("Saved in this browser only. Favorites do not transfer between devices.","Se guardan solo en este navegador. Los favoritos no se transfieren entre dispositivos."))}<div class="g">${l.map(card).join("")||`<p>${_("No favorites yet. Tap the heart on any dessert to save it.","Aún no tienes favoritos. Toca el corazón en cualquier postre para guardarlo.")}</p>`}</div></div></section>`}
 const nf=()=>`<section class="sec"><div class="w ctr"><h1>${_("Page not found","Página no encontrada")}</h1><p class="lead" style="margin:14px auto 24px">${_("That page isn't here. Head back to the menu.","Esa página no existe. Vuelve al menú.")}</p><a class="btn" href="#/menu">${_("Go to the menu","Ir al menú")}</a></div></section>`;
 
+/* ---- Maison Dulce Rewards: digital card and dashboard ---- */
+let LOYFLASH=null;
+const LOYREWARD={
+ discount_10:{label:"10% OFF",text:()=>_("10% off your order","10 % de descuento en tu pedido")},
+ discount_20:{label:"20% OFF",text:()=>_("20% off your order","20 % de descuento en tu pedido")},
+ free_treat:{label:"FREE TREAT",text:()=>_("One complimentary regular dessert cup","Una copa de postre regular de cortesía")}
+};
+const loyRewardLabel=r=>{const x=LOYREWARD[r&&r.reward_type]||LOYREWARD.free_treat;return x.label};
+const loyRewardText=r=>{const x=LOYREWARD[r&&r.reward_type]||LOYREWARD.free_treat;return x.text()};
+const LOYRULES=()=>[
+ _("One stamp for each completed, fully paid qualifying order of $25 or more.","Un sello por cada pedido completado y pagado en su totalidad de $25 o más."),
+ _("Stamp 3: 10% OFF. Stamp 6: 20% OFF. Stamp 8: FREE TREAT (one complimentary regular dessert cup).","Sello 3: 10% OFF. Sello 6: 20% OFF. Sello 8: FREE TREAT (una copa de postre regular de cortesía)."),
+ _("Rewards are redeemed on a future eligible order.","Las recompensas se canjean en un pedido futuro que califique."),
+ _("Rewards have no cash value and no expiration.","Las recompensas no tienen valor en efectivo y no vencen."),
+ _("Rewards cannot be combined with other promotions.","Las recompensas no se pueden combinar con otras promociones."),
+ _("Physical punch cards remain valid. This digital card supplements the physical program.","Las tarjetas físicas de sellos siguen siendo válidas. Esta tarjeta digital complementa el programa físico.")
+];
+const loyRulesHtml=()=>`<ul class="pol">${LOYRULES().map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+function loyPhysicalCard(d){
+ const active=+d.punch_count||0,email=(d.member&&d.member.email)||"";
+ const cardStart=active===0?0:Math.floor((active-1)/8)*8,cardPos=active===0?0:active-cardStart;
+ let prev=NaN;if(email){try{prev=+(localStorage.getItem("md_loy_stamps_"+email)||"")}catch(e){}}
+ const fresh=[];if(isFinite(prev)&&active>prev)for(let p=1;p<=cardPos;p++)if(cardStart+p>prev)fresh.push(p);
+ if(email){try{localStorage.setItem("md_loy_stamps_"+email,String(active))}catch(e){}}
+ const labels={3:"10%<br>OFF",6:"20%<br>OFF",8:"FREE<br>TREAT"};
+ const stamps=[1,2,3,4,5,6,7,8].map(pos=>{
+  const filled=pos<=cardPos,reward=pos===3||pos===6||pos===8,new_=fresh.includes(pos);
+  const aria=reward?({3:"10% OFF",6:"20% OFF",8:"FREE TREAT"})[pos]+" — ":"";
+  return `<div class="loycard-stamp${filled?" filled":""}${reward?" reward":""}${new_?" stamp-new":""}" aria-label="${esc(aria+(filled?_("stamp collected","sello reunido"):_("empty stamp","sello vacío")))}">${reward?`<span>${labels[pos]}</span>`:""}${filled?(reward?`<i class="loycheck" aria-hidden="true">✓</i>`:`<b aria-hidden="true">MD</b>`):""}</div>`;
+ }).join("");
+ return `<div class="loyphysical"><div class="loypaper"><p class="loytag">${_("A LITTLE SWEETNESS GOES A LONG WAY","UN POCO DE DULZURA RECORRE UN LARGO CAMINO")}</p><h3 class="loytitle">MAISON DULCE REWARDS</h3><p class="loycopy">${_("Collect stamps with your qualifying purchases and enjoy a sweet reward on us!","¡Reúne sellos con tus compras que califican y disfruta de una dulce recompensa!")}</p><div class="loycard-stamps" role="img" aria-label="${esc(_("Rewards card","Tarjeta de recompensas"))}: ${cardPos} / 8">${stamps}</div><p class="loyurl">www.shopmaisondulce.com</p></div></div>`;
+}
+function loyalty(){return `<section class="sec"><div class="w" style="max-width:1040px">${head(_("Rewards","Recompensas"),_("Your Maison Dulce Rewards digital card. Ordering as a guest stays available.","Tu tarjeta digital de Maison Dulce Rewards. Hacer pedidos como invitado sigue disponible."))}<div id="loy" style="margin-top:28px"><p class="sm">${_("Loading your rewards…","Cargando tus recompensas…")}</p></div></div></section>`}
+function loyErr(e,ctx){
+ const m=String((e&&e.message)||e);
+ if(/rate|too many|over_email_send_rate_limit/i.test(m))return _("Too many requests. Please wait a little before trying again.","Demasiadas solicitudes. Espera un poco antes de intentarlo de nuevo.");
+ if(/promotion_conflict/.test(m))return _("This order uses a promotion code. Rewards cannot be combined with other promotions.","Este pedido usa un código de promoción. Las recompensas no se pueden combinar con otras promociones.");
+ if(/order_before_reward/.test(m))return _("That order was placed before this reward was issued. Redeem it on a newer order.","Ese pedido se hizo antes de que se emitiera esta recompensa. Canjéala en un pedido más nuevo.");
+ if(/order_not_member/.test(m))return _("That order does not use your verified email address.","Ese pedido no usa tu correo verificado.");
+ if(/order_not_found/.test(m))return _("We couldn't find an order with that number. Check the order number and try again.","No encontramos un pedido con ese número. Revisa el número e inténtalo de nuevo.");
+ if(/order_not_eligible/.test(m))return _("That order is completed, cancelled, or declined. Choose an open future order.","Ese pedido está completado, cancelado o rechazado. Elige un pedido futuro abierto.");
+ if(/reward_unavailable|reward_not_found/.test(m))return _("That reward is no longer available. Refresh the page.","Esa recompensa ya no está disponible. Actualiza la página.");
+ if(/email_not_verified|auth_required/.test(m))return _("Your session has ended or the email is not verified. Sign in again.","Tu sesión terminó o el correo no está verificado. Inicia sesión de nuevo.");
+ if(ctx==="email")return _("We couldn't send the email. Please try again.","No pudimos enviar el correo. Inténtalo de nuevo.");
+ return _("Something went wrong. Please try again.","Algo salió mal. Inténtalo de nuevo.");
+}
+function loyLogin(root,msg,email){
+ root.innerHTML=`${loyPhysicalCard({punch_count:0})}<div class="loygrid" style="margin-top:24px"><div class="loycard"><p class="lab">${_("How the card works","Cómo funciona la tarjeta")}</p><h3 style="font-size:1.5rem;margin:6px 0 10px">${_("Collect stamps. Unlock sweet rewards.","Reúne sellos. Desbloquea dulces recompensas.")}</h3>${loyRulesHtml()}</div><div class="loycard"><h3 style="font-size:1.5rem;margin-bottom:8px">${_("Access your rewards","Accede a tus recompensas")}</h3><p class="sm">${_("Enter the email used on your Maison Dulce orders. We will send a secure sign-in link. No password is needed, and guest ordering stays the same.","Escribe el correo usado en tus pedidos de Maison Dulce. Te enviaremos un enlace seguro para iniciar sesión. No necesitas contraseña y los pedidos como invitado siguen igual.")}</p><form id="loyform" novalidate style="margin-top:16px"><div class="fld"><label for="loyemail">${_("Email","Correo electrónico")}</label><input id="loyemail" type="email" autocomplete="email" maxlength="200" value="${esc(email||"")}" required></div><button class="btn" type="submit">${_("Email me a secure link","Envíame un enlace seguro")}</button></form><div class="note loynote" id="loymsg" role="status">${msg?esc(msg):""}</div><div id="loycodewrap" ${email?"":"hidden"} style="margin-top:18px;border-top:1px solid var(--ln);padding-top:16px"><p class="sm">${_("If your email shows a code instead of a link, enter it here.","Si tu correo muestra un código en lugar de un enlace, escríbelo aquí.")}</p><form id="loycodeform" class="loyform" novalidate><div class="fld"><label for="loytoken">${_("Email code","Código del correo")}</label><input id="loytoken" inputmode="numeric" autocomplete="one-time-code" maxlength="12"></div><button class="btn o" type="submit">${_("Verify code","Verificar código")}</button></form></div></div></div>`;
+ const msgEl=()=>$("#loymsg");
+ const setMsg=(text,err)=>{const m=msgEl();if(!m)return;m.className="note loynote"+(err?" err":"");m.textContent=text};
+ const form=$("#loyform");
+ if(form)form.onsubmit=async e=>{
+  e.preventDefault();const em=$("#loyemail").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){setMsg(_("Enter a valid email address.","Escribe un correo válido."),true);return}
+  if(!loyAuth){setMsg(_("Rewards are not connected yet.","Las recompensas aún no están conectadas."),true);return}
+  const btn=form.querySelector("button");if(btn)btn.disabled=true;setMsg(_("Sending your secure link…","Enviando tu enlace seguro…"));
+  try{const {error}=await loyAuth.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname+"#/rewards",shouldCreateUser:true}});if(error)throw error;
+   const wrap=$("#loycodewrap");if(wrap)wrap.hidden=false;setMsg(_("Check your email for a secure sign-in link. Opening it on this device brings you back to your rewards. If your email shows a code, enter it above.","Revisa tu correo para ver el enlace seguro de inicio de sesión. Al abrirlo en este dispositivo vuelves a tus recompensas. Si tu correo muestra un código, escríbelo arriba."));
+  }catch(err){setMsg(loyErr(err,"email"),true)}finally{if(btn)btn.disabled=false}
+ };
+ const cf=$("#loycodeform");
+ if(cf)cf.onsubmit=async e=>{
+  e.preventDefault();const em=$("#loyemail").value.trim(),token=$("#loytoken").value.trim();if(!em||!token){setMsg(_("Enter your email and the code from the email.","Escribe tu correo y el código del correo."),true);return}
+  if(!loyAuth){setMsg(_("Rewards are not connected yet.","Las recompensas aún no están conectadas."),true);return}
+  const btn=cf.querySelector("button");if(btn)btn.disabled=true;setMsg(_("Verifying your code…","Verificando tu código…"));
+  try{const {error}=await loyAuth.auth.verifyOtp({email:em,token,type:"email"});if(error)throw error;await loyaltyLoad()}catch(err){setMsg(loyErr(err,"email"),true)}finally{if(btn)btn.disabled=false}
+ };
+}
+function loyEventHtml(e){
+ const ord=e.order_number?` · ${esc(e.order_number)}`:"";
+ const map={punch_earned:[_("Stamp earned","Sello ganado"),_("A qualifying order was completed and paid.","Se completó y pagó un pedido que califica.")],punch_manual:[_("Stamp added by Maison Dulce","Sello añadido por Maison Dulce"),""],punch_reversed:[_("Stamp adjusted","Sello ajustado"),""],punch_restored:[_("Stamp restored","Sello restaurado"),""],reward_issued:[_("Reward unlocked","Recompensa desbloqueada"),""],reward_redeemed:[_("Reward redeemed","Recompensa canjeada"),""],reward_returned:[_("Reward returned","Recompensa devuelta"),""],reward_voided:[_("Reward adjusted","Recompensa ajustada"),""],reward_restored:[_("Reward restored","Recompensa restaurada"),""]};
+ const x=map[e.action]||[String(e.action||"").replace(/_/g," "),""];
+ const reason=e.reason&&e.action!=="punch_manual"?`<div class="loymeta">${esc(e.reason)}</div>`:"";
+ return `<li><b>${esc(x[0])}${ord}</b>${x[1]?`<div class="loymeta">${esc(x[1])}</div>`:""}${reason}<div class="loymeta">${esc(fmtT(e.created_at))}</div></li>`;
+}
+function loyDash(root,d){
+ const mem=d.member||{},rewards=d.rewards||[],reds=d.redemptions||[],orders=d.orders||[],events=d.events||[];
+ const punchCount=+d.punch_count||0,progress=+d.progress||0;
+ const earned=+d.earned_count||rewards.filter(r=>r.status!=="void").length;
+ const available=rewards.filter(r=>r.status==="available");
+ const redeemedCount=+d.redeemed_count||rewards.filter(r=>r.status==="redeemed").length;
+ const next=progress<3?{at:3,label:"10% OFF"}:progress<6?{at:6,label:"20% OFF"}:progress<8?{at:8,label:"FREE TREAT"}:null;
+ const nextTxt=next?_(`${next.at-progress} more stamp${next.at-progress===1?"":"s"} to ${next.label}`,`${next.at-progress} sello${next.at-progress===1?"":"s"} más para ${next.label}`):_("All rewards on this card are unlocked.","Todas las recompensas de esta tarjeta están desbloqueadas.");
+ const rewardById={};rewards.forEach(r=>rewardById[r.id]=r);
+ const flash=LOYFLASH?`<div class="note" role="status">${esc(LOYFLASH)}</div>`:"";LOYFLASH=null;
+ root.innerHTML=`${flash}${loyPhysicalCard(d)}<div class="loystats"><div class="loystat"><b>${earned}</b><span>${_("Earned rewards","Recompensas ganadas")}</span></div><div class="loystat"><b>${available.length}</b><span>${_("Available now","Disponibles ahora")}</span></div><div class="loystat"><b>${redeemedCount}</b><span>${_("Redeemed rewards","Recompensas canjeadas")}</span></div></div><div class="loygrid"><div class="loycard"><div class="loyrow"><div><p class="lab">${_("Digital rewards card","Tarjeta digital de recompensas")}</p><h3 style="font-size:1.5rem;margin:4px 0 0">${esc(mem.email||"")}</h3></div><button type="button" class="btn o sm" data-a="loyout">${_("Sign out","Cerrar sesión")}</button></div><div class="loyrow" style="align-items:flex-end;margin-top:16px"><div><div class="loynum">${punchCount}</div><span class="loymeta">${_("current active stamps","sellos activos actuales")}</span></div><div style="text-align:right"><b style="font:500 1.35rem var(--f2)">${progress} / 8</b><br><span class="loymeta">${esc(nextTxt)}</span></div></div><div class="stamps" aria-hidden="true">${Array.from({length:8},(_,i)=>`<div class="stamp ${i<progress?"on":""}">${i<progress?"✓":i+1}</div>`).join("")}</div><p class="sm">${_("Each completed, fully paid order of $25 or more adds one stamp automatically.","Cada pedido completado y pagado en su totalidad de $25 o más añade un sello automáticamente.")}</p></div><div class="loycard"><div class="loyrow"><h3 style="font-size:1.5rem">${_("Available rewards","Recompensas disponibles")}</h3><span class="ch">${available.length} ${_("ready","lista(s)")}</span></div>${available.length?available.map(r=>`<div class="loyreward"><h3>${esc(loyRewardLabel(r))}</h3><p class="loymeta">${esc(loyRewardText(r))} · ${_("Stamp","Sello")} ${r.milestone} · ${_("Card","Tarjeta")} ${r.cycle_no} · ${_("Earned","Ganada")} ${esc(fmtT(r.issued_at))}</p><form class="loyredeemform" data-r="${esc(r.id)}" novalidate style="margin-top:12px"><div class="loyform"><div class="fld"><label>${_("Future order number","Número del pedido futuro")}</label><input class="loyorder" type="text" maxlength="40" placeholder="MD-..." autocomplete="off"></div><button class="btn sm" type="submit">${_("Redeem reward","Canjear recompensa")}</button></div><div class="note loynote loyredeemmsg" role="status"></div></form></div>`).join(""):`<p class="sm" style="margin-top:10px">${_("No rewards are available right now. Your next milestone is shown on your card.","No hay recompensas disponibles ahora. Tu próximo logro aparece en tu tarjeta.")}</p>`}<div class="loycheck" style="margin-top:16px"><span>${_("No cash value","Sin valor en efectivo")}</span><span>${_("No expiration","Sin vencimiento")}</span><span>${_("No promotion stacking","Sin combinar promociones")}</span></div></div></div><div class="loygrid" style="margin-top:26px"><div class="loycard"><h3 style="font-size:1.5rem">${_("Qualifying completed orders","Pedidos completados que califican")}</h3>${orders.length?`<ul class="loylist">${orders.map(p=>`<li><div class="loyrow"><b>${esc(p.order_number||"—")}</b><span class="ch">${p.status==="active"?_("Stamp earned","Sello ganado"):_("Stamp adjusted","Sello ajustado")}</span></div><div class="loymeta">${p.qualifying_total_cents!=null?money(p.qualifying_total_cents)+" · ":""}${esc(fmtT(p.awarded_at))}${p.reversal_reason?` · ${esc(p.reversal_reason)}`:''}</div></li>`).join("")}</ul>`:`<p class="sm" style="margin-top:10px">${_("No qualifying orders yet.","Aún no hay pedidos que califiquen.")}</p>`}</div><div class="loycard"><h3 style="font-size:1.5rem">${_("Reward history","Historial de recompensas")}</h3>${reds.length?`<ul class="loylist">${reds.map(rd=>{const r=rewardById[rd.reward_id]||{};return `<li><div class="loyrow"><b>${esc(loyRewardLabel(r))} · ${esc(rd.order_number)}</b><span class="ch">${rd.status==="active"?_("Redeemed","Canjeada"):_("Returned to account","Devuelta a tu cuenta")}</span></div><div class="loymeta">${esc(fmtT(rd.redeemed_at))}${rd.cancel_reason?" · "+esc(rd.cancel_reason):""}</div></li>`}).join("")}</ul>`:`<p class="sm" style="margin-top:10px">${_("No rewards redeemed yet.","Aún no has canjeado recompensas.")}</p>`}</div></div><div class="loygrid" style="margin-top:26px"><div class="loycard"><h3 style="font-size:1.5rem">${_("Loyalty activity","Actividad de lealtad")}</h3>${events.length?`<ul class="loylist">${events.slice(0,40).map(loyEventHtml).join("")}</ul>`:`<p class="sm" style="margin-top:10px">${_("No activity yet.","Aún no hay actividad.")}</p>`}</div><div class="loycard"><h3 style="font-size:1.5rem">${_("Program rules","Reglas del programa")}</h3>${loyRulesHtml()}</div></div>`;
+ root.querySelectorAll(".loyredeemform").forEach(f=>{f.onsubmit=async e=>{
+  e.preventDefault();const order=f.querySelector(".loyorder").value.trim(),msg=f.querySelector(".loyredeemmsg"),btn=f.querySelector("button");
+  if(!order){msg.className="note loynote loyredeemmsg err";msg.textContent=_("Enter the order number.","Escribe el número de pedido.");return}
+  if(btn)btn.disabled=true;msg.className="note loynote loyredeemmsg";msg.textContent=_("Redeeming your reward…","Canjeando tu recompensa…");
+  try{const r=await loyAuth.rpc("md_loyalty_redeem_reward",{p_reward_id:f.dataset.r,p_order_number:order});if(r.error)throw r.error;LOYFLASH=_("Reward redeemed on order","Recompensa canjeada en el pedido")+" "+order+".";await loyaltyLoad()}
+  catch(err){msg.className="note loynote loyredeemmsg err";msg.textContent=loyErr(err)}
+  finally{if(btn)btn.disabled=false}
+ }});
+}
+async function loyaltyLoad(){
+ const root=$("#loy");if(!root)return;
+ if(!loyAuth){root.innerHTML=`<div class="note err">${esc(_("Rewards are not connected yet.","Las recompensas aún no están conectadas."))}</div>`;return}
+ try{const {data,error}=await loyAuth.auth.getSession();if(error)throw error;
+  if(!data.session){loyLogin(root,"");return}
+  const r=await loyAuth.rpc("md_loyalty_dashboard");if(r.error)throw r.error;loyDash(root,r.data||{});
+ }catch(e){console.warn(e);root.innerHTML=`<div class="note err" role="alert">${esc(loyErr(e))}</div><div class="bt"><button type="button" class="btn o sm" data-a="loyout">${esc(_("Sign out","Cerrar sesión"))}</button></div>`}
+}
+function loyaltyWire(){const root=$("#loy");if(root)loyaltyLoad()}
+
+/* ---- Maison Dulce Rewards: admin-managed page rendering (additive) ---- */
+const LOY_AUTH={email:"",sent:false,msg:"",err:false};
+function loyPageCfg(){let raw=DBS&&DBS.s?DBS.s.md_rewards_page_published:null;return window.MDRewards?MDRewards.mergeConfig(raw||{}):null}
+function loyRender(root,d,flash){
+ if(!root)return;
+ if(!window.MDRewards){root.innerHTML=`<div class="note err" role="alert">${esc(_("The rewards page files are missing. Upload rewards-page.css and rewards-page.js.","Faltan los archivos de la página de recompensas. Sube rewards-page.css y rewards-page.js."))}</div>`;return}
+ if(!loyPageCfg())return;
+ root.innerHTML=MDRewards.render({config:loyPageCfg(),lang,data:d||null,signedIn:!!d,mode:"live",authState:LOY_AUTH,flash:flash||""});
+}
+function loyaltyNew(){return `<div id="loy" class="mdr-root" style="min-height:45vh;background:var(--iv)"><p class="sm" style="text-align:center;padding:70px 20px">${esc(_("Loading your rewards…","Cargando tus recompensas…"))}</p></div>`}
+function loySetMsg(text,err){
+ LOY_AUTH.msg=text||"";LOY_AUTH.err=!!err;
+ const m=$("#loymsg");if(!m)return;
+ m.className="mdr-note loynote"+(err?" mdr-err":"");m.textContent=LOY_AUTH.msg;
+}
+async function loySendLink(){
+ const form=$("#loyform");if(!form)return;
+ const em=($("#loyemail")&&$("#loyemail").value||"").trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){loySetMsg(_("Enter a valid email address.","Escribe un correo válido."),true);return}
+ if(!loyAuth){loySetMsg(_("Rewards are not connected yet.","Las recompensas aún no están conectadas."),true);return}
+ const btn=form.querySelector("button");if(btn)btn.disabled=true;
+ LOY_AUTH.email=em;LOY_AUTH.sent=false;loySetMsg(_("Sending your secure link…","Enviando tu enlace seguro…"));
+ try{
+  const {error}=await loyAuth.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname+"#/rewards",shouldCreateUser:true}});
+  if(error)throw error;
+  LOY_AUTH.sent=true;
+  loySetMsg(_("Check your email for a secure sign-in link. Opening it on this device brings you back to your rewards. If your email shows a code, enter it above.","Revisa tu correo para ver el enlace seguro de inicio de sesión. Al abrirlo en este dispositivo vuelves a tus recompensas. Si tu correo muestra un código, escríbelo arriba."));
+  const wrap=$("#loycodewrap");if(wrap)wrap.hidden=false;
+ }catch(err){loySetMsg(loyErr(err,"email"),true)}
+ finally{if(btn)btn.disabled=false}
+}
+async function loyVerifyCode(){
+ const cf=$("#loycodeform");if(!cf)return;
+ const em=(($("#loyemail")&&$("#loyemail").value)||LOY_AUTH.email||"").trim(),token=($("#loytoken")&&$("#loytoken").value||"").trim();
+ if(!em||!token){loySetMsg(_("Enter your email and the code from the email.","Escribe tu correo y el código del correo."),true);return}
+ if(!loyAuth){loySetMsg(_("Rewards are not connected yet.","Las recompensas aún no están conectadas."),true);return}
+ const btn=cf.querySelector("button");if(btn)btn.disabled=true;loySetMsg(_("Verifying your code…","Verificando tu código…"));
+ try{
+  const {error}=await loyAuth.auth.verifyOtp({email:em,token,type:"email"});if(error)throw error;
+  LOY_AUTH.email="";LOY_AUTH.sent=false;LOY_AUTH.msg="";LOY_AUTH.err=false;
+  await loyaltyLoadNew();
+ }catch(err){loySetMsg(loyErr(err,"email"),true)}finally{if(btn)btn.disabled=false}
+}
+async function loyRedeem(f){
+ const input=f.querySelector('input[name="order"]')||f.querySelector(".loyorder");
+ const order=(input&&input.value||"").trim(),msg=f.parentElement?f.parentElement.querySelector(".mdr-redeem-msg"):null,btn=f.querySelector("button");
+ const say=(text,err)=>{if(!msg)return;msg.className="mdr-note mdr-redeem-msg"+(err?" mdr-err":"");msg.textContent=text};
+ if(!order){say(_("Enter the order number.","Escribe el número de pedido."),true);return}
+ if(btn)btn.disabled=true;say(_("Redeeming your reward…","Canjeando tu recompensa…"));
+ try{
+  const r=await loyAuth.rpc("md_loyalty_redeem_reward",{p_reward_id:f.dataset.r,p_order_number:order});if(r.error)throw r.error;
+  LOYFLASH=_("Reward redeemed on order","Recompensa canjeada en el pedido")+" "+order+".";await loyaltyLoadNew();
+ }catch(err){say(loyErr(err),true)}finally{if(btn)btn.disabled=false}
+}
+async function loyaltyLoadNew(){
+ const root=$("#loy");if(!root)return;
+ if(!window.MDRewards){loyRender(root,null);return}
+ if(!loyAuth){loyRender(root,null);return}
+ try{
+  const {data,error}=await loyAuth.auth.getSession();if(error)throw error;
+  if(!data.session){loyRender(root,null);return}
+  const r=await loyAuth.rpc("md_loyalty_dashboard");if(r.error)throw r.error;
+  const fl=LOYFLASH;LOYFLASH=null;loyRender(root,r.data||{},fl);
+ }catch(e){
+  console.warn(e);
+  root.innerHTML=`<div class="note err" role="alert">${esc(loyErr(e))}</div><div class="bt"><button type="button" class="btn o sm" data-a="loyout">${esc(_("Sign out","Cerrar sesión"))}</button></div>`;
+ }
+}
+function loyaltyWireNew(){loyaltyLoadNew()}
+
 /* Layout */
-const NAV=()=>[[_("Home","Inicio"),"#/",""],[_("Menu","Menú"),"#/menu","menu"],[_("Gallery","Galería"),"#/gallery","gallery"],[_("About Us","Nosotros"),"#/about","about"],[_("Order Request","Solicitar pedido"),"#/order","order"],[_("FAQ","Preguntas"),"#/faq","faq"],[_("Contact","Contacto"),"#/contact","contact"]];
+const NAV=()=>[[_("Home","Inicio"),"#/",""],[_("Menu","Menú"),"#/menu","menu"],[_("Gallery","Galería"),"#/gallery","gallery"],[_("About Us","Nosotros"),"#/about","about"],[_("Order Request","Solicitar pedido"),"#/order","order"],[_("Rewards","Recompensas"),"#/rewards","rewards"],[_("FAQ","Preguntas"),"#/faq","faq"],[_("Contact","Contacto"),"#/contact","contact"]];
 function layout(){const a=location.hash.replace(/^#\/?/,"").split("/")[0],n=NAV();document.documentElement.lang=lang;$("#ann").textContent=annText();$("#logo").innerHTML=word();$(".skip").textContent=_("Skip to content","Saltar al contenido");$("#lgb").textContent=lang==="en"?"ES":"EN";$("#lgb").setAttribute("aria-label",_("Cambiar a español","Switch to English"));$("#fvl").setAttribute("aria-label",_("Favorites","Favoritos"));$("#bgr").setAttribute("aria-label",_("Menu","Menú"));
 $("#nav").innerHTML=n.map(x=>`<a href="${x[1]}" class="${(x[2]===a||(a==="c"&&x[2]==="menu")||(a==="p"&&x[2]==="menu"))?"on":""}">${x[0]}</a>`).join("");
 $("#ft").innerHTML=`<div class="w"><div class="fg"><div>${word("#F7F1E8")}<p>${lang==="es"?"Un sabor de herencia. Un toque de lujo.":esc(B.tag)}</p></div><div><h4>${_("Explore","Explorar")}</h4>${n.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join("")}</div><div><h4>${_("Connect","Conecta")}</h4><a href="${B.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${B.tiktok}" target="_blank" rel="noopener">TikTok</a><a href="${B.facebook}" target="_blank" rel="noopener">Facebook</a><a href="mailto:${B.email}">${B.email}</a></div><div><h4>${_("Information","Información")}</h4><a href="#/policies">${_("Policies","Políticas")}</a><a href="#/status">${_("Order status","Estado del pedido")}</a><a href="#/favorites">${_("Favorites","Favoritos")}</a><a href="#/reviews">${_("Reviews","Reseñas")}</a></div></div><div class="cp">&copy; ${new Date().getFullYear()} ${esc(B.name)}. ${(orderOpen()?_("Every order request is reviewed before it is confirmed.","Cada solicitud de pedido se revisa antes de confirmarse."):_("Still in development: ordering is not open yet.","Aún en desarrollo: los pedidos todavía no están abiertos."))}</div></div>`;saveFav()}
 function route(keep){if(document.body.classList.contains("maint-mode")){showMaintenance();return}const h=location.hash.replace(/^#\/?/,"").split("/"),a=h[0],b=h[1];let o;
-if(!a)o=home();else if(a==="menu")o=menu();else if(a==="c")o=coll(b);else if(a==="p")o=prod(b);else if(a==="gallery")o=gallery();else if(a==="about")o=about();else if(a==="order")o=order(b);else if(a==="status")o=ostat(b);else if(a==="policies")o=policies();else if(a==="faq")o=faq();else if(a==="contact")o=contact();else if(a==="reviews")o=reviews();else if(a==="favorites")o=favs();else o=nf();
+if(!a)o=home();else if(a==="menu")o=menu();else if(a==="c")o=coll(b);else if(a==="p")o=prod(b);else if(a==="gallery")o=gallery();else if(a==="about")o=about();else if(a==="order")o=order(b);else if(a==="status")o=ostat(b);else if(a==="policies")o=policies();else if(a==="faq")o=faq();else if(a==="contact")o=contact();else if(a==="reviews")o=reviews();else if(a==="favorites")o=favs();else if(a==="rewards")o=loyaltyNew();else o=nf();
 $("#main").innerHTML=o;if(!keep)window.scrollTo(0,0);$("#nav").classList.remove("open");$("#bgr").setAttribute("aria-expanded","false");layout();document.title=B.name+" | "+(lang==="es"?"Un sabor de herencia. Un toque de lujo.":B.tag);wire()}
 function mail(el,subj,body){el.className="note";el.textContent=_("Your email app should open with this message ready to send. It is not sent until you send the email.","Tu aplicación de correo debería abrirse con el mensaje listo. No se envía hasta que envíes el correo.");location.href=`mailto:${B.email}?subject=${encodeURIComponent(B.name+": "+subj)}&body=${encodeURIComponent(body)}`}
-function wire(){wire2();if(/^#\/p\//.test(location.hash))cfgSync();wireForms()}
+function wire(){wire2();if(/^#\/p\//.test(location.hash))cfgSync();if(/^#\/rewards/.test(location.hash))loyaltyWireNew();wireForms()}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a;
 if(a==="menu"){const o=$("#nav").classList.toggle("open");t.setAttribute("aria-expanded",o)}
 else if(a==="lang"){lang=lang==="en"?"es":"en";try{localStorage.setItem("md_lang",lang)}catch(x){}route(true)}
-else if(a==="fav"){const i=t.dataset.id,k=fav.indexOf(i);k<0?fav.push(i):fav.splice(k,1);saveFav();document.querySelectorAll(`[data-a="fav"][data-id="${i}"]`).forEach(b=>b.setAttribute("aria-pressed",fav.includes(i)));if(location.hash==="#/favorites")route(true)}});
+else if(a==="fav"){const i=t.dataset.id,k=fav.indexOf(i);k<0?fav.push(i):fav.splice(k,1);saveFav();document.querySelectorAll(`[data-a="fav"][data-id="${i}"]`).forEach(b=>b.setAttribute("aria-pressed",fav.includes(i)));if(location.hash==="#/favorites")route(true)}
+else if(a==="loyout"){if(loyAuth)loyAuth.auth.signOut().then(()=>{LOYFLASH=null;LOY_AUTH.email="";LOY_AUTH.sent=false;LOY_AUTH.msg="";LOY_AUTH.err=false;loyaltyLoadNew()})}});
 document.addEventListener("input",e=>{if(e.target.id==="sq"){Q=e.target.value;$("#mg").innerHTML=grid()}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#cfg .opt");if(b)cfgPick(b)});
 document.addEventListener("input",e=>{const t=e.target;capSel(t);hlAll();if(t.closest&&t.closest("#cfg"))cfgInput(t)});
 window.addEventListener("hashchange",()=>route());
+if(loyAuth){loyAuth.auth.onAuthStateChange((ev,s)=>{
+ if(s&&(ev==="SIGNED_IN"||ev==="INITIAL_SESSION")&&(/#access_token=/.test(location.hash)||/[?&]code=/.test(location.search))){
+  const clean=location.pathname+location.search.replace(/([?&])code=[^&]*/,"$1").replace(/[?&]$/,"");
+  history.replaceState(null,"",clean+"#/rewards");route(true);
+ }else if(ev==="SIGNED_OUT"&&/^#\/rewards/.test(location.hash)){LOYFLASH=null;LOY_AUTH.email="";LOY_AUTH.sent=false;LOY_AUTH.msg="";LOY_AUTH.err=false;loyaltyLoadNew()}
+});}
+document.addEventListener("submit",e=>{const f=e.target;if(!f)return;if(f.id==="loyform"){e.preventDefault();loySendLink()}else if(f.id==="loycodeform"){e.preventDefault();loyVerifyCode()}else if(f.classList&&f.classList.contains("loyredeemform")){e.preventDefault();loyRedeem(f)}});
 route();loadBackend();
 </script>
 </body>
