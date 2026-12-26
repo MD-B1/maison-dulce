@@ -76,7 +76,7 @@ const DEFAULT_CONFIG={
    font:"Montserrat"
   },
   footer:{
-   visible:true,position:"after_columns",
+   visible:true,show_desktop:true,show_mobile:true,position:"after_columns",
    heading:T("Maison Dulce Rewards","Recompensas Maison Dulce"),
    description:T("Join Maison Dulce Rewards and earn sweet rewards with qualifying orders.","Únete a Maison Dulce Rewards y obtén dulces recompensas con pedidos que cumplan los requisitos."),
    link_label:T("Sign In / Sign Up","Iniciar sesión / Crear cuenta"),
@@ -114,8 +114,8 @@ const DEFAULT_CONFIG={
    subtitle:T("Enter your email to create your Maison Dulce Rewards account or sign in. We will send a secure sign-in link or code to your email. No password is needed, and guest ordering stays available.","Escribe tu correo para crear tu cuenta de Maison Dulce Rewards o iniciar sesión. Te enviaremos un enlace o código seguro a tu correo. No necesitas contraseña y los pedidos como invitado siguen disponibles."),
    body:T("",""),
    background:"#FCF6EF",border_width:1,border_color:"rgba(217,196,165,.6)",border_radius:16,padding_top:30,padding_bottom:30,padding_x:26,
-   button:{label:T("Create Account / Sign In","Crear cuenta / Iniciar sesión"),url:"",style:"solid",background:"",text_color:""},
-   options:{email_label:T("Email","Correo electrónico"),code_label:T("Email code","Código del correo"),code_help:T("If your email shows a code instead of a link, enter it here.","Si tu correo muestra un código en lugar de un enlace, escríbelo aquí."),code_button:T("Verify code","Verificar código"),sent_message:T("Check your email for a secure sign-in link. Opening it on this device brings you back to your rewards. If your email shows a code, enter it above.","Revisa tu correo para ver el enlace seguro de inicio de sesión. Al abrirlo en este dispositivo vuelves a tus recompensas. Si tu correo muestra un código, escríbelo arriba."),signed_title:T("Your rewards account","Tu cuenta de recompensas"),signout_label:T("Sign out","Cerrar sesión")}
+   button:{label:T("Email me a 6-digit code","Enviarme un código de 6 dígitos"),url:"",style:"solid",background:"",text_color:""},
+   options:{email_label:T("Email","Correo electrónico"),code_label:T("6-digit code","Código de 6 dígitos"),code_help:T("Enter the 6-digit code we sent to your email. The code expires after a short time.","Escribe el código de 6 dígitos que enviamos a tu correo. El código vence pronto."),code_button:T("Verify code","Verificar código"),sent_message:T("We sent a 6-digit code to your email. Enter it below to sign in or create your account. Check your spam folder if you do not see it.","Enviamos un código de 6 dígitos a tu correo. Escríbelo abajo para iniciar sesión o crear tu cuenta. Revisa la carpeta de spam si no lo ves."),signed_title:T("Your rewards account","Tu cuenta de recompensas"),signout_label:T("Sign out","Cerrar sesión")}
   }),
   sec("digital_card","digital_card","Digital loyalty card",{align:"center",show_stats:true}),
   sec("milestones","milestones","Reward milestones",{
@@ -440,17 +440,19 @@ function renderAccess(cfg,s,lang,signedIn,data,authState,mode){
  let h=`<div class="mdr-head"><p class="mdr-eyebrow" style="color:${esc(s.accent_color||"var(--mdr-accent)")}">${esc(lang==="es"?"Maison Dulce Rewards":"Maison Dulce Rewards")}</p><h2 class="mdr-h2">${esc(title||(lang==="es"?"Accede a tus recompensas":"Access your rewards"))}</h2>${sub?`<p class="mdr-lead">${nl2br(sub)}</p>`:""}${body?`<p class="mdr-body">${nl2br(body)}</p>`:""}</div>`;
  if(signedIn){
   const email=(data&&data.member&&data.member.email)||"";
-  h+=`<div class="mdr-card mdr-account"><div><p class="mdr-eyebrow" style="color:var(--mdr-accent)">${esc(getText(o.signed_title,lang)||"Your rewards account")}</p><div class="mdr-account-email">${esc(email)}</div></div><button type="button" class="mdr-btn mdr-btn-outline sm" data-a="loyout">${esc(getText(o.signout_label,lang)||(lang==="es"?"Cerrar sesión":"Sign out"))}</button></div>`;
+  h+=`<div class="mdr-card mdr-account"><div><p class="mdr-eyebrow" style="color:var(--mdr-accent)">${esc(getText(o.signed_title,lang)||"Your rewards account")}</p><div class="mdr-account-email">${esc(email)}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="mdr-btn mdr-btn-outline sm" href="#/account">${lang==="es"?"Mi cuenta":"My account"}</a><button type="button" class="mdr-btn mdr-btn-outline sm" data-a="loyout">${esc(getText(o.signout_label,lang)||(lang==="es"?"Cerrar sesión":"Sign out"))}</button></div></div>`;
   return wrapSectionMedia(s,h,lang);
  }
  const em=state.email||"";
  const msg=state.msg||"";const err=!!state.err;
  const labelEmail=getText(o.email_label,lang)||(lang==="es"?"Correo electrónico":"Email");
  const labelCode=getText(o.code_label,lang)||(lang==="es"?"Código del correo":"Email code");
- const codeHelp=getText(o.code_help,lang)||"";
+ const defHelp=lang==="es"?"Escribe el código de 6 dígitos que enviamos a tu correo. El código vence pronto.":"Enter the 6-digit code we sent to your email. The code expires after a short time.";
+ const defSent=lang==="es"?"Enviamos un código de 6 dígitos a tu correo. Escríbelo abajo para iniciar sesión o crear tu cuenta. Revisa la carpeta de spam si no lo ves.":"We sent a 6-digit code to your email. Enter it below to sign in or create your account. Check your spam folder if you do not see it.";
+ let codeHelp=getText(o.code_help,lang)||defHelp;if(/If your email shows a code instead|Si tu correo muestra un código/.test(codeHelp))codeHelp=defHelp;
  const codeBtn=getText(o.code_button,lang)||(lang==="es"?"Verificar código":"Verify code");
- const sent=getText(o.sent_message,lang)||"";
- const btnLabel=getText(s.button&&s.button.label,lang)||(lang==="es"?"Envíame un enlace seguro":"Email me a secure link");
+ let sent=getText(o.sent_message,lang)||defSent;if(/Check your email for a secure sign-in link|Revisa tu correo para ver el enlace seguro/.test(sent))sent=defSent;
+ let btnLabel=getText(s.button&&s.button.label,lang)||(lang==="es"?"Enviarme un código de 6 dígitos":"Email me a 6-digit code");if(/Email me a secure link|Envíame un enlace seguro|Create Account \/ Sign In|Crear cuenta \/ Iniciar sesión/.test(btnLabel))btnLabel=lang==="es"?"Enviarme un código de 6 dígitos":"Email me a 6-digit code";
  h+=`<div class="mdr-card">
   <form id="loyform" class="mdr-form" novalidate>
    <div class="mdr-field"><label for="loyemail">${esc(labelEmail)}</label><input id="loyemail" type="email" autocomplete="email" maxlength="200" value="${esc(em)}" required></div>
@@ -460,8 +462,9 @@ function renderAccess(cfg,s,lang,signedIn,data,authState,mode){
   <div id="loycodewrap" ${state.sent||state.forceCode?"":"hidden"} style="margin-top:16px;border-top:1px solid var(--mdr-border-color,rgba(217,196,165,.6));padding-top:14px">
    <p class="mdr-sub" style="margin-bottom:10px">${esc(state.sent&&!msg?sent:codeHelp)}</p>
    <form id="loycodeform" class="mdr-form" novalidate>
-    <div class="mdr-field"><label for="loytoken">${esc(labelCode)}</label><input id="loytoken" inputmode="numeric" autocomplete="one-time-code" maxlength="12"></div>
+    <div class="mdr-field"><label for="loytoken">${esc(labelCode)}</label><input id="loytoken" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required></div>
     <button class="mdr-btn mdr-btn-outline" type="submit">${esc(codeBtn)}</button>
+    <button class="mdr-btn mdr-btn-outline" type="button" id="loyresend" data-a="loyresend">${lang==="es"?"Reenviar código":"Resend code"}</button>
    </form>
   </div>
  </div>`;
@@ -574,7 +577,7 @@ function headerLinkHtml(config,lang,opts){
  ].join(";");
  return `<a class="${cls}"${opts&&opts.id?` id="${esc(opts.id)}"`: ""} href="${esc(c.url||"#/rewards/access")}" style="${st}">${esc(label)}</a>`;
 }
-function footerRewardsHtml(config,lang){
+function footerRewardsHtml(config,lang,opts){
  const cfg=mergeConfig(config||{}),c=pCfg(cfg,"footer");
  if(c.visible===false)return "";
  const heading=pTxt(c.heading,lang,"Maison Dulce Rewards","Recompensas Maison Dulce");
@@ -589,7 +592,8 @@ function footerRewardsHtml(config,lang){
   `--mdl-f-hfont:${esc(pFont(c.heading_font,"Montserrat"))}`,`--mdl-f-bfont:${esc(pFont(c.body_font,"Lato"))}`,`--mdl-f-hfs:${pNum(c.heading_size,12)}px`,`--mdl-f-hls:${pNum(c.heading_spacing,0.14)}em`,`--mdl-f-bfs:${pNum(c.body_size,14)}px`,
   `--mdl-f-lfs:${pNum(c.link_font_size,11)}px`,`--mdl-f-lrad:${pNum(c.link_radius,999)}px`,`--mdl-f-lpy:${pNum(c.link_padding_y,11)}px`,`--mdl-f-lpx:${pNum(c.link_padding_x,20)}px`
  ].join(";");
- return `<div class="mdl-ftrew mdl-ftrew-${esc(c.align||"left")}" style="${st}"><div class="mdl-ftrew-copy">${heading?`<h4>${esc(heading)}</h4>`:""}${desc?`<p>${esc(desc)}</p>`:""}</div>${label?`<a class="mdl-ftrew-link" href="${esc(c.url||"#/rewards/access")}">${esc(label)}</a>`:""}</div>`;
+ const fcls="mdl-ftrew mdl-ftrew-"+esc(c.align||"left")+(!(opts&&opts.noHide)&&c.show_desktop===false?" mdl-ftrew-hide-d":"")+(!(opts&&opts.noHide)&&c.show_mobile===false?" mdl-ftrew-hide-m":"");
+ return `<div class="${fcls}" style="${st}"><div class="mdl-ftrew-copy">${heading?`<h4>${esc(heading)}</h4>`:""}${desc?`<p>${esc(desc)}</p>`:""}</div>${label?`<a class="mdl-ftrew-link" href="${esc(c.url||"#/rewards/access")}">${esc(label)}</a>`:""}</div>`;
 }
 function orderReminderHtml(config,lang,opts){
  const cfg=mergeConfig(config||{}),c=pCfg(cfg,"order_reminder");
@@ -615,7 +619,8 @@ function placementPreviewHtml(config,lang,viewport){
  const posF={before_columns:"Before footer columns",after_columns:"After footer columns",after_copyright:"After copyright"}[fc.position]||"After footer columns";
  const h=showH?headerLinkHtml(cfg,lang,{noHide:true}):off;
  const o=showO?orderReminderHtml(cfg,lang,{noHide:true}):off;
- const f=footerRewardsHtml(cfg,lang)||off;
+ const showF=fc.visible!==false&&(mobile?fc.show_mobile!==false:fc.show_desktop!==false);
+ const f=showF?footerRewardsHtml(cfg,lang,{noHide:true}):off;
  return `<div class="mdl-prev${mobile?" mdl-prev-mobile":""}">
   <div class="mdl-prev-block"><p class="mdl-prev-label">Header link · ${mobile?"mobile":"desktop"}</p><div class="mdl-prev-head"><span class="mdl-prev-brand">MAISON DULCE</span><span class="mdl-prev-nav">MENU · GALLERY · ABOUT</span>${h}</div></div>
   <div class="mdl-prev-block"><p class="mdl-prev-label">Order Request reminder · ${esc(posO)}</p>${o}</div>
