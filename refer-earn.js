@@ -6,6 +6,7 @@
   "use strict";
   var ORIGIN = "https://shopmaisondulce.com";
   var CODE_RE = /^[A-Z0-9]{6,20}$/;
+  function normalizeCode(v) { return String(v == null ? "" : v).replace(/[\s\u200B-\u200D\u2060\uFEFF-]+/g, "").toUpperCase(); }
   var T = {
     en: {
       title: "Refer & Earn", subtitle: "Share Maison Dulce with friends. Your friend gets a welcome reward after approval, and you earn rewards as your qualified referrals grow.",
@@ -54,8 +55,11 @@
   };
   function langCode(v) { return String(v || "").toLowerCase().indexOf("es") === 0 ? "es" : "en"; }
   function pick(o, lang) { var L = T[langCode(lang)]; return L[o] || T.en[o] || o; }
+  function bilingual(obj, key, lang) { var l = langCode(lang), o = obj && typeof obj === "object" ? obj : {}; var v = o[key + "_" + l]; if (v == null && l === "es") v = o[key + "_en"]; if (v == null || v === "") v = o[key]; return v == null || v === "" ? null : String(v); }
+  function textFrom(obj, key, lang, fallback) { var v = bilingual(obj, key, lang); return v == null ? fallback : v; }
+  function fillText(template, vars) { var s = String(template || ""), o = vars || {}; Object.keys(o).forEach(function (k) { s = s.replace(new RegExp("\\{" + k + "\\}", "g"), String(o[k] == null ? "" : o[k])); }); return s; }
   function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
-  function linkFor(code) { var c = String(code || "").trim().toUpperCase(); return c ? ORIGIN + "/?ref=" + encodeURIComponent(c) + "#/account/referrals" : ""; }
+  function linkFor(code) { var c = normalizeCode(code); return c ? ORIGIN + "/?ref=" + encodeURIComponent(c) + "#/account/referrals" : ""; }
   function maskEmail(v) { var s = String(v || ""), p = s.split("@"); if (p.length !== 2) return s ? "***" : ""; return p[0].slice(0, 1) + "***@" + p[1]; }
   function money(c) { return "$" + ((Number(c) || 0) / 100).toFixed(2); }
   function statusLabel(status, lang) {
@@ -64,12 +68,12 @@
   }
   function formatDate(v, lang) { if (!v) return ""; try { return new Date(v).toLocaleDateString(langCode(lang) === "es" ? "es" : "en"); } catch (e) { return String(v); } }
   function progressText(data, lang) {
-    var st = data.stats || {}, q = Number(data.qualified_count || st.qualified || 0), ms = Array.isArray(data.milestones) ? data.milestones : [];
-    if (!ms.length) return pick("noMilestones", lang);
+    var st = data.stats || {}, q = Number(data.qualified_count || st.qualified || 0), ms = Array.isArray(data.milestones) ? data.milestones : [], t = data.texts || {};
+    if (!ms.length) return textFrom(t, "no_milestones_text", lang, pick("noMilestones", lang));
     var next = ms.find(function (m) { return Number(m.threshold) > q; });
     if (!next && data.next_milestone) next = data.next_milestone;
-    if (!next) return pick("allMilestones", lang);
-    return pick("progressText", lang).replace("{n}", String(q)).replace("{t}", String(next.threshold));
+    if (!next) return textFrom(t, "all_milestones_text", lang, pick("allMilestones", lang));
+    return fillText(textFrom(t, "progress_text", lang, pick("progressText", lang)), { n: q, t: next.threshold });
   }
   function reasonText(reason, lang) { var key = "r_" + String(reason || "").toLowerCase(); return T[langCode(lang)][key] || T.en[key] || pick("r_generic", lang); }
   function knownCode(err) {
@@ -107,19 +111,20 @@
     return l === "es" ? "Una recompensa de bienvenida" : "A welcome reward";
   }
   function termsHtml(terms, lang) {
-    var out = '<div class="mda-refer-terms"><h3>' + esc(pick("friendTermsTitle", lang)) + '</h3>';
+    var out = '<div class="mda-refer-terms"><h3>' + esc(textFrom(terms, "intro_heading", lang, pick("friendTermsTitle", lang))) + '</h3>';
     if (!terms || typeof terms !== "object") {
       return out + '<p>' + esc(pick("friendTermsFallback", lang)) + '</p></div>';
     }
     if (!terms.intro_enabled) {
-      return out + '<p>' + esc(pick("friendTermsOff", lang)) + '</p></div>';
+      return out + '<p>' + esc(textFrom(terms, "intro_disabled_text", lang, pick("friendTermsOff", lang))) + '</p></div>';
     }
-    out += '<p>' + esc(pick("friendTermsLine", lang).replace("{reward}", rewardTermText(terms, lang))) + '</p>';
-    if (terms.intro_reward_details) out += '<p>' + esc(pick("friendTermsDetails", lang).replace("{details}", String(terms.intro_reward_details))) + '</p>';
-    if (Number(terms.intro_min_order_cents) > 0) out += '<p>' + esc(pick("friendTermsMin", lang).replace("{amount}", money(terms.intro_min_order_cents))) + '</p>';
-    if (Number(terms.intro_reward_valid_days) > 0) out += '<p>' + esc(pick("friendTermsDays", lang).replace("{days}", String(Number(terms.intro_reward_valid_days)))) + '</p>';
-    out += '<p>' + esc(pick(terms.intro_allow_combine_promotions ? "friendTermsCombine" : "friendTermsNoCombine", lang)) + '</p>';
-    out += '<p class="mda-refer-terms-note">' + esc(pick("friendTermsNote", lang)) + '</p></div>';
+    out += '<p>' + esc(textFrom(terms, "intro_explainer", lang, pick("friendTermsLine", lang)).replace("{reward}", rewardTermText(terms, lang))) + '</p>';
+    var detailsText = bilingual(terms, "intro_reward_details", lang);
+    if (detailsText) out += '<p>' + esc(pick("friendTermsDetails", lang).replace("{details}", detailsText)) + '</p>';
+    if (Number(terms.intro_min_order_cents) > 0) out += '<p>' + esc(textFrom(terms, "intro_min_order_text", lang, pick("friendTermsMin", lang)).replace("{amount}", money(terms.intro_min_order_cents))) + '</p>';
+    if (Number(terms.intro_reward_valid_days) > 0) out += '<p>' + esc(textFrom(terms, "intro_validity_text", lang, pick("friendTermsDays", lang)).replace("{days}", String(Number(terms.intro_reward_valid_days)))) + '</p>';
+    out += '<p>' + esc(textFrom(terms, "intro_restriction_text", lang, pick(terms.intro_allow_combine_promotions ? "friendTermsCombine" : "friendTermsNoCombine", lang))) + '</p>';
+    out += '<p class="mda-refer-terms-note">' + esc(textFrom(terms, "intro_terms", lang, pick("friendTermsNote", lang))) + '</p></div>';
     return out;
   }
   function rewardApplyForm(r, orders, lang, ordersError) {
@@ -138,6 +143,7 @@
   }
   function render(data, lang, orders, flash, meta) {
     lang = langCode(lang); data = data || {}; orders = Array.isArray(orders) ? orders : []; meta = meta || {};
+    var texts = data.texts || {};
     var code = String(data.code || ""), link = code ? linkFor(code) : "";
     var st = data.stats || {}, history = Array.isArray(data.history) ? data.history : [], rewards = Array.isArray(data.rewards) ? data.rewards : [], milestones = Array.isArray(data.milestones) ? data.milestones : [];
     var q = Number(data.qualified_count || st.qualified || 0);
@@ -151,14 +157,15 @@
       if (r.expires_on && r.status !== "redeemed" && r.status !== "expired") metaLines.push(pick("expires", lang) + ": " + formatDate(r.expires_on, lang));
       if (r.order_number && (r.status === "reserved" || r.status === "redeemed")) metaLines.push(pick("reservedFor", lang) + ": " + r.order_number);
       if (r.redeemed_at) metaLines.push(pick("redeemedOn", lang) + ": " + formatDate(r.redeemed_at, lang));
-      return '<li class="mda-refer-reward"><div><b>' + esc(label) + '</b><span class="mda-refer-badge" data-status="' + esc(r.status) + '">' + esc(statusLabel(r.status, lang)) + '</span></div>' + (r.details ? '<p>' + esc(r.details) + '</p>' : '') + (metaLines.length ? '<small>' + esc(metaLines.join(" · ")) + '</small>' : '') + rewardApplyForm(r, orders, lang, !!meta.ordersError) + '</li>';
-    }).join("") : '<li class="mda-refer-empty">' + esc(pick("noRewards", lang)) + '</li>';
+      var rDetails = bilingual(r, "details", lang);
+      return '<li class="mda-refer-reward"><div><b>' + esc(label) + '</b><span class="mda-refer-badge" data-status="' + esc(r.status) + '">' + esc(statusLabel(r.status, lang)) + '</span></div>' + (rDetails ? '<p>' + esc(rDetails) + '</p>' : '') + (metaLines.length ? '<small>' + esc(metaLines.join(" · ")) + '</small>' : '') + rewardApplyForm(r, orders, lang, !!meta.ordersError) + '</li>';
+    }).join("") : '<li class="mda-refer-empty">' + esc(textFrom(texts, "rewards_empty_text", lang, pick("noRewards", lang))) + '</li>';
     var historyHtml = history.length ? history.map(function (h) {
       var rl = lang === "es" && h.reward_label_es ? h.reward_label_es : (h.reward_label_en || "");
       return '<li class="mda-refer-history-row"><span>' + esc(maskEmail(h.referee)) + '</span><span>' + esc(formatDate(h.created_at, lang)) + '</span><span class="mda-refer-badge" data-status="' + esc(h.status) + '">' + esc(statusLabel(h.status, lang)) + '</span><span>' + esc(h.reward_earned ? (rl || statusLabel("rewarded", lang)) : "—") + '</span></li>';
-    }).join("") : '<li class="mda-refer-empty">' + esc(pick("noHistory", lang)) + '</li>';
+    }).join("") : '<li class="mda-refer-empty">' + esc(textFrom(texts, "history_empty_text", lang, pick("noHistory", lang))) + '</li>';
     return '<section class="mda-refer" data-lang="' + lang + '">' +
-      '<header class="mda-refer-head"><h2>' + esc(pick("title", lang)) + '</h2><p>' + esc(pick("subtitle", lang)) + '</p></header>' +
+      '<header class="mda-refer-head"><h2>' + esc(textFrom(texts, "program_title", lang, pick("title", lang))) + '</h2><p>' + esc(textFrom(texts, "program_subtitle", lang, pick("subtitle", lang))) + '</p></header>' +
       (flash ? '<p class="mda-refer-feedback" role="status" data-refer-flash="1" data-error="' + (meta.flashError ? "1" : "0") + '">' + esc(flash) + '</p>' : '') +
       '<div class="mda-refer-code-card">' + (code ? '<p class="mda-refer-label">' + esc(pick("yourCode", lang)) + '</p><p class="mda-refer-code" data-referral-code="' + esc(code) + '">' + esc(code) + '</p>' +
         '<p class="mda-refer-label">' + esc(pick("yourLink", lang)) + '</p><p class="mda-refer-link" data-referral-link="' + esc(link) + '"><a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(link) + '</a></p>' +
@@ -167,9 +174,9 @@
       termsHtml(meta.terms, lang) +
       '<div class="mda-refer-stats">' + stat(pick("invited", lang), Number(st.invited || 0), "invited") + stat(pick("pending", lang), Number(st.pending || 0), "pending") + stat(pick("qualified", lang), Number(st.qualified || 0), "qualified") + stat(pick("notEligible", lang), Number(st.not_eligible || 0), "not_eligible") + stat(pick("rewarded", lang), Number(st.rewarded || 0), "rewarded") + stat(pick("rewardsEarned", lang), Number(st.rewards_earned || 0), "rewards_earned") + stat(pick("rewardsAvailable", lang), Number(st.rewards_available || 0), "rewards_available") + stat(pick("rewardsRedeemed", lang), Number(st.rewards_redeemed || 0), "rewards_redeemed") + '</div>' +
       milestoneHtml +
-      '<div class="mda-refer-section"><h3>' + esc(pick("rewards", lang)) + '</h3><ul class="mda-refer-rewards">' + rewardHtml + '</ul></div>' +
-      '<div class="mda-refer-section"><h3>' + esc(pick("history", lang)) + '</h3><div class="mda-refer-history-head"><span>' + esc(pick("referral", lang)) + '</span><span>' + esc(pick("date", lang)) + '</span><span>' + esc(pick("status", lang)) + '</span><span>' + esc(pick("reward", lang)) + '</span></div><ul class="mda-refer-history">' + historyHtml + '</ul></div>' +
-      '<form class="mda-refer-apply" data-refer-form="claim" novalidate><h3>' + esc(pick("applyCode", lang)) + '</h3><p>' + esc(pick("applyHint", lang)) + '</p><div class="mda-refer-apply-row"><label for="mdaReferCode">' + esc(pick("applyCode", lang)) + '</label><input id="mdaReferCode" name="code" maxlength="20" autocomplete="off" placeholder="ABCD1234" pattern="[A-Za-z0-9]{6,20}"><button type="submit" class="mda-btn">' + esc(pick("apply", lang)) + '</button></div><p class="mda-refer-feedback" role="status" aria-live="polite"></p></form>' +
+      '<div class="mda-refer-section"><h3>' + esc(textFrom(texts, "rewards_heading", lang, pick("rewards", lang))) + '</h3><ul class="mda-refer-rewards">' + rewardHtml + '</ul></div>' +
+      '<div class="mda-refer-section"><h3>' + esc(textFrom(texts, "history_heading", lang, pick("history", lang))) + '</h3><div class="mda-refer-history-head"><span>' + esc(pick("referral", lang)) + '</span><span>' + esc(pick("date", lang)) + '</span><span>' + esc(pick("status", lang)) + '</span><span>' + esc(pick("reward", lang)) + '</span></div><ul class="mda-refer-history">' + historyHtml + '</ul></div>' +
+      '<form class="mda-refer-apply" data-refer-form="claim" novalidate><h3>' + esc(textFrom(texts, "apply_heading", lang, pick("applyCode", lang))) + '</h3><p>' + esc(textFrom(texts, "apply_hint", lang, pick("applyHint", lang))) + '</p><div class="mda-refer-apply-row"><label for="mdaReferCode">' + esc(textFrom(texts, "apply_heading", lang, pick("applyCode", lang))) + '</label><input id="mdaReferCode" name="code" maxlength="20" autocomplete="off" placeholder="ABCD1234" pattern="[A-Za-z0-9]{6,20}"><button type="submit" class="mda-btn">' + esc(pick("apply", lang)) + '</button></div><p class="mda-refer-feedback" role="status" aria-live="polite"></p></form>' +
       '</section>';
   }
   function renderFailure(key, lang) {
@@ -201,8 +208,8 @@
       return ok;
     } catch (e) { return false; }
   }
-  function readSavedRef() { try { return String(root.localStorage.getItem("md_ref") || "").trim().toUpperCase(); } catch (e) { return ""; } }
-  function clearSavedRef(code) { try { if (readSavedRef() === String(code || "").toUpperCase()) root.localStorage.removeItem("md_ref"); } catch (e) {} }
+  function readSavedRef() { try { return normalizeCode(root.localStorage.getItem("md_ref")); } catch (e) { return ""; } }
+  function clearSavedRef(code) { try { if (readSavedRef() === normalizeCode(code)) root.localStorage.removeItem("md_ref"); } catch (e) {} }
 
   async function mount(el, opts) {
     opts = opts || {};
@@ -254,7 +261,7 @@
     async function applyClaim(code, fromForm, input, out) {
       var lang = state.lang;
       if (state.claimBusy) return false;
-      var val = String(code || "").trim().toUpperCase();
+      var val = normalizeCode(code);
       if (!CODE_RE.test(val)) {
         if (fromForm && out) { out.textContent = pick("invalidCode", lang); out.setAttribute("data-error", "1"); }
         return false;
@@ -309,7 +316,7 @@
     on("click", async function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest("[data-refer-act]") : null;
       if (!b) return;
-      var lang = state.lang, code = String(state.data.code || "").toUpperCase(), link = code ? linkFor(code) : "";
+      var lang = state.lang, code = normalizeCode(state.data.code), link = code ? linkFor(code) : "";
       function setFeedback(msg, isErr) { var f = el.querySelector(".mda-refer-code-card .mda-refer-feedback"); if (f) { f.textContent = msg; f.setAttribute("data-error", isErr ? "1" : "0"); } }
       var act = b.dataset.referAct;
       if (act === "copy-code") { var ok1 = await copyText(code); setFeedback(ok1 ? pick("codeCopied", lang) : pick("copyFailed", lang), !ok1); }
