@@ -62,5 +62,9 @@
 .mda-refer [data-refer-flash]{background:var(--md-ivory);border:1px solid var(--md-gold);border-radius:10px;padding:10px 12px;color:var(--md-espresso)}
 .mda-refer [data-refer-flash][data-error="1"]{background:#f8e4e6;border-color:#a55;color:#7a202b}
 .mda-refer :focus-visible{scroll-margin-top:12px}
+.mda-refer-terms{background:#fff;border:1px solid var(--md-gold);border-left:4px solid var(--md-blush);border-radius:10px;padding:14px 16px;margin:12px 0}
+.mda-refer-terms h3{font-size:1.2rem;margin-bottom:6px}
+.mda-refer-terms p{font-size:.88rem;margin:0 0 6px}
+.mda-refer-terms-note{color:#5a474d;font-size:.8rem;margin-bottom:0}
 @media(max-width:680px){.mda-refer{padding:16px}.mda-refer-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mda-refer-history-head{display:none}.mda-refer-history-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}.mda-refer-history-row span:nth-child(4){grid-column:1/-1}.mda-refer .mda-btn{min-height:44px}.mda-refer-apply-row input,.mda-refer-apply-reward select{min-height:44px}.mda-refer-code{font-size:1.25rem;letter-spacing:.1em}.mda-refer-actions .mda-btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.mda-refer *{transition:none!important}}
