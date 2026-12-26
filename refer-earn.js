@@ -26,6 +26,7 @@
       rewardApplied: "Reward reserved for order {o}. Discount applied: {d}. Maison Dulce confirms the reward after the order is Completed.", rewardAppliedManual: "Reward reserved for order {o}. Maison Dulce will fulfill it after the order is Completed.",
       orderRequired: "Choose an order first.", applyFailed: "The reward could not be applied to that order: {r}", claimFailed: "The referral code could not be applied. Try again.",
       requiresAdmin: "Maison Dulce confirms this reward after the order is Completed.",
+      friendTermsTitle: "Welcome reward for your friend", friendTermsLine: "After Maison Dulce approves the referral, your friend receives: {reward}.", friendTermsOff: "No welcome reward is offered to new customers right now.", friendTermsFallback: "Maison Dulce confirms the welcome reward for your friend after the referral is approved.", friendTermsDetails: "Details: {details}", friendTermsMin: "Minimum order: {amount}.", friendTermsDays: "Valid for {days} days after issue.", friendTermsCombine: "Can be combined with a promotion code.", friendTermsNoCombine: "Cannot be combined with a promotion code.", friendTermsNote: "Terms are set by Maison Dulce. Future referrals may use updated terms. Rewards already issued keep their saved terms.",
       r_reward_unavailable: "This reward is not available.", r_reward_expired: "This reward has expired.", r_order_required: "Choose an order first.", r_order_not_found: "That order was not found.", r_order_not_member: "That order does not belong to your verified account.", r_order_not_eligible: "That order is no longer eligible. Rewards can only be applied before the order is Completed, Declined or Cancelled.", r_order_before_reward: "That order was placed before this reward was issued.", r_order_minimum_not_met: "That order does not meet the minimum order total for this reward.", r_promotion_conflict: "That order already uses a discount or promotion code that cannot be combined with this reward.", r_order_already_has_referral_reward: "That order already has a referral reward applied.", r_order_quote_required: "That order needs a quote, so the discount cannot be calculated automatically.", r_order_has_payments: "A discount cannot be applied after a payment was recorded on the order.", r_order_not_completed: "The order must be Completed before Maison Dulce confirms the reward.", r_reward_already_reserved: "This reward is already reserved on an order.", r_reward_already_redeemed: "This reward was already redeemed.", r_generic: "Please check the order and try again."
     },
     es: {
@@ -47,13 +48,14 @@
       rewardApplied: "Recompensa reservada para el pedido {o}. Descuento aplicado: {d}. Maison Dulce confirma la recompensa cuando el pedido esté Completado.", rewardAppliedManual: "Recompensa reservada para el pedido {o}. Maison Dulce la cumplirá cuando el pedido esté Completado.",
       orderRequired: "Elige un pedido primero.", applyFailed: "No se pudo aplicar la recompensa a ese pedido: {r}", claimFailed: "No se pudo aplicar el código de referido. Inténtalo de nuevo.",
       requiresAdmin: "Maison Dulce confirma esta recompensa cuando el pedido esté Completado.",
+      friendTermsTitle: "Recompensa de bienvenida para tu amistad", friendTermsLine: "Cuando Maison Dulce aprueba el referido, tu amistad recibe: {reward}.", friendTermsOff: "Ahora no hay una recompensa de bienvenida para clientes nuevos.", friendTermsFallback: "Maison Dulce confirma la recompensa de bienvenida para tu amistad cuando se aprueba el referido.", friendTermsDetails: "Detalles: {details}", friendTermsMin: "Pedido mínimo: {amount}.", friendTermsDays: "Válida por {days} días después de emitirse.", friendTermsCombine: "Se puede combinar con un código de promoción.", friendTermsNoCombine: "No se puede combinar con un código de promoción.", friendTermsNote: "Maison Dulce establece los términos. Los referidos futuros pueden usar términos actualizados. Las recompensas ya emitidas conservan sus términos guardados.",
       r_reward_unavailable: "Esta recompensa no está disponible.", r_reward_expired: "Esta recompensa venció.", r_order_required: "Elige un pedido primero.", r_order_not_found: "No se encontró ese pedido.", r_order_not_member: "Ese pedido no pertenece a tu cuenta verificada.", r_order_not_eligible: "Ese pedido ya no es elegible. Las recompensas solo se aplican antes de que el pedido esté Completado, Rechazado o Cancelado.", r_order_before_reward: "Ese pedido se hizo antes de emitir esta recompensa.", r_order_minimum_not_met: "Ese pedido no cumple el mínimo para esta recompensa.", r_promotion_conflict: "Ese pedido ya usa un descuento o código de promoción que no se puede combinar con esta recompensa.", r_order_already_has_referral_reward: "Ese pedido ya tiene una recompensa de referido aplicada.", r_order_quote_required: "Ese pedido requiere cotización, así que el descuento no se puede calcular automáticamente.", r_order_has_payments: "No se puede aplicar un descuento después de registrar un pago en el pedido.", r_order_not_completed: "El pedido debe estar Completado antes de que Maison Dulce confirme la recompensa.", r_reward_already_reserved: "Esta recompensa ya está reservada en un pedido.", r_reward_already_redeemed: "Esta recompensa ya fue canjeada.", r_generic: "Revisa el pedido e inténtalo de nuevo."
     }
   };
   function langCode(v) { return String(v || "").toLowerCase().indexOf("es") === 0 ? "es" : "en"; }
   function pick(o, lang) { var L = T[langCode(lang)]; return L[o] || T.en[o] || o; }
   function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
-  function linkFor(code) { var c = String(code || "").trim().toUpperCase(); return c ? ORIGIN + "/?ref=" + encodeURIComponent(c) + "#/rewards" : ""; }
+  function linkFor(code) { var c = String(code || "").trim().toUpperCase(); return c ? ORIGIN + "/?ref=" + encodeURIComponent(c) + "#/account/referrals" : ""; }
   function maskEmail(v) { var s = String(v || ""), p = s.split("@"); if (p.length !== 2) return s ? "***" : ""; return p[0].slice(0, 1) + "***@" + p[1]; }
   function money(c) { return "$" + ((Number(c) || 0) / 100).toFixed(2); }
   function statusLabel(status, lang) {
@@ -91,6 +93,34 @@
       return pick("discountPreviewNoTotal", lang).replace("{d}", d);
     }
     return pick("manualPreview", lang);
+  }
+  function rewardTermText(t, lang) {
+    var l = langCode(lang), label = l === "es" ? (t.intro_reward_label_es || t.intro_reward_label_en) : (t.intro_reward_label_en || t.intro_reward_label_es);
+    if (label) return String(label);
+    var type = String(t.intro_reward_type || ""), v = Number(t.intro_reward_value) || 0;
+    if (type === "percent") return v + "% " + (l === "es" ? "de descuento" : "off");
+    if (type === "fixed") return money(v) + " " + (l === "es" ? "de descuento" : "off");
+    if (type === "free_product") return l === "es" ? "Un producto gratis" : "A free product";
+    if (type === "upgrade") return l === "es" ? "Una mejora del pedido" : "An order upgrade";
+    if (type === "custom_gift") return l === "es" ? "Un regalo especial" : "A special gift";
+    if (type === "note") return l === "es" ? "Una nota de Maison Dulce" : "A note from Maison Dulce";
+    return l === "es" ? "Una recompensa de bienvenida" : "A welcome reward";
+  }
+  function termsHtml(terms, lang) {
+    var out = '<div class="mda-refer-terms"><h3>' + esc(pick("friendTermsTitle", lang)) + '</h3>';
+    if (!terms || typeof terms !== "object") {
+      return out + '<p>' + esc(pick("friendTermsFallback", lang)) + '</p></div>';
+    }
+    if (!terms.intro_enabled) {
+      return out + '<p>' + esc(pick("friendTermsOff", lang)) + '</p></div>';
+    }
+    out += '<p>' + esc(pick("friendTermsLine", lang).replace("{reward}", rewardTermText(terms, lang))) + '</p>';
+    if (terms.intro_reward_details) out += '<p>' + esc(pick("friendTermsDetails", lang).replace("{details}", String(terms.intro_reward_details))) + '</p>';
+    if (Number(terms.intro_min_order_cents) > 0) out += '<p>' + esc(pick("friendTermsMin", lang).replace("{amount}", money(terms.intro_min_order_cents))) + '</p>';
+    if (Number(terms.intro_reward_valid_days) > 0) out += '<p>' + esc(pick("friendTermsDays", lang).replace("{days}", String(Number(terms.intro_reward_valid_days)))) + '</p>';
+    out += '<p>' + esc(pick(terms.intro_allow_combine_promotions ? "friendTermsCombine" : "friendTermsNoCombine", lang)) + '</p>';
+    out += '<p class="mda-refer-terms-note">' + esc(pick("friendTermsNote", lang)) + '</p></div>';
+    return out;
   }
   function rewardApplyForm(r, orders, lang, ordersError) {
     if (r.status !== "available") return "";
@@ -134,6 +164,7 @@
         '<p class="mda-refer-label">' + esc(pick("yourLink", lang)) + '</p><p class="mda-refer-link" data-referral-link="' + esc(link) + '"><a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(link) + '</a></p>' +
         '<div class="mda-refer-actions"><button type="button" class="mda-btn mda-btn-o" data-refer-act="copy-code">' + esc(pick("copyCode", lang)) + '</button><button type="button" class="mda-btn mda-btn-o" data-refer-act="copy-link">' + esc(pick("copyLink", lang)) + '</button><button type="button" class="mda-btn" data-refer-act="share">' + esc(pick("share", lang)) + '</button></div>' :
         '<p class="mda-refer-empty">' + esc(pick("emptyCode", lang)) + '</p>') + '<p class="mda-refer-feedback" role="status" aria-live="polite"></p></div>' +
+      termsHtml(meta.terms, lang) +
       '<div class="mda-refer-stats">' + stat(pick("invited", lang), Number(st.invited || 0), "invited") + stat(pick("pending", lang), Number(st.pending || 0), "pending") + stat(pick("qualified", lang), Number(st.qualified || 0), "qualified") + stat(pick("notEligible", lang), Number(st.not_eligible || 0), "not_eligible") + stat(pick("rewarded", lang), Number(st.rewarded || 0), "rewarded") + stat(pick("rewardsEarned", lang), Number(st.rewards_earned || 0), "rewards_earned") + stat(pick("rewardsAvailable", lang), Number(st.rewards_available || 0), "rewards_available") + stat(pick("rewardsRedeemed", lang), Number(st.rewards_redeemed || 0), "rewards_redeemed") + '</div>' +
       milestoneHtml +
       '<div class="mda-refer-section"><h3>' + esc(pick("rewards", lang)) + '</h3><ul class="mda-refer-rewards">' + rewardHtml + '</ul></div>' +
@@ -186,7 +217,7 @@
       if (ctrl) el.addEventListener(type, fn, { signal: ctrl.signal });
       else { el.addEventListener(type, fn); fallbackListeners.push([type, fn]); }
     }
-    var state = { data: {}, orders: [], lang: langCode(getLang()), flash: "", flashError: false, ordersError: false, claimBusy: false, applyBusy: {}, previewSeq: 0, autoClaimChecked: false, destroyed: false, fatal: "" };
+    var state = { data: {}, orders: [], terms: null, lang: langCode(getLang()), flash: "", flashError: false, ordersError: false, claimBusy: false, applyBusy: {}, previewSeq: 0, autoClaimChecked: false, destroyed: false, fatal: "" };
 
     async function fetchAll() {
       var r = await client.rpc("md_referral_my_profile");
@@ -196,7 +227,12 @@
         var o = await client.rpc("md_referral_eligible_orders");
         if (o && o.error) ordersError = true; else if (Array.isArray(o && o.data)) orders = o.data;
       } catch (e) { ordersError = true; }
-      return { data: data, orders: orders, ordersError: ordersError };
+      var terms = null;
+      try {
+        var tr = await client.rpc("md_referral_public_terms");
+        if (tr && !tr.error && tr.data && typeof tr.data === "object") terms = tr.data;
+      } catch (e) {}
+      return { data: data, orders: orders, ordersError: ordersError, terms: terms };
     }
     async function paint() {
       if (state.destroyed) return;
@@ -204,10 +240,10 @@
       try {
         var all = await fetchAll();
         if (state.destroyed) return;
-        state.data = all.data; state.orders = all.orders; state.ordersError = all.ordersError; state.fatal = "";
+        state.data = all.data; state.orders = all.orders; state.ordersError = all.ordersError; state.terms = all.terms; state.fatal = "";
         var flash = state.flash, flashError = state.flashError;
         state.flash = ""; state.flashError = false;
-        el.innerHTML = render(all.data, state.lang, all.orders, flash, { flashError: flashError, ordersError: all.ordersError });
+        el.innerHTML = render(all.data, state.lang, all.orders, flash, { flashError: flashError, ordersError: all.ordersError, terms: all.terms });
       } catch (e) {
         if (state.destroyed) return;
         var key = knownCode(e);
