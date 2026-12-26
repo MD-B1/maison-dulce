@@ -9,12 +9,13 @@ const S={
   favoriteIds:new Set(),selectedOrderId:null,emailChange:null,
   flash:null,busy:false
 };
-let bound=false,mountSeq=0;
+let bound=false,mountSeq=0,referMountedEl=null,referMountSeq=0;
 const TABS=[
   ["overview","Overview","Resumen"],
   ["profile","My Profile","Mi perfil"],
   ["orders","My Orders","Mis pedidos"],
   ["rewards","My Rewards","Mis recompensas"],
+  ["referrals","Refer & Earn","Recomienda y gana"],
   ["favorites","My Favorites","Mis favoritos"],
   ["reviews","My Reviews","Mis reseñas"],
   ["settings","Account Settings","Configuración"]
@@ -119,6 +120,29 @@ function headerLinkHtml(config,l,opts){
   ].join(";");
   return `<a class="${cls}"${opts&&opts.id?` id="${esc(opts.id)}"`:""} href="#/account" style="${st}">${esc(label)}</a>`;
 }
+function unmountReferrals(){
+  const el=referMountedEl||document.getElementById("refer-earn-root");
+  if(el&&window.MDReferEarn){try{MDReferEarn.unmount(el)}catch(e){}}
+  referMountedEl=null;
+}
+async function mountReferrals(root,seq){
+  const el=root&&root.querySelector?root.querySelector("#refer-earn-root"):null;
+  if(!el)return;
+  if(!window.MDReferEarn){el.innerHTML=`<div class="mda-note err" role="alert">${esc(_("Refer & Earn files are missing. Upload refer-earn.css and refer-earn.js.","Faltan los archivos de Recomienda y gana. Sube refer-earn.css y refer-earn.js."))}</div>`;return}
+  if(!S.signedIn||!S.client)return;
+  referMountedEl=el;
+  try{
+    await MDReferEarn.mount(el,{client:S.client,getLang:()=>lang()});
+    if(seq!==referMountSeq||!el.isConnected)MDReferEarn.unmount(el);
+  }catch(e){if(seq===referMountSeq&&el.isConnected)el.innerHTML=`<div class="mda-note err" role="alert">${esc(accountErr(e))}</div>`}
+}
+function savedRefCode(){
+  try{const c=String(localStorage.getItem("md_ref")||"").trim().toUpperCase();return /^[A-Z0-9]{6,20}$/.test(c)?c:""}catch(e){return ""}
+}
+function onRouteChange(hash){
+  const h=String(hash||"").replace(/^#\/?/,"").split("/");
+  if(h[0]!=="account"||h[1]!=="referrals"){referMountSeq++;unmountReferrals()}
+}
 function activeTab(){
   const h=location.hash.replace(/^#\/?/,"").split("/");
   if(h[0]!=="account")return "overview";
@@ -213,6 +237,7 @@ async function mount(force){
     if(seq!==mountSeq)return;
     readSession(data&&data.session);updateNav();
     if(!S.signedIn){root.innerHTML=authScreen();return}
+    if(location.hash==="#/account"&&savedRefCode()){location.hash="#/account/referrals";return}
     if(!force&&S.loadedFor===S.user.id&&S.data){render(root);return}
     root.innerHTML=`<div class="mda-shell"><div class="mda-loading">${esc(_("Loading your account…","Cargando tu cuenta…"))}</div></div>`;
     await loadData();
@@ -231,6 +256,7 @@ function flashHtml(){
 }
 function render(root,seq){
   const tab=activeTab();
+  referMountSeq++;unmountReferrals();
   const d=S.data||{profile:null,dash:{},orders:[],favorites:[],reviews:[],errors:{}};
   const profile=d.profile||{};
   const first=profile.first_name||"";
@@ -243,6 +269,7 @@ function render(root,seq){
   else if(tab==="profile")body=renderProfile(profile,d);
   else if(tab==="orders")body=renderOrders(d);
   else if(tab==="rewards")body=renderRewards(d);
+  else if(tab==="referrals")body=renderReferrals();
   else if(tab==="favorites")body=renderFavorites(d);
   else if(tab==="reviews")body=renderReviews(d);
   else body=renderSettings(profile,d);
@@ -254,6 +281,13 @@ function render(root,seq){
     <div role="region" aria-label="${esc(navLabel)}">${body}</div>
   </div>`;
   if(seq&&seq!==mountSeq)return;
+  if(tab==="referrals"){
+    const my=referMountSeq;
+    mountReferrals(root,my);
+  }
+}
+function renderReferrals(){
+  return `<div class="mda-panel"><div id="refer-earn-root"><div class="mda-loading">${esc(_("Loading Refer & Earn…","Cargando Recomienda y gana…"))}</div></div></div>`;
 }
 function statsGrid(d,profile){
   const dash=d.dash||{},rewards=dash.rewards||[];
@@ -320,6 +354,7 @@ function renderOverview(d,profile){
         <div class="mda-actions">
           <a class="mda-btn mda-btn-o mda-btn-sm" href="#/account/profile">${esc(_("Edit profile","Editar perfil"))}</a>
           <a class="mda-btn mda-btn-o mda-btn-sm" href="#/account/orders">${esc(_("View orders","Ver pedidos"))}</a>
+          <a class="mda-btn mda-btn-o mda-btn-sm" href="#/account/referrals">${esc(_("Refer & Earn","Recomienda y gana"))}</a>
           <a class="mda-btn mda-btn-o mda-btn-sm" href="#/account/favorites">${esc(_("View favorites","Ver favoritos"))}</a>
           <a class="mda-btn mda-btn-o mda-btn-sm" href="#/account/reviews">${esc(_("View my reviews","Ver mis reseñas"))}</a>
           <a class="mda-btn mda-btn-o mda-btn-sm" href="#/menu">${esc(_("Browse the menu","Ver el menú"))}</a>
@@ -511,6 +546,7 @@ async function signOut(){
   if(!S.client)return;
   try{
     const {error}=await S.client.auth.signOut();if(error)throw error;
+    referMountSeq++;unmountReferrals();
     readSession(null);S.favoriteIds=new Set();S.data=null;S.loadedFor=null;
     if(S.ctx&&S.ctx.refreshFavoritesUI)S.ctx.refreshFavoritesUI();
     updateNav();
@@ -665,7 +701,7 @@ function init(opts){
   if(S.client){
     S.client.auth.onAuthStateChange((ev,session)=>{
       readSession(session);
-      if(!S.signedIn){S.favoriteIds=new Set();S.data=null;S.loadedFor=null}
+      if(!S.signedIn){referMountSeq++;unmountReferrals();S.favoriteIds=new Set();S.data=null;S.loadedFor=null}
       updateNav();
       if(S.ctx&&S.ctx.refreshFavoritesUI)S.ctx.refreshFavoritesUI();
       setTimeout(()=>{
@@ -680,5 +716,5 @@ function init(opts){
   updateNav();
   setTimeout(()=>{if(S.signedIn)loadFavoritesOnly()},0);
 }
-window.MDAccount={init,headerLinkHtml,updateNav,pageShell,mount,isSignedIn:()=>S.signedIn,isFavorite,toggleFavorite,linkReview,onAuthChange:()=>updateNav(),refreshAuth:refreshSession};
+window.MDAccount={init,headerLinkHtml,updateNav,pageShell,mount,isSignedIn:()=>S.signedIn,isFavorite,toggleFavorite,linkReview,onAuthChange:()=>updateNav(),onRouteChange,refreshAuth:refreshSession};
 })();
