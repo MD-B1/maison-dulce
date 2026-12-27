@@ -924,7 +924,9 @@ function loyRender(root,d,flash){
  if(!root)return;
  if(!window.MDRewards){root.innerHTML=`<div class="note err" role="alert">${esc(_("The rewards page files are missing. Upload rewards-page.css and rewards-page.js.","Faltan los archivos de la página de recompensas. Sube rewards-page.css y rewards-page.js."))}</div>`;return}
  if(!loyPageCfg())return;
- root.innerHTML=MDRewards.render({config:loyPageCfg(),lang,data:d||null,signedIn:!!d,mode:"live",authState:LOY_AUTH,flash:flash||""});
+ const oldRef=root.querySelector("#refer-earn-root");if(oldRef&&window.MDReferEarn)MDReferEarn.unmount(oldRef);
+ const missingRef=window.MDReferEarn?"":`<div class="note err" role="alert" style="max-width:960px;margin:24px auto 0">${esc(_("Refer & Earn files are missing. Upload refer-earn.css and refer-earn.js.","Faltan los archivos de Recomienda y gana. Sube refer-earn.css y refer-earn.js."))}</div>`;
+ root.innerHTML=MDRewards.render({config:loyPageCfg(),lang,data:d||null,signedIn:!!d,mode:"live",authState:LOY_AUTH,flash:flash||""})+(d?`<section id="refer-earn" aria-label="Refer & Earn" style="max-width:1040px;margin:28px auto 0;padding:0 20px"><div id="refer-earn-root">${window.MDReferEarn?"":missingRef}</div></section>`:missingRef);
 }
 function loyaltyNew(){return `<div id="loy" class="mdr-root" style="min-height:45vh;background:var(--iv)"><p class="sm" style="text-align:center;padding:70px 20px">${esc(_("Loading your rewards…","Cargando tus recompensas…"))}</p></div>`}
 function loySetMsg(text,err){
@@ -986,10 +988,22 @@ async function loyaltyLoadNew(){
   if(!root.isConnected||document.getElementById("loy")!==root)return;const d=r.data||{},em=(d.member&&d.member.email)||"";
   if(em){try{const raw=localStorage.getItem("md_loy_stamps_"+em);if(raw!=null&&raw!==""){const prev=+raw;if(isFinite(prev))d.previous_punch_count=prev}localStorage.setItem("md_loy_stamps_"+em,String(+d.punch_count||0))}catch(e){}}
   const fl=LOYFLASH;LOYFLASH=null;loyRender(root,d,fl);
+  await mountReferEarn();
  }catch(e){
   console.warn(e);
   const oldRef=root.querySelector("#refer-earn-root");if(oldRef&&window.MDReferEarn){try{MDReferEarn.unmount(oldRef)}catch(x){}}root.innerHTML=`<div class="note err" role="alert">${esc(loyErr(e))}</div><div class="bt"><button type="button" class="btn o sm" data-a="loyout">${esc(_("Sign out","Cerrar sesión"))}</button></div>`;
  }
+}
+async function mountReferEarn(){
+ const root=document.getElementById("refer-earn-root");
+ if(!root)return;
+ if(!window.MDReferEarn||!loyAuth){if(window.MDReferEarn)MDReferEarn.unmount(root);return}
+ try{
+  const {data,error}=await loyAuth.auth.getSession();if(error)throw error;
+  const session=data&&data.session,user=session&&session.user;
+  if(!root.isConnected||document.getElementById("refer-earn-root")!==root)return; if(!session||!user||!user.email||!(user.email_confirmed_at||user.confirmed_at)){MDReferEarn.unmount(root);return}
+  await MDReferEarn.mount(root,{client:loyAuth,getLang:()=>lang});
+ }catch(e){try{MDReferEarn.unmount(root)}catch(x){}}
 }
 async function loyaltyWireNew(){await loyaltyLoadNew();if(/^#\/rewards\/access/.test(location.hash)){const el=document.querySelector(".mdr-type-access");if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),80)}}
 
@@ -1008,7 +1022,7 @@ function layout(){const a=location.hash.replace(/^#\/?/,"").split("/")[0],n=NAV(
  $("#ft").innerHTML=`<div class="w">${ftPos==="before_columns"?ftRewards+ftFg+ftCp:ftPos==="after_copyright"?ftFg+ftCp+ftRewards:ftFg+ftRewards+ftCp}</div>`;if(!LOY_SITE_PREVIEW)saveFav()}
 function route(keep){if(document.body.classList.contains("maint-mode")){showMaintenance();return}const h=location.hash.replace(/^#\/?/,"").split("/"),a=h[0],b=h[1];let o;
 if(!a)o=home();else if(a==="menu")o=menu();else if(a==="c")o=coll(b);else if(a==="p")o=prod(b);else if(a==="gallery")o=gallery();else if(a==="about")o=about();else if(a==="order")o=order(b);else if(a==="status")o=ostat(b);else if(a==="policies")o=policies();else if(a==="faq")o=faq();else if(a==="contact")o=contact();else if(a==="reviews")o=reviews();else if(a==="favorites"){if(window.MDAccount&&MDAccount.isSignedIn&&MDAccount.isSignedIn()){location.hash="#/account/favorites";return;}o=favs();}else if(a==="rewards")o=loyaltyNew();else if(a==="account")o=accountPage();else o=nf();
-if(window.MDAccount&&MDAccount.onRouteChange)MDAccount.onRouteChange(location.hash||"");const oldRef=document.getElementById("refer-earn-root");if(oldRef&&window.MDReferEarn)MDReferEarn.unmount(oldRef);$("#main").innerHTML=o;if(!keep)window.scrollTo(0,0);$("#nav").classList.remove("open");$("#bgr").setAttribute("aria-expanded","false");layout();document.title=B.name+" | "+(lang==="es"?"Un sabor de herencia. Un toque de lujo.":B.tag);wire();if(a==="account")accountLoad()}
+const oldRef=document.getElementById("refer-earn-root");if(oldRef&&window.MDReferEarn)MDReferEarn.unmount(oldRef);$("#main").innerHTML=o;if(!keep)window.scrollTo(0,0);$("#nav").classList.remove("open");$("#bgr").setAttribute("aria-expanded","false");layout();document.title=B.name+" | "+(lang==="es"?"Un sabor de herencia. Un toque de lujo.":B.tag);wire();if(a==="account")accountLoad()}
 function mail(el,subj,body){el.className="note";el.textContent=_("Your email app should open with this message ready to send. It is not sent until you send the email.","Tu aplicación de correo debería abrirse con el mensaje listo. No se envía hasta que envíes el correo.");location.href=`mailto:${B.email}?subject=${encodeURIComponent(B.name+": "+subj)}&body=${encodeURIComponent(body)}`}
 function wire(){wire2();if(/^#\/p\//.test(location.hash))cfgSync();if(/^#\/rewards/.test(location.hash))loyaltyWireNew();wireForms()}
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a;
