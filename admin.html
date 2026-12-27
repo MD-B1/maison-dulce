@@ -114,11 +114,89 @@ main.wide{max-width:1680px}
 .rpe-edit .rpe-hint{font-size:.76rem;margin:0 0 8px;opacity:.8}
 @media(max-width:1050px){.rpe-layout{grid-template-columns:1fr}.rpe-edit{max-height:none;padding-right:0}.rpe-side{position:static}.rpe-frame{height:680px}}
 @media(max-width:620px){.rpe-grid2,.rpe-grid3,.rpe-bi{grid-template-columns:1fr}.rpe-top{padding:12px}.rpe-top-actions{width:100%}.rpe-top-actions .btn{flex:1}.rpe-frame{height:600px}.rpe-img{flex-wrap:wrap}.rpe-img input[type=file]{max-width:none}}
+/* ===== Admin optimization: shell, grouped navigation and dashboard ===== */
+:root{--ax-paper:#FFFCF7;--ax-paper-2:#FBF6EE;--ax-gold:#B79A6B;--ax-gold-soft:rgba(183,154,107,.22);--ax-ink:#3F2E33;--ax-muted:#77666B;--ax-line:rgba(183,154,107,.34);--ax-shadow:0 10px 30px rgba(63,46,51,.07);--ax-radius:14px}
+html{scroll-behavior:smooth}body{background:linear-gradient(180deg,#F8F2E9 0,#F5EFE5 320px,#F7F1E8 100%);color:var(--ax-ink);overflow-x:hidden}
+.side *,.topbar *{min-width:0}.app.on{grid-template-columns:264px minmax(0,1fr);display:grid}.main-wrap{min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.side{background:linear-gradient(180deg,#4A373C 0,#3D2C31 58%,#34252A 100%);color:var(--iv);padding:20px 14px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:8px 0 28px rgba(63,46,51,.08);z-index:50}
+.side-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:0 4px 12px}.side .brand{font:500 1.22rem 'Cormorant Garamond',serif;letter-spacing:.19em;padding:2px 6px 0;color:#FFF9F0;display:block;white-space:nowrap}.side .brand small{display:block;font:600 .58rem Montserrat,sans-serif;letter-spacing:.2em;color:var(--go);margin-top:5px;text-transform:uppercase}
+.side-toggle{flex:none;width:32px;height:32px;border:1px solid rgba(247,241,232,.28);border-radius:50%;background:rgba(247,241,232,.06);color:var(--iv);display:grid;place-items:center;font-size:1.2rem;line-height:1;padding:0 0 2px}.side-toggle:hover{background:rgba(247,241,232,.16)}
+.side #nv{display:block;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:rgba(247,241,232,.28) transparent}
+.side #nv::-webkit-scrollbar{width:5px}.side #nv::-webkit-scrollbar-thumb{background:rgba(247,241,232,.25);border-radius:99px}
+.side #nv button{display:flex;align-items:center;width:100%;text-align:left;background:none;border:0;color:rgba(247,241,232,.86);padding:8px 10px;border-radius:9px;font:500 .7rem Montserrat,sans-serif;letter-spacing:.055em;text-transform:none;line-height:1.3}
+.side #nv button:hover{background:rgba(247,241,232,.1);color:#fff}
+.nav-label{font:600 .54rem Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(217,196,165,.72);padding:12px 10px 5px;display:flex;align-items:center;gap:8px}.nav-label::after{content:"";height:1px;flex:1;background:rgba(217,196,165,.2)}
+.nav-group{margin-bottom:2px}.side #nv .ng-btn{justify-content:flex-start;gap:9px;padding:10px 10px;font:600 .68rem Montserrat,sans-serif;letter-spacing:.075em;text-transform:uppercase;color:#FFF7EC;border-radius:9px}.side #nv .ng-btn:hover{background:rgba(247,241,232,.1)}
+.ng-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ng-count{font:500 .58rem Lato,sans-serif;letter-spacing:0;color:rgba(247,241,232,.48);min-width:17px;text-align:right}.ng-chev{font-size:.8rem;color:rgba(247,241,232,.55);transition:transform .18s;display:inline-block}.nav-group.open .ng-chev{transform:rotate(180deg)}.nav-group.has-active>.ng-btn{color:#FFFDF9;background:rgba(247,241,232,.07)}.nav-group.has-active>.ng-btn .ax-ic{color:var(--go)}
+.nav-group-pages{padding:3px 0 5px 14px;position:relative}.nav-group-pages::before{content:"";position:absolute;left:19px;top:4px;bottom:6px;width:1px;background:rgba(217,196,165,.2)}
+.np-row{display:flex;align-items:center;gap:2px;position:relative}.side #nv .np{flex:1;gap:8px;padding:8px 8px 8px 12px;color:rgba(247,241,232,.76);font:400 .75rem Lato,sans-serif;letter-spacing:.025em;min-width:0}.side #nv .np:hover{color:#fff;background:rgba(247,241,232,.08)}
+.np-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side #nv .np.on,.side #nv .np[aria-current=page]{background:rgba(247,241,232,.16);color:#FFFDF9;font-weight:700;box-shadow:inset 2px 0 0 var(--go)}.side #nv .np.on .ax-ic,.side #nv .np[aria-current=page] .ax-ic{color:var(--go)}
+.side #nv .np-pin{flex:none;width:28px;height:28px;padding:0;justify-content:center;border-radius:50%;color:rgba(247,241,232,.38);opacity:.75}.side #nv .np-pin:hover,.side #nv .np-pin.on{color:var(--go);opacity:1;background:rgba(247,241,232,.1)}.np-pin.on .ax-ic{fill:var(--go)}
+.ax-ic{width:16px;height:16px;flex:none;display:inline-block;vertical-align:middle;color:currentColor}
+.nav-favs,.nav-recent{margin-bottom:3px}.nav-favs .np-row .np,.nav-recent .np-row .np{padding-top:7px;padding-bottom:7px;font-size:.73rem}.nav-empty-hint{font-size:.68rem;color:rgba(247,241,232,.42);padding:2px 12px 6px;line-height:1.4}
+.nav-tools{margin-top:5px;border-top:1px solid rgba(247,241,232,.14);padding-top:4px}.side #nv .np.single{padding-left:10px}.side-foot{margin-top:8px;border-top:1px solid rgba(247,241,232,.18);padding-top:10px;display:grid;gap:7px}
+.sync-badge{display:flex;align-items:center;gap:7px;font:500 .6rem Montserrat,sans-serif;letter-spacing:.06em;color:rgba(247,241,232,.62);padding:0 7px;text-transform:uppercase;white-space:nowrap;overflow:hidden}.sync-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#B9D3A8}.sync-badge.saving .sync-dot{background:var(--go);animation:axpulse 1s infinite}.sync-badge.error .sync-dot,.sync-badge.loading .sync-dot{background:#D9A0A0}.sync-badge.error{color:#F2C4C4}@keyframes axpulse{50%{opacity:.35}}
+.side-foot .btn{width:100%;justify-content:center;color:var(--iv);border-color:rgba(247,241,232,.4);background:rgba(247,241,232,.04);display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:.62rem}.side-foot .btn:hover{background:var(--iv);color:var(--bu);border-color:var(--iv)}.side-foot .btn .lbl{white-space:nowrap}.side-foot .btn .ax-ic-wrap{display:inline-flex;align-items:center;justify-content:center}.side-foot .btn .ax-ic{width:14px;height:14px}
+.topbar{position:sticky;top:0;z-index:35;display:flex;align-items:center;gap:12px;padding:13px 32px;background:rgba(247,241,232,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ax-line);min-height:64px}
+.icon-btn{width:38px;height:38px;flex:none;border:1px solid var(--ax-line);background:rgba(255,252,247,.65);color:var(--es);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0}.icon-btn:hover{background:#fff;border-color:var(--go)}.icon-btn .ax-ic{width:18px;height:18px}
+.mobile-menu{display:none}
+.top-search{position:relative;flex:1;max-width:620px;display:flex;align-items:center;gap:9px;background:rgba(255,252,247,.8);border:1px solid var(--ax-line);border-radius:99px;padding:0 13px;height:42px}.top-search:focus-within{border-color:var(--ax-gold);box-shadow:0 0 0 3px rgba(183,154,107,.13);background:#fff}.top-search> .ax-ic{color:var(--ax-muted)}
+.top-search input{border:0;background:none;outline:0;padding:0;height:100%;box-shadow:none;font-size:.85rem;min-width:0;flex:1;color:var(--es)}.top-search kbd{font:500 .62rem Montserrat,sans-serif;border:1px solid var(--ax-line);border-radius:5px;padding:1px 6px;color:var(--ax-muted);background:rgba(247,241,232,.7)}
+.search-panel{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--ax-paper);border:1px solid var(--ax-line);border-radius:14px;box-shadow:0 18px 45px rgba(63,46,51,.16);padding:7px;max-height:min(68vh,440px);overflow-y:auto;z-index:80}.search-group-label{font:600 .55rem Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ax-muted);padding:8px 10px 4px}.search-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--es);padding:9px 10px;border-radius:9px;text-align:left}.search-item:hover,.search-item:focus{background:var(--bl)}.search-item .ax-ic{color:var(--ax-gold)}.search-item .si-main{flex:1;min-width:0}.search-item b{display:block;font:600 .76rem Lato,sans-serif}.search-item small{display:block;font-size:.67rem;color:var(--ax-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.search-none{padding:14px 10px;font-size:.82rem;color:var(--ax-muted)}
+.top-actions{display:flex;align-items:center;gap:8px;margin-left:auto}.quick-wrap{position:relative}.quick-btn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.qa-short{display:none}.quick-panel{position:absolute;top:calc(100% + 8px);right:0;width:min(310px,calc(100vw - 24px));background:var(--ax-paper);border:1px solid var(--ax-line);border-radius:14px;box-shadow:0 18px 45px rgba(63,46,51,.16);padding:8px;z-index:80}.quick-panel .search-group-label{padding-top:5px}.qa-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:9px 10px;border-radius:9px;color:var(--es)}.qa-item:hover{background:var(--bl)}.qa-item .ax-ic{color:var(--ax-gold)}.qa-item b{display:block;font-size:.78rem}.qa-item small{display:block;font-size:.66rem;color:var(--ax-muted)}
+main{padding:28px 32px 64px;max-width:1320px;margin:0 auto;width:100%;min-width:0;overflow-wrap:anywhere}main.wide{max-width:1680px}
+main h1{font:500 2.35rem/1.08 'Cormorant Garamond',serif;color:var(--bu);margin-bottom:6px;letter-spacing:.005em}main h2{font:500 1.13rem/1.3 'Playfair Display',serif;color:var(--bu);margin-bottom:11px}main h3{font:600 .72rem Montserrat,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--bu);margin-bottom:8px}.sub{color:var(--ax-muted);font-size:.88rem;line-height:1.6}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}.page-head .sub{margin:0;max-width:760px}.page-actions{display:flex;gap:8px;flex-wrap:wrap}.loading{color:var(--ax-muted);font-style:italic}
+.card{background:var(--ax-paper);border:1px solid var(--ax-line);border-radius:var(--ax-radius);padding:20px;margin-bottom:16px;box-shadow:var(--ax-shadow)}.card.alt{background:#FAF1EE;border-color:#E7D5CC;box-shadow:none}.hint{background:#F6E8E9;border:1px solid #E7D2D1;border-left:3px solid var(--ax-gold);border-radius:10px;padding:11px 14px;font-size:.85rem;margin-bottom:16px;color:var(--es);line-height:1.55}.hint.err{background:#F5E4DE;border-color:#E5C7BD;border-left-color:#9D4E43}.hint.ok{background:#EEF3E8;border-color:#D6E0CC}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));margin-bottom:20px}.stat{background:var(--ax-paper);border:1px solid var(--ax-line);border-radius:13px;padding:16px 17px;box-shadow:0 4px 14px rgba(63,46,51,.04);min-width:0}.stat b{display:block;font:500 1.9rem/1 'Cormorant Garamond',serif;color:var(--bu);margin-bottom:5px}.stat span{font:600 .6rem Montserrat,sans-serif;letter-spacing:.105em;text-transform:uppercase;color:var(--ax-muted);line-height:1.45;display:block}
+input,select,textarea{background:#FFFEFA;border-color:var(--ax-line);border-radius:9px;color:var(--es);padding:10px 12px;font-size:.9rem}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ax-gold);box-shadow:0 0 0 3px rgba(183,154,107,.13)}label{color:var(--bu);font-size:.61rem;letter-spacing:.105em}.btn{border-radius:99px;padding:9px 17px;font-size:.66rem;letter-spacing:.085em;transition:background .15s,color .15s,border-color .15s,transform .15s}.btn:hover{background:var(--go);color:var(--bu)}.btn.o{background:rgba(255,252,247,.6)}.btn.o:hover{background:var(--bu);color:var(--iv)}.btn.d{background:#8A3E36;border-color:#8A3E36}.btn.s{padding:7px 13px}.bar{margin-bottom:13px;gap:8px}.row{gap:12px}.two{gap:0 18px}ul.l li{border-bottom-color:var(--ax-line);padding:9px 0;overflow-wrap:anywhere}ul.l li:last-child{border-bottom:0}.bg{font-size:.58rem;letter-spacing:.085em;border-color:var(--ax-line)}.bg.ok{background:#EDE4D2}.bg.no{background:#F3DEDA}.tg,.grip,.gh .btn{min-height:auto}
+.fh h2{display:flex;align-items:center;gap:8px}.pv{background:#F8ECEB;border:1px solid #ECD9D6}.calday{border-color:var(--ax-line);border-radius:9px}.calday:hover{border-color:var(--ax-gold)}
+/* Dashboard */
+.dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.dash-grid.single{grid-template-columns:minmax(0,1fr)}.dash-card{background:var(--ax-paper);border:1px solid var(--ax-line);border-radius:var(--ax-radius);padding:0;box-shadow:var(--ax-shadow);min-width:0;overflow:hidden}.dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px 11px;border-bottom:1px solid rgba(183,154,107,.2)}.dash-title{display:flex;align-items:center;gap:9px;min-width:0}.dash-title .ax-ic{color:var(--ax-gold);width:17px;height:17px}.dash-title h2{margin:0;font-size:1.02rem;line-height:1.25;overflow-wrap:anywhere}.dash-tools{display:flex;gap:3px;flex:0 0 auto}.wbtn{width:28px;height:28px;border:1px solid transparent;border-radius:8px;background:none;color:var(--ax-muted);display:grid;place-items:center;padding:0;font-size:.78rem;line-height:1}.wbtn:hover{border-color:var(--ax-line);background:var(--bl);color:var(--bu)}.wbtn:disabled{opacity:.28;cursor:not-allowed}.wbtn .ax-ic{width:14px;height:14px}.dash-body{padding:16px 18px 18px}.dash-card.w-quick,.dash-card.w-popular{grid-column:span 2}.dash-grid.single .dash-card{grid-column:auto}
+.dash-hidden{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(255,252,247,.6);border:1px dashed var(--ax-line);border-radius:12px;padding:10px 13px;margin-bottom:14px;font-size:.76rem;color:var(--ax-muted)}.dash-hidden b{font:600 .6rem Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--bu)}.dash-hidden .btn{padding:5px 10px;font-size:.58rem}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:9px}.mini-stat{border:1px solid rgba(183,154,107,.26);background:rgba(251,246,238,.62);border-radius:11px;padding:11px 12px}.mini-stat b{display:block;font:500 1.48rem/1 'Cormorant Garamond',serif;color:var(--bu)}.mini-stat span{display:block;font-size:.68rem;color:var(--ax-muted);margin-top:4px;line-height:1.35}
+.status-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}.status-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid rgba(183,154,107,.26);background:rgba(251,246,238,.55);border-radius:9px;padding:8px 10px;text-align:left;color:var(--es)}.status-chip:hover{border-color:var(--ax-gold);background:#fff}.status-chip b{font:600 .82rem Lato,sans-serif}.status-chip span{font-size:.68rem;color:var(--ax-muted);text-align:right;line-height:1.25}
+.wlist{list-style:none;padding:0;margin:0}.wlist li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(183,154,107,.22);font-size:.84rem;line-height:1.45}.wlist li:last-child{border-bottom:0;padding-bottom:0}.wlist a{color:var(--bu);text-decoration:underline;text-decoration-color:var(--ax-gold);text-underline-offset:2px}.wlist .wm{color:var(--ax-muted);font-size:.72rem;white-space:nowrap}.wempty{margin:0;color:var(--ax-muted);font-size:.84rem;font-style:italic}.widget-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid rgba(183,154,107,.2);font-size:.72rem;color:var(--ax-muted)}.widget-note{font-size:.72rem;color:var(--ax-muted);margin-top:10px;line-height:1.45}
+.qa-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.qa-btn{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid rgba(183,154,107,.3);border-radius:11px;background:rgba(251,246,238,.55);color:var(--es);text-align:left;font-size:.76rem;line-height:1.3}.qa-btn:hover{border-color:var(--ax-gold);background:#fff;transform:translateY(-1px)}.qa-btn .ax-ic{color:var(--ax-gold);width:17px;height:17px}.qa-btn b{font-weight:600}.qa-btn small{display:block;color:var(--ax-muted);font-size:.65rem;margin-top:2px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two-col h3{margin-bottom:6px}.metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}.metric{border-left:2px solid var(--go);padding:2px 0 2px 11px}.metric b{display:block;font:500 1.35rem 'Cormorant Garamond',serif;color:var(--bu)}.metric span{font-size:.66rem;color:var(--ax-muted)}
+/* Preferences, checklist, planner, performance */
+.pref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}.pref-note{font-size:.78rem;color:var(--ax-muted);line-height:1.5}.pref-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:5px 14px;margin-top:8px}.pref-check{display:flex;align-items:center;gap:8px;margin:0;padding:7px 8px;border-radius:8px;font:400 .8rem Lato,sans-serif;letter-spacing:0;text-transform:none;color:var(--es);cursor:pointer}.pref-check:hover{background:rgba(244,221,227,.35)}.pref-check input{width:auto;margin:0;padding:0;accent-color:var(--bu)}.pref-check small{color:var(--ax-muted);font-size:.68rem}
+.pref-widget{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid rgba(183,154,107,.22)}.pref-widget:last-child{border-bottom:0}.pref-widget label{display:flex;align-items:center;gap:8px;margin:0;font:400 .82rem Lato,sans-serif;letter-spacing:0;text-transform:none;color:var(--es);flex:1;cursor:pointer}.pref-widget input{width:auto;margin:0;padding:0;accent-color:var(--bu)}.pref-widget .pw-actions{display:flex;gap:3px}.pref-widget .pw-actions button{width:28px;height:28px;padding:0;border:1px solid transparent;background:none;border-radius:7px;color:var(--ax-muted)}.pref-widget .pw-actions button:hover{border-color:var(--ax-line);background:var(--bl);color:var(--bu)}.pref-widget.hidden-w label{opacity:.58}
+.recent-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.recent-chip{border:1px solid var(--ax-line);background:rgba(251,246,238,.65);border-radius:99px;padding:6px 11px;font-size:.72rem;color:var(--es)}.recent-chip:hover{border-color:var(--ax-gold);background:#fff}
+.chk-add{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:9px;align-items:end}.chk-item{border:1px solid var(--ax-line);background:var(--ax-paper);border-radius:12px;padding:13px 14px;margin-bottom:9px;display:grid;gap:9px}.chk-item.done{background:rgba(245,240,231,.68);opacity:.82}.chk-item-top{display:flex;align-items:center;gap:9px}.chk-item-top input[type=checkbox]{width:18px;height:18px;flex:none;margin:0;accent-color:var(--bu);cursor:pointer}.chk-item.done .chk-title{text-decoration:line-through;color:var(--ax-muted)}.chk-fields{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}.chk-fields label{margin:0}.chk-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.chk-suggest{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chk-suggest .btn{font-size:.58rem;padding:6px 10px}.chk-meta{font-size:.74rem;color:var(--ax-muted);margin-top:5px}
+.planner-group{margin-bottom:16px}.planner-group>h2{display:flex;align-items:center;gap:8px;margin-bottom:9px}.planner-group>h2 .bg{font-size:.56rem}.planner-task{border:1px solid var(--ax-line);background:var(--ax-paper);border-radius:12px;padding:13px 15px;margin-bottom:8px;box-shadow:0 3px 12px rgba(63,46,51,.04)}.planner-task.overdue{border-left:3px solid #A65A4E}.planner-task.today{border-left:3px solid var(--ax-gold);background:#FFFDF8}.pt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}.pt-head b{font-size:.92rem}.pt-head a,.pt-links a{color:var(--bu);text-decoration:underline;text-decoration-color:var(--ax-gold);text-underline-offset:2px}.pt-dates{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}.date-chip{font:600 .58rem Montserrat,sans-serif;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(183,154,107,.32);border-radius:99px;padding:4px 8px;background:rgba(251,246,238,.6);color:var(--ax-muted)}.date-chip b{color:var(--bu);font-weight:600}.pt-notes{font-size:.8rem;color:var(--ax-muted);line-height:1.5;margin:4px 0 0}.pt-links{display:flex;gap:10px;flex-wrap:wrap;font-size:.74rem;margin-top:8px}.planner-empty-orders{font-size:.82rem;color:var(--ax-muted)}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid rgba(183,154,107,.26);border-radius:11px;background:rgba(255,253,249,.6)}.perf-table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:540px}.perf-table th,.perf-table td{padding:9px 11px;text-align:left;border-bottom:1px solid rgba(183,154,107,.22);vertical-align:top}.perf-table th{font:600 .58rem Montserrat,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ax-muted);background:rgba(247,241,232,.6)}.perf-table tr:last-child td{border-bottom:0}.perf-table td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.perf-table .good{color:#4B6B3C}.perf-table .bad{color:#8A3E36}
+.trend-list{display:grid;gap:10px;margin-top:4px}.trend-row{display:grid;grid-template-columns:88px minmax(0,1fr) 94px;gap:10px;align-items:center;font-size:.78rem}.trend-track{height:9px;border-radius:99px;background:rgba(183,154,107,.18);overflow:hidden}.trend-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--go),var(--ax-gold));min-width:2px}.trend-row .tv{text-align:right;color:var(--ax-muted);font-size:.72rem;white-space:nowrap}.trend-row .tl{color:var(--bu);font-weight:600}
+.nav-scrim{position:fixed;inset:0;background:rgba(40,28,32,.48);z-index:65;backdrop-filter:blur(2px)}
+@media(min-width:901px){.app.on.nav-icons{grid-template-columns:78px minmax(0,1fr)}.nav-icons .side{padding-left:10px;padding-right:10px}.nav-icons .side-head{justify-content:center;padding-left:0;padding-right:0}.nav-icons .side .brand{font-size:0;padding:4px 0 0;letter-spacing:0}.nav-icons .side .brand::before{content:"MD";font:600 1.18rem 'Cormorant Garamond',serif;letter-spacing:.08em;color:var(--go)}.nav-icons .side .brand small{display:none}.nav-icons .side-toggle{position:absolute;top:58px;left:50%;transform:translateX(-50%);width:28px;height:28px;font-size:1rem}.nav-icons .side #nv{padding-top:38px}.nav-icons .nav-label,.nav-icons .nav-favs,.nav-icons .nav-recent,.nav-icons .nav-group-pages,.nav-icons .ng-label,.nav-icons .ng-count,.nav-icons .ng-chev{display:none!important}.nav-icons .side #nv .ng-btn{justify-content:center;padding:11px 0}.nav-icons .side #nv .ng-btn .ax-ic{width:19px;height:19px}.nav-icons .nav-group.has-active>.ng-btn{background:rgba(247,241,232,.16);box-shadow:inset 3px 0 0 var(--go);border-radius:8px}.nav-icons .nav-tools{margin-top:8px}.nav-icons .side #nv .np.single{justify-content:center;padding:11px 0}.nav-icons .side-foot .sync-badge{justify-content:center;padding:0}.nav-icons .side-foot .sync-badge span:last-child{display:none}.nav-icons .side-foot .btn .lbl{display:none}.nav-icons .side-foot .btn{width:42px;height:38px;padding:0;margin:0 auto;border-radius:50%;font-size:0}.nav-icons .side-foot .btn .ax-ic{width:17px;height:17px}}
+@media(max-width:1100px){.dash-grid{grid-template-columns:minmax(0,1fr)}.dash-card.w-quick,.dash-card.w-popular{grid-column:auto}.qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.app.on{display:block}.side{position:fixed;top:0;bottom:0;left:0;right:auto;width:min(314px,86vw);height:100dvh;padding:20px 14px 14px;z-index:70;transform:translateX(-105%);transition:transform .22s ease;box-shadow:18px 0 45px rgba(40,28,32,.25)}.app.nav-open .side{transform:translateX(0)}.side .brand{display:block}.side-foot{display:grid}.mobile-menu{display:inline-flex}.side-toggle{display:none}.nav-scrim[hidden]{display:none!important}.side #nv{display:block;overflow:visible;flex:1;min-height:0;overflow-y:auto}.side #nv .np,.side #nv .ng-btn{width:100%;white-space:normal}
+.topbar{padding:10px 14px;gap:8px;min-height:58px;flex-wrap:nowrap}.top-search{height:40px;max-width:none;padding:0 11px}.top-search kbd{display:none}.top-actions{gap:5px}.quick-btn{padding:7px 11px;font-size:.6rem}.qa-long{display:none}.qa-short{display:inline}.icon-btn{width:37px;height:37px}main{padding:20px 15px 78px;max-width:100%}main h1{font-size:1.95rem}.grid{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}.stat{padding:13px 14px}.card{padding:15px;border-radius:12px}.dash-body{padding:14px}.dash-head{padding:13px 14px 10px}.two-col{grid-template-columns:1fr;gap:16px}.chk-add{grid-template-columns:1fr}.chk-fields{grid-template-columns:1fr}.chk-actions{justify-content:flex-start}.qa-grid{grid-template-columns:1fr 1fr}.quick-panel{right:0}.search-panel{left:-42px;right:auto;width:min(460px,calc(100vw - 28px))}}
+@media(max-width:520px){.topbar{gap:6px;padding:9px 10px}.top-search{padding:0 9px;gap:6px}.top-search input{font-size:.8rem}.top-actions .icon-btn{display:none}.quick-btn{padding:7px 10px}.qa-grid{grid-template-columns:1fr}.dash-grid{gap:12px}.dash-tools .wbtn{width:26px;height:26px}.trend-row{grid-template-columns:72px minmax(0,1fr) 76px;gap:7px}.trend-row .tv{font-size:.66rem}.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-head{margin-bottom:14px}.search-panel{left:-40px;width:calc(100vw - 20px)}}
+@media print{.topbar{display:none!important}.side{display:none!important}.app.on{display:block}.main-wrap{display:block}main{padding:0;max-width:none}}
+/* Density */
+body.density-compact{font-size:.92rem}body.density-compact main{padding:20px 26px 48px}body.density-compact main h1{font-size:2.05rem}body.density-compact .card{padding:14px 16px;margin-bottom:10px;border-radius:12px}body.density-compact .dash-card{border-radius:12px}body.density-compact .dash-head{padding:11px 14px 9px}body.density-compact .dash-body{padding:12px 14px 14px}body.density-compact .grid{gap:10px;margin-bottom:15px}body.density-compact .stat{padding:12px 14px}body.density-compact .stat b{font-size:1.65rem}body.density-compact input,body.density-compact select,body.density-compact textarea{padding:8px 10px}body.density-compact .dash-grid{gap:12px}body.density-compact .side #nv .ng-btn{padding-top:8px;padding-bottom:8px}body.density-compact .side #nv .np{padding-top:6px;padding-bottom:6px}
+.card .sync-badge{color:var(--ax-muted)}.card .sync-badge.error{color:#8A3E36}.inv-edit{margin-top:12px;border-top:1px solid rgba(183,154,107,.22);padding-top:10px}.inv-edit summary{cursor:pointer;font:600 .72rem Montserrat,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--bu);padding:3px 0}.inv-edit[open] summary{margin-bottom:8px}.inv-edit .two{margin-bottom:8px}
 </style>
 </head>
 <body>
 <div id="lg"></div>
-<div class="app" id="app"><aside class="side"><div class="brand">MAISON DULCE<small>Admin</small></div><nav id="nv" aria-label="Admin sections"></nav><div class="out"><button class="btn o s" style="color:var(--iv);border-color:var(--iv)" data-a="logout">Sign out</button></div></aside><main id="mn" tabindex="-1"></main></div>
+<div class="app" id="app">
+ <div class="nav-scrim" id="navScrim" data-ax="navClose" hidden></div>
+ <aside class="side" id="side">
+  <div class="side-head"><div class="brand">MAISON DULCE<small>Admin</small></div><button type="button" class="side-toggle" id="sideToggle" data-ax="sideToggle" aria-label="Minimize sidebar" title="Minimize sidebar"><span aria-hidden="true">‹</span></button></div>
+  <nav id="nv" aria-label="Admin sections"></nav>
+  <div class="side-foot"><div class="sync-badge loading" id="syncBadge" role="status"><span class="sync-dot"></span><span class="sync-text">Loading preferences</span></div><button type="button" class="btn o s" data-ax="prefsOpen" aria-label="Admin preferences"><span class="ax-ic-wrap" aria-hidden="true"></span><span class="lbl">Preferences</span></button><button type="button" class="btn o s" data-a="logout" aria-label="Sign out"><span class="ax-ic-wrap" id="signoutIcon" aria-hidden="true"></span><span class="lbl">Sign out</span></button></div>
+ </aside>
+ <div class="main-wrap">
+  <header class="topbar">
+   <button type="button" class="icon-btn mobile-menu" data-ax="drawer" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><span aria-hidden="true">☰</span></button>
+   <div class="top-search"><span class="ax-ic-wrap" id="axSearchIcon" aria-hidden="true"></span><input id="axSearch" type="search" placeholder="Search pages and settings…" autocomplete="off" aria-label="Search pages and settings" aria-controls="axSearchPanel" aria-expanded="false"><kbd>/</kbd><div class="search-panel" id="axSearchPanel" hidden></div></div>
+   <div class="top-actions"><div class="quick-wrap"><button type="button" class="btn s quick-btn" data-ax="quickToggle" aria-expanded="false" aria-controls="quickPanel"><span aria-hidden="true">＋</span><span class="qa-long">Quick Actions</span><span class="qa-short">Actions</span></button><div class="quick-panel" id="quickPanel" hidden></div></div><button type="button" class="icon-btn" data-ax="prefsOpen" aria-label="Open admin preferences"><span aria-hidden="true">⚙</span></button></div>
+  </header>
+  <main id="mn" tabindex="-1"></main>
+ </div>
+</div>
 <script>
 /* ===== CONFIGURATION: paste ONLY the public "anon"/"publishable" key. NEVER a service_role or secret key. ===== */
 const SB={url:"https://utgxewulspzvxkpxjdcf.supabase.co",key:"sb_publishable_lbpX6urSgGB3AQaN_LYRWg_M6MnvLEd"};
@@ -1356,6 +1434,532 @@ document.addEventListener("click",async e=>{
   else if(a==="rwsync"){needFull();const r=await q(sb.rpc("md_referral_reconcile_fulfillment"));toast(`Referral sync: ${+((r&&r.confirmed)||0)} confirmed, ${+((r&&r.released)||0)} released, ${+((r&&r.expired)||0)} expired, ${+((r&&r.review)||0)} need review${r&&r.discount_reversed_cents?`, $${((+r.discount_reversed_cents||0)/100).toFixed(2)} discount reversed`:''}.`);await render()}
  }catch(x){if(x&&/order_completed_exception_required/.test(String(x.message||x))){console.error(x);toast("This reward is linked to a completed order and cannot be released normally. An audited administrative correction is required.",true)}else if(x&&/milestone_has_rewards/.test(String(x.message||x))){toast("This milestone is used by issued rewards and cannot be removed. Deactivate it instead.",true)}else if(x&&/program_inactive/.test(String(x.message||x))){toast("Activate the program before approving referrals or issuing rewards.",true)}else fail(x)}finally{if(t.tagName==="BUTTON")t.disabled=false}
 });
+</script>
+<script>
+/* ===== Admin optimization: grouped navigation, preferences, search, quick actions and dashboard core ===== */
+const AX_ICON_PATHS={
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+orders:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v3H9zM8 10h8M8 14h8M8 18h5"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+message:'<path d="M4 5h16v12H8l-4 3z"/><path d="M8 9h8M8 13h5"/>',
+tag:'<path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8" r="1.2"/>',
+book:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/>',
+layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+box:'<path d="m3 7 9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
+image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 6-5 4 3 3-2 5 4"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',
+sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v6M18 9v6"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+trend:'<path d="m3 17 6-6 4 4 8-9"/><path d="M15 6h6v6"/>',
+percent:'<path d="m6 18 12-12"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',
+ticket:'<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v14"/>',
+star:'<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',
+layout:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+gift:'<path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14"/><path d="M12 7C10 3 6 3 6 6c0 2 3 1 6 1M12 7c2-4 6-4 6-1 0 2-3 1-6 1"/>',
+share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.5 10.5 7-3M8.5 13.5l7 3"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
+shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-5"/>',
+check:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+chat:'<path d="M4 5h16v12H9l-5 3z"/><path d="m9 11 2 2 4-4"/>',
+activity:'<path d="M3 12h4l2-7 4 14 2-7h6"/>',
+spark:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/>',
+logout:'<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1z" fill="none"/>'
+};
+function axIcon(n){return `<svg class="ax-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${AX_ICON_PATHS[n]||AX_ICON_PATHS.spark}</svg>`}
+const AX_GROUPS=[
+ {id:"overview",label:"Overview",icon:"home",items:["overview"]},
+ {id:"orders",label:"Orders & Customers",icon:"orders",items:["orders","customers","messages","tags"]},
+ {id:"products",label:"Products & Inventory",icon:"box",items:["menu","collections","comingsoon","inventory","gallery","media"]},
+ {id:"planning",label:"Planning & Production",icon:"calendar",items:["baking","operations"]},
+ {id:"finance",label:"Finances & Reports",icon:"chart",items:["money","reports","margins","tax"]},
+ {id:"marketing",label:"Marketing & Rewards",icon:"gift",items:["promotions","loyalty","rewardspage","referrals","birthday","newsletter","reviews"]},
+ {id:"website",label:"Website & Settings",icon:"globe",items:["website","emails","settings","security"]}
+];
+const AX_VIEW_META={
+ overview:[ "Overview","home","home dashboard start" ],
+ orders:[ "Orders","orders","orders purchases requests" ],
+ customers:[ "Customers & Accounts","user","customers accounts clients directory profiles" ],
+ messages:[ "Messages","message","messages contact requests order issues" ],
+ tags:[ "Customer Tags","tag","customer tags labels" ],
+ menu:[ "Menu","book","menu products items availability prices" ],
+ collections:[ "Collections","layers","collections categories seasonal" ],
+ comingsoon:[ "Coming Soon","clock","coming soon upcoming releases" ],
+ inventory:[ "Inventory","box","inventory stock low stock supplies" ],
+ gallery:[ "Gallery","image","gallery photos" ],
+ media:[ "Media","image","media images uploads" ],
+ baking:[ "Baking Schedule","calendar","baking schedule preparation tasks production" ],
+ operations:[ "Operations","sliders","operations storefront maintenance vacation holidays delivery zip codes operating days" ],
+ money:[ "Money","money","money payments revenue balances outstanding" ],
+ reports:[ "Reports","chart","reports sales popularity products flavors" ],
+ margins:[ "Profit Margins","trend","profit margins costs profitability" ],
+ tax:[ "Sales Tax Reports","percent","sales tax reports" ],
+ promotions:[ "Promotions","ticket","promotions promo codes discounts" ],
+ loyalty:[ "Loyalty Rewards","star","loyalty rewards stamps" ],
+ rewardspage:[ "Rewards Page","layout","rewards page editor loyalty" ],
+ referrals:[ "Referrals","share","referrals refer earn rewards" ],
+ birthday:[ "Birthday Rewards","gift","birthday rewards campaigns" ],
+ newsletter:[ "Sweet Notes Newsletter","mail","sweet notes newsletter campaigns subscribers" ],
+ reviews:[ "Reviews","chat","reviews moderation pending approved" ],
+ website:[ "Website Text","globe","website text wording content cash app contacts" ],
+ emails:[ "Emails","send","emails outbox" ],
+ settings:[ "Settings","sliders","settings ordering open deposit notice announcement unavailable dates" ],
+ security:[ "Admin Activity","shield","admin activity log security" ],
+ checklist:[ "Business Checklist","check","business checklist tasks recurring" ],
+ performance:[ "Performance Snapshot","chart","performance snapshot business analytics profitability" ],
+ planner:[ "Preparation Planner","calendar","preparation planner baking schedule planning" ],
+ preferences:[ "Admin Preferences","sliders","admin preferences display density sidebar widgets favorites recent dashboard layout" ]
+};
+const AX_GROUP_BY_VIEW={};AX_GROUPS.forEach(g=>g.items.forEach(v=>AX_GROUP_BY_VIEW[v]=g.id));
+const AX_TOOLS=[{id:"checklist",label:"Business Checklist",icon:"check"},{id:"performance",label:"Performance Snapshot",icon:"chart"},{id:"planner",label:"Preparation Planner",icon:"calendar"},{id:"preferences",label:"Admin Preferences",icon:"sliders"}];
+const AX_PAGES=[];AX_GROUPS.forEach(g=>g.items.forEach(v=>AX_PAGES.push({id:v,label:AX_VIEW_META[v][0],icon:AX_VIEW_META[v][1],group:g.label,hay:(v+" "+g.label+" "+AX_VIEW_META[v][0]+" "+AX_VIEW_META[v][2]).toLowerCase()})));AX_TOOLS.forEach(t=>AX_PAGES.push({id:t.id,label:t.label,icon:t.icon,group:"Admin tools",hay:(t.id+" admin tools "+t.label+" "+AX_VIEW_META[t.id][2]).toLowerCase()}));
+const AX_PAGE_BY_ID=Object.fromEntries(AX_PAGES.map(p=>[p.id,p]));
+const AX_VALID_VIEWS=AX_PAGES.map(p=>p.id);
+const WIDGETS=[
+ {id:"quick",title:"Quick Actions",icon:"spark"},
+ {id:"orders",title:"Order Status",icon:"orders"},
+ {id:"requests",title:"Pending Customer Requests",icon:"message"},
+ {id:"inventory",title:"Inventory Overview",icon:"box"},
+ {id:"prep",title:"Upcoming Preparation",icon:"calendar"},
+ {id:"activity",title:"Recent Business Activity",icon:"activity"},
+ {id:"revenue",title:"Revenue & Payments",icon:"money"},
+ {id:"popular",title:"Popular Products & Flavors",icon:"chart"},
+ {id:"reviews",title:"Review Moderation",icon:"chat"},
+ {id:"newsletter",title:"Newsletter Summary",icon:"mail"},
+ {id:"checklist",title:"Business Checklist",icon:"check"}
+];
+const AX_WIDGET_IDS=WIDGETS.map(w=>w.id),AX_WIDGET_BY_ID=Object.fromEntries(WIDGETS.map(w=>[w.id,w]));
+const AX_QUICK=[
+ {id:"add-product",label:"Add product",hint:"Open a new Menu item",icon:"book"},
+ {id:"add-collection",label:"Add collection",hint:"Create a collection",icon:"layers"},
+ {id:"adjust-inventory",label:"Adjust inventory",hint:"Update stock levels",icon:"box"},
+ {id:"create-promotion",label:"Create promotion",hint:"Add a promo code",icon:"ticket"},
+ {id:"create-newsletter",label:"Create newsletter campaign",hint:"Sweet Notes draft",icon:"mail"},
+ {id:"add-baking",label:"Add baking task",hint:"Baking Schedule form",icon:"calendar"},
+ {id:"view-orders",label:"View orders",hint:"Search and manage orders",icon:"orders"},
+ {id:"view-requests",label:"View customer requests",hint:"Dessert requests in Messages",icon:"message"}
+];
+const AX_QUICK_BY_ID=Object.fromEntries(AX_QUICK.map(q=>[q.id,q]));
+const PREFS_DEFAULT=()=>({v:1,density:"comfortable",sidebar:"expanded",layout:"grid",fav:[],recent:[],widgets:{order:AX_WIDGET_IDS.slice(),hidden:[]},groups:{}});
+let PREF=PREFS_DEFAULT(),PREFS_USER=null,PREFS_USER_EMAIL="",PREF_SYNC="loading",PREF_SAVED_AT=null,AX_LAST_VIEW=null,AX_BOUND=false,AX_NAV_SIG="";
+let AX_PREF_TS={},AX_PREF_SNAP={},AX_PREF_CHAINS={},AX_PREF_ACTIVE=0,AX_PREF_ERRORS=new Set(),AX_PREF_ERR_NOTIFIED=false,AX_OVERVIEW_CACHE=null,AX_PENDING_WRITES=new Set();
+function axNormPrefs(raw){const d=PREFS_DEFAULT(),p=raw&&typeof raw==="object"?raw:{};const out=d;
+out.density=p.density==="compact"?"compact":"comfortable";out.sidebar=p.sidebar==="icons"?"icons":"expanded";out.layout=p.layout==="single"?"single":"grid";
+out.fav=[...new Set(Array.isArray(p.fav)?p.fav.filter(v=>AX_VALID_VIEWS.includes(v)):[])];
+out.recent=[...new Set(Array.isArray(p.recent)?p.recent.filter(v=>AX_VALID_VIEWS.includes(v)):[])].slice(0,8);
+const wo=Array.isArray(p.widgets&&p.widgets.order)?p.widgets.order.filter(v=>AX_WIDGET_IDS.includes(v)):[];AX_WIDGET_IDS.forEach(id=>{if(!wo.includes(id))wo.push(id)});out.widgets.order=wo;
+out.widgets.hidden=[...new Set(Array.isArray(p.widgets&&p.widgets.hidden)?p.widgets.hidden.filter(v=>AX_WIDGET_IDS.includes(v)):[])];
+if(p.groups&&typeof p.groups==="object")AX_GROUPS.forEach(g=>{if(Object.prototype.hasOwnProperty.call(p.groups,g.id))out.groups[g.id]=!!p.groups[g.id]});
+return out}
+const axPrefKey=uid=>"md_admin_prefs_"+uid;
+const AX_PREF_FIELDS=["density","sidebar","layout","fav","recent","widgetOrder","widgetHidden","groups"];
+const axPrefFieldKey=(uid,f)=>axPrefKey(uid)+"_"+f;
+function axNormPrefField(field,val){
+ if(field==="density")return val==="compact"?"compact":"comfortable";
+ if(field==="sidebar")return val==="icons"?"icons":"expanded";
+ if(field==="layout")return val==="single"?"single":"grid";
+ if(field==="fav")return [...new Set(Array.isArray(val)?val.filter(v=>AX_VALID_VIEWS.includes(v)):[])];
+ if(field==="recent")return [...new Set(Array.isArray(val)?val.filter(v=>AX_VALID_VIEWS.includes(v)):[])].slice(0,8);
+ if(field==="widgetOrder"){const wo=Array.isArray(val)?val.filter(v=>AX_WIDGET_IDS.includes(v)):[];AX_WIDGET_IDS.forEach(id=>{if(!wo.includes(id))wo.push(id)});return wo}
+ if(field==="widgetHidden")return [...new Set(Array.isArray(val)?val.filter(v=>AX_WIDGET_IDS.includes(v)):[])];
+ if(field==="groups"){const out={};if(val&&typeof val==="object")AX_GROUPS.forEach(g=>{if(Object.prototype.hasOwnProperty.call(val,g.id))out[g.id]=!!val[g.id]});return out}
+ return val}
+function axPrefFieldValue(field){if(field==="density")return PREF.density;if(field==="sidebar")return PREF.sidebar;if(field==="layout")return PREF.layout;if(field==="fav")return PREF.fav;if(field==="recent")return PREF.recent;if(field==="widgetOrder")return PREF.widgets.order;if(field==="widgetHidden")return PREF.widgets.hidden;if(field==="groups")return PREF.groups;return null}
+function axSetPrefField(field,val){const v=axNormPrefField(field,val);if(field==="density")PREF.density=v;else if(field==="sidebar")PREF.sidebar=v;else if(field==="layout")PREF.layout=v;else if(field==="fav")PREF.fav=v;else if(field==="recent")PREF.recent=v;else if(field==="widgetOrder")PREF.widgets.order=v;else if(field==="widgetHidden")PREF.widgets.hidden=v;else if(field==="groups")PREF.groups=v}
+function axUpdateLastSynced(){const el=$("#prefLastSynced");if(el)el.textContent="Last synced: "+(PREF_SAVED_AT?axWhen(PREF_SAVED_AT):"Not saved yet")}
+function axSyncBadge(){const map={loading:["Loading preferences","loading"],saving:["Saving…","saving"],synced:["Synced","synced"],error:["Sync unavailable","error"]};const m=map[PREF_SYNC]||map.loading;const b=$("#syncBadge");if(b){b.className="sync-badge "+PREF_SYNC;b.innerHTML=`<span class="sync-dot"></span><span>${m[0]}</span>`}const s=$("#prefSyncState");if(s){s.className="sync-badge ${PREF_SYNC}";s.innerHTML=`<span class="sync-dot"></span><span>${m[0]}</span>`}axUpdateLastSynced()}
+function axWriteSettingSafe(key,value,expected){
+ const p=(async()=>{
+  const now=new Date().toISOString();
+  if(expected){
+   const r=await sb.from("settings").update({value,is_public:false,updated_at:now}).eq("key",key).eq("updated_at",expected).select("updated_at").maybeSingle();
+   if(r.error)throw r.error;
+   if(r.data)return {ok:true,updated_at:r.data.updated_at||now};
+   const latest=await q(sb.from("settings").select("updated_at").eq("key",key).maybeSingle());
+   return {ok:false,conflict:true,updated_at:latest&&latest.updated_at||null};
+  }
+  const ins=await sb.from("settings").insert({key,value,is_public:false,updated_at:now}).select("updated_at").maybeSingle();
+  if(!ins.error&&ins.data)return {ok:true,updated_at:ins.data.updated_at||now};
+  if(ins.error&&String(ins.error.code)==="23505"){const latest=await q(sb.from("settings").select("updated_at").eq("key",key).maybeSingle());return {ok:false,conflict:true,updated_at:latest&&latest.updated_at||null}}
+  if(ins.error)throw ins.error;
+  return {ok:true,updated_at:now};
+ })();
+ AX_PENDING_WRITES.add(p);p.finally(()=>AX_PENDING_WRITES.delete(p)).catch(()=>{});return p;
+}
+async function axWaitPendingWrites(){let ok=true,n=0;while(AX_PENDING_WRITES.size&&n++<100){const res=await Promise.allSettled([...AX_PENDING_WRITES]);if(res.some(r=>r.status==="rejected"))ok=false;await new Promise(r=>setTimeout(r,0))}return ok&&!AX_PENDING_WRITES.size}
+async function axLoadPrefs(){
+ if(!sb||!PREFS_USER){PREF=PREFS_DEFAULT();PREF_SYNC="error";axSyncBadge();return}
+ try{
+  const uid=PREFS_USER.id,base=axPrefKey(uid),keys=[base,...AX_PREF_FIELDS.map(f=>axPrefFieldKey(uid,f))];
+  const rows=await q(sb.from("settings").select("key,value,updated_at").in("key",keys));
+  const by=Object.fromEntries(rows.map(r=>[r.key,r])),legacy=by[base];
+  const raw=legacy&&legacy.value&&typeof legacy.value==="object"?legacy.value:{};
+  const rawWidgets=raw.widgets&&typeof raw.widgets==="object"?{...raw.widgets}:{};
+  AX_PREF_TS={};let latest=legacy&&legacy.updated_at||null;
+  for(const f of AX_PREF_FIELDS){const row=by[axPrefFieldKey(uid,f)];if(!row)continue;if(f==="widgetOrder")rawWidgets.order=row.value;else if(f==="widgetHidden")rawWidgets.hidden=row.value;else raw[f]=row.value;AX_PREF_TS[f]=row.updated_at||null;if(row.updated_at&&(!latest||row.updated_at>latest))latest=row.updated_at}
+  raw.widgets=rawWidgets;PREF=axNormPrefs(raw);
+  AX_PREF_SNAP={};AX_PREF_FIELDS.forEach(f=>{AX_PREF_SNAP[f]=JSON.stringify(axPrefFieldValue(f))});
+  AX_PREF_ERRORS.clear();AX_PREF_ERR_NOTIFIED=false;PREF_SAVED_AT=latest;PREF_SYNC="synced";
+ }catch(e){console.warn("Admin preferences unavailable",e);PREF_SYNC="error"}
+ axSyncBadge();
+}
+function axPrefFieldDirty(field){return JSON.stringify(axPrefFieldValue(field))!==AX_PREF_SNAP[field]}
+async function axApplyPrefConflictUi(field){axApplyChrome();axRenderNav();if(V==="preferences")await axRerenderScroll();else if(V==="overview"&&(field==="widgetOrder"||field==="widgetHidden"||field==="layout"))await axRerenderOverviewFromCache()}
+async function axConflictPref(field){
+ try{const row=await q(sb.from("settings").select("value,updated_at").eq("key",axPrefFieldKey(PREFS_USER.id,field)).maybeSingle());
+  if(row){axSetPrefField(field,row.value);AX_PREF_TS[field]=row.updated_at||null;if(row.updated_at&&(!PREF_SAVED_AT||row.updated_at>PREF_SAVED_AT))PREF_SAVED_AT=row.updated_at;AX_PREF_SNAP[field]=JSON.stringify(axPrefFieldValue(field))}else AX_PREF_TS[field]=null;
+ }catch(e){console.warn(e);return false}
+ await axApplyPrefConflictUi(field);toast("This preference changed on another device. The latest saved value was loaded.",true);return true;
+}
+async function axDoSavePrefField(field){
+ if(!sb||!PREFS_USER||!AX_PREF_FIELDS.includes(field))return false;if(!axPrefFieldDirty(field))return true;
+ const value=JSON.parse(JSON.stringify(axPrefFieldValue(field))),sent=JSON.stringify(axPrefFieldValue(field)),expected=AX_PREF_TS[field]||null;
+ AX_PREF_ACTIVE++;PREF_SYNC="saving";axSyncBadge();
+ try{
+  const res=await axWriteSettingSafe(axPrefFieldKey(PREFS_USER.id,field),value,expected);
+  if(!res.ok&&res.conflict){if(await axConflictPref(field)){AX_PREF_ERRORS.delete(field);return true}AX_PREF_ERRORS.add(field);return false}
+  AX_PREF_TS[field]=res.updated_at||new Date().toISOString();AX_PREF_SNAP[field]=sent;
+  if(res.updated_at&&(!PREF_SAVED_AT||res.updated_at>PREF_SAVED_AT))PREF_SAVED_AT=res.updated_at;
+  AX_PREF_ERRORS.delete(field);AX_PREF_ERR_NOTIFIED=false;return true;
+ }catch(e){AX_PREF_ERRORS.add(field);if(!AX_PREF_ERR_NOTIFIED){toast("Could not save a preference. Check your connection, then use Sync Now.",true);AX_PREF_ERR_NOTIFIED=true}console.warn(e);return false}
+ finally{AX_PREF_ACTIVE--;PREF_SYNC=AX_PREF_ACTIVE>0?"saving":(AX_PREF_ERRORS.size?"error":"synced");axSyncBadge()}
+}
+function axSavePrefField(field){
+ const prev=AX_PREF_CHAINS[field]||Promise.resolve();
+ const next=prev.catch(()=>{}).then(async()=>{let ok=true,tries=0;while(ok&&axPrefFieldDirty(field)&&tries++<5)ok=await axDoSavePrefField(field);return ok&&!axPrefFieldDirty(field)});
+ AX_PREF_CHAINS[field]=next;return next;
+}
+function axMarkPref(field){return axSavePrefField(field)}
+async function axFlushPrefs(){
+ if(!sb||!PREFS_USER)return false;
+ const fields=AX_PREF_FIELDS.filter(f=>axPrefFieldDirty(f)||AX_PREF_CHAINS[f]);
+ if(fields.length)await Promise.allSettled(fields.map(f=>axSavePrefField(f)));
+ const still=AX_PREF_FIELDS.filter(f=>axPrefFieldDirty(f));
+ if(still.length)await Promise.allSettled(still.map(f=>axSavePrefField(f)));
+ return AX_PREF_ERRORS.size===0&&AX_PREF_FIELDS.every(f=>!axPrefFieldDirty(f));
+}
+async function axSyncNow(){
+ const ok=await axFlushPrefs();if(!ok){toast("Could not save your pending preference changes. Latest cloud state was not loaded.",true);return false}
+ await axLoadPrefs();if(PREF_SYNC==="error"){toast("Could not load preferences from your admin account.",true);return false}
+ axApplyChrome();axRenderNav();if(V==="preferences")await axRerenderScroll();else if(V==="overview")await axRerenderOverviewFromCache();
+ toast("Latest preferences synced from your admin account.");return true;
+}
+function axApplyChrome(){document.body.classList.toggle("density-compact",PREF.density==="compact");const app=$("#app");if(app)app.classList.toggle("nav-icons",PREF.sidebar==="icons");const st=$("#sideToggle");if(st){const ic=PREF.sidebar==="icons";st.setAttribute("aria-label",ic?"Expand sidebar":"Minimize sidebar");st.title=ic?"Expand sidebar":"Minimize sidebar"}axSyncBadge()}
+function axGroupOpen(id){if(Object.prototype.hasOwnProperty.call(PREF.groups,id))return !!PREF.groups[id];if(id==="overview")return true;return AX_GROUPS.find(g=>g.id===id).items.includes(V)}
+function axNavPageRow(v,opts){opts=opts||{};const m=AX_PAGE_BY_ID[v];if(!m)return "";const active=V===v,fav=PREF.fav.includes(v);return `<div class="np-row"><button type="button" class="np ${active?"on":""} ${opts.single?"single":""}" data-a="v" data-v="${v}" ${active?'aria-current="page"':""} title="${esc(m.label)}">${axIcon(m.icon)}<span class="np-label">${esc(m.label)}</span></button>${opts.noPin?"":`<button type="button" class="np-pin ${fav?"on":""}" data-ax="pin" data-v="${v}" aria-label="${fav?"Unpin":"Pin"} ${esc(m.label)}" aria-pressed="${fav}" title="${fav?"Unpin page":"Pin page"}">${axIcon("star")}</button>`}</div>`}
+function axRenderNav(){$("#nv")?.replaceChildren();const nv=$("#nv");if(!nv)return;const sig=JSON.stringify([V,PREF.fav,PREF.recent,PREF.groups,PREF.sidebar]);if(sig===AX_NAV_SIG&&nv.innerHTML.trim())return;AX_NAV_SIG=sig;
+ const fav=PREF.fav.map(v=>axNavPageRow(v)).join("");const rec=PREF.recent.filter(v=>v!==V&&!PREF.fav.includes(v)).slice(0,4).map(v=>axNavPageRow(v,{noPin:true})).join("");
+ const groups=AX_GROUPS.map(g=>{const open=axGroupOpen(g.id),has=g.items.includes(V);return `<div class="nav-group ${open?"open":""} ${has?"has-active":""}" data-group="${g.id}"><button type="button" class="ng-btn" data-ax="grp" data-g="${g.id}" aria-expanded="${open}" aria-controls="ngp-${g.id}" title="${esc(g.label)}">${axIcon(g.icon)}<span class="ng-label">${esc(g.label)}</span><span class="ng-count">${g.items.length}</span><span class="ng-chev" aria-hidden="true">⌄</span></button><div class="nav-group-pages" id="ngp-${g.id}" ${open?"":"hidden"}>${g.items.map(v=>axNavPageRow(v)).join("")}</div></div>`}).join("");
+ const tools=AX_TOOLS.map(t=>axNavPageRow(t.id,{noPin:true,single:true})).join("");
+ nv.innerHTML=`${fav?`<div class="nav-favs"><div class="nav-label">Pinned</div>${fav}</div>`:""}${rec?`<div class="nav-recent"><div class="nav-label">Recent</div>${rec}</div>`:""}<div class="nav-label">Navigation</div>${groups}<div class="nav-tools"><div class="nav-label">Admin tools</div>${tools}</div>`;
+ const sbx=$("#sideToggle");if(sbx){const ic=PREF.sidebar==="icons";sbx.setAttribute("aria-label",ic?"Expand sidebar":"Minimize sidebar");sbx.title=ic?"Expand sidebar":"Minimize sidebar";sbx.querySelector("span").textContent=ic?"›":"‹"}}
+function axCloseDrawer(){const app=$("#app");if(!app)return;app.classList.remove("nav-open");const s=$("#navScrim");if(s)s.hidden=true;const b=document.querySelector('[data-ax="drawer"]');if(b)b.setAttribute("aria-expanded","false")}
+function axOpenDrawer(){const app=$("#app");if(!app)return;app.classList.add("nav-open");const s=$("#navScrim");if(s)s.hidden=false;const b=document.querySelector('[data-ax="drawer"]');if(b)b.setAttribute("aria-expanded","true")}
+function axIsMobile(){return window.matchMedia("(max-width:900px)").matches}
+function axRecordRecent(v){if(!AX_VALID_VIEWS.includes(v))return;const r=PREF.recent.filter(x=>x!==v);r.unshift(v);const next=r.slice(0,8);if(next.join("|")===PREF.recent.join("|"))return;PREF.recent=next;axMarkPref("recent")}
+/* Search: pages plus existing settings field labels. */
+const AX_SETTING_SEARCH=[
+ {id:"ordering-open",label:"Ordering open to the public",view:"settings",target:"#so",hay:"ordering open closed public store settings"},
+ {id:"emails-active",label:"Emails active for customer notices",view:"settings",target:"#se",hay:"emails active settings notifications"},
+ {id:"auto-cancel",label:"Auto-cancel unpaid orders",view:"settings",target:"#sa",hay:"auto cancel unpaid orders settings"},
+ {id:"deposit",label:"Deposit %, notice days and book ahead",view:"settings",target:"#sd",hay:"deposit percent notice days book ahead settings"},
+ {id:"announcement",label:"Announcement bar text",view:"settings",target:"#a1",hay:"announcement bar banner text settings"},
+ {id:"unavailable-dates",label:"Unavailable dates calendar",view:"settings",target:".cal",hay:"unavailable blocked dates calendar settings"},
+ {id:"cashapp",label:"Cash App footer link",view:"website",target:"#bf-cash-label",hay:"cash app footer link website text label username"},
+ {id:"contacts",label:"Contact and social links",view:"website",target:"#bz-email",hay:"contact social links email instagram tiktok facebook website text"},
+ {id:"storefront-controls",label:"Storefront controls",view:"operations",target:"#of_lookup",hay:"storefront controls lookup photos stars reviews promotions operations"},
+ {id:"maintenance",label:"Maintenance mode",view:"operations",target:"#om",hay:"maintenance mode operations"},
+ {id:"vacation",label:"Vacation mode",view:"operations",target:"#ov",hay:"vacation mode closed dates operations"},
+ {id:"operating-days",label:"Regular operating days",view:"operations",target:".days",hay:"regular operating days weekdays operations"},
+ {id:"holidays",label:"Holiday schedules",view:"operations",target:"#hname",hay:"holiday schedules closed open dates operations"},
+ {id:"seasons",label:"Seasonal ordering periods",view:"operations",target:"#sname",hay:"seasonal ordering periods operations"},
+ {id:"delivery-zips",label:"Delivery ZIP codes and service areas",view:"operations",target:"#dzip",hay:"delivery zip codes service areas fees operations"},
+ {id:"promo-code",label:"Create a promotion code",view:"promotions",target:"#npc",hay:"promotion promo code discount create"},
+ {id:"dashboard-widgets",label:"Dashboard widgets and layout",view:"overview",target:".page-actions",hay:"dashboard widgets layout overview customize"}
+];
+const AX_SEARCH_INDEX=AX_PAGES.concat(AX_SETTING_SEARCH.map(s=>({...s,icon:"sliders",group:"Settings",isSetting:true,hay:s.hay.toLowerCase()})));
+function axSearchItems(query){const words=String(query||"").toLowerCase().trim().split(/\s+/).filter(Boolean);if(!words.length)return [];const scored=[];for(const it of AX_SEARCH_INDEX){const hay=it.hay+" "+it.label.toLowerCase();if(words.every(w=>hay.includes(w))){let score=0;const lab=it.label.toLowerCase();if(lab===query.toLowerCase().trim())score+=12;if(lab.startsWith(words[0]))score+=5;if(it.isSetting)score+=1;scored.push({it,score})}}return scored.sort((a,b)=>b.score-a.score).slice(0,12).map(x=>x.it)}
+function axRenderSearch(){const inp=$("#axSearch"),panel=$("#axSearchPanel");if(!inp||!panel)return;const qv=inp.value.trim();if(!qv){panel.hidden=true;inp.setAttribute("aria-expanded","false");panel.innerHTML="";return}const items=axSearchItems(qv);panel.hidden=false;inp.setAttribute("aria-expanded","true");if(!items.length){panel.innerHTML='<div class="search-none">No pages or settings match.</div>';return}const groups=[];items.forEach(it=>{let g=groups.find(x=>x.name===it.group);if(!g){g={name:it.group,items:[]};groups.push(g)}g.items.push(it)});panel.innerHTML=groups.map(g=>`<div class="search-group-label">${esc(g.name)}</div>${g.items.map(it=>`<button type="button" class="search-item" data-ax="searchOpen" data-view="${esc(it.view||it.id)}" data-target="${esc(it.target||"")}">${axIcon(it.icon||"spark")}<span class="si-main"><b>${esc(it.label)}</b><small>${it.isSetting?"Setting":"Page"}${it.isSetting?" · opens the control":""}</small></span></button>`).join("")}`).join("")}
+function axCloseSearch(){const panel=$("#axSearchPanel"),inp=$("#axSearch");if(panel)panel.hidden=true;if(inp)inp.setAttribute("aria-expanded","false")}
+function axRenderQuick(){$("#quickPanel")?.replaceChildren();const p=$("#quickPanel");if(!p)return;p.innerHTML=`<div class="search-group-label">Quick Actions</div>${AX_QUICK.map(q=>`<button type="button" class="qa-item" data-ax="quick" data-q="${q.id}">${axIcon(q.icon)}<span><b>${esc(q.label)}</b><small>${esc(q.hint)}</small></span></button>`).join("")}`}
+function axCloseQuick(){const p=$("#quickPanel"),b=document.querySelector('[data-ax="quickToggle"]');if(p)p.hidden=true;if(b)b.setAttribute("aria-expanded","false")}
+async function axFocusTarget(sel){if(!sel)return;let el=null;try{el=document.querySelector(sel)}catch(e){}if(!el)return;const d=el.closest&&el.closest("details");if(d)d.open=true;try{el.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}const f=el.matches&&el.matches("input,select,textarea,button,a")?el:(el.querySelector&&el.querySelector("input,select,textarea,button,a"));if(f)setTimeout(()=>{try{f.focus({preventScroll:true})}catch(e){}},220)}
+async function axNavigate(v,newSel){if(!AX_VALID_VIEWS.includes(v))v="overview";V=v;SEL=(newSel===undefined?null:newSel);await render()}
+async function axRunQuick(id){axCloseQuick();if(id==="add-product"){V="menu";SEL={pid:"new"};await render();setTimeout(()=>{const el=$("#p1");if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.focus({preventScroll:true})}},80);return}
+ if(id==="view-orders"){await axNavigate("orders");return}
+ if(id==="view-requests"){MSF="request";await axNavigate("messages");return}
+ const map={ "add-collection":["collections","#cn1"],"adjust-inventory":["inventory",'[id^="iq"], #in1'],"create-promotion":["promotions","#npc"],"create-newsletter":["newsletter","#ncs1"],"add-baking":["baking","#bko"] };const m=map[id];if(!m)return;await axNavigate(m[0]);setTimeout(()=>axFocusTarget(m[1]),100)}
+function axRenderChromeIcons(){const si=$("#axSearchIcon");if(si)si.innerHTML=axIcon("search");const pf=document.querySelector(".side-foot [data-ax=\"prefsOpen\"] .ax-ic-wrap");if(pf)pf.innerHTML=axIcon("gear");const so=$("#signoutIcon");if(so)so.innerHTML=axIcon("logout")}
+async function axShowApp(){$("#lg").style.display="none";$("#app").classList.add("on");axRenderChromeIcons();if(!AX_BOUND){["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,resetIdle,{passive:true}));AX_BOUND=true}resetIdle();PREF=PREFS_DEFAULT();PREFS_USER=null;PREFS_USER_EMAIL="";PREF_SYNC="loading";PREF_SAVED_AT=null;AX_PREF_TS={};AX_PREF_SNAP={};AX_PREF_CHAINS={};AX_PREF_ACTIVE=0;AX_PREF_ERRORS=new Set();AX_PREF_ERR_NOTIFIED=false;AX_OVERVIEW_CACHE=null;AX_LAST_VIEW=null;AX_NAV_SIG="";$("#mn").innerHTML='<p class="loading">Loading…</p>';try{const {data}=await sb.auth.getSession();const u=data&&data.session&&data.session.user;PREFS_USER=u||null;PREFS_USER_EMAIL=(u&&u.email)||"";await axLoadPrefs()}catch(e){console.warn(e);PREF=PREFS_DEFAULT();PREF_SYNC="error"}axApplyChrome();const h=location.hash.match(/^#order=(.+)$/);if(h){V="orders";SEL={n:decodeURIComponent(h[1])}}else if(!AX_VALID_VIEWS.includes(V))V="overview";await render()}
+async function axRender(){axApplyChrome();if(!AX_VALID_VIEWS.includes(V))V="overview";const changed=AX_LAST_VIEW!==V;AX_LAST_VIEW=V;if(changed||V!=="overview")AX_OVERVIEW_CACHE=null;if(changed){axRecordRecent(V);const gid=AX_GROUP_BY_VIEW[V];if(gid&&PREF.groups[gid]===false){PREF.groups[gid]=true;axMarkPref("groups")}}axRenderNav();
+ const f={overview:axOverviewPage,orders,customers:customersAccounts,loyalty:loyaltyAdmin,rewardspage:rewardsEditorAdmin,menu,collections,inventory:axInventoryPage,money,reports,website,media,emails,settings,comingsoon:comingSoonAdmin,margins:marginsAdmin,baking:bakingAdmin,tags:tagsAdmin,newsletter:newsletterAdmin,birthday:birthdayAdmin,referrals:referralsAdmin,tax:taxAdmin,gallery:galleryAdmin,reviews:reviewsAdmin,messages:messagesAdmin,promotions:promotionsAdmin,operations:operationsAdmin,security:securityAdmin,preferences:axPrefsPage,checklist:axChecklistPage,performance:axPerformancePage,planner:axPlannerPage};
+ const fn=f[V]||axOverviewPage;$("#mn").classList.toggle("wide",V==="rewardspage");$("#mn").innerHTML='<p class="loading">Loading…</p>';try{$("#mn").innerHTML=await fn()}catch(e){fail(e);$("#mn").innerHTML=`<div class="hint err">Could not load this screen: ${esc(e.message||e)}. Check that the SQL setup finished.</div>`}$("#mn").focus({preventScroll:true});if(V==="rewardspage"&&typeof rpeAfterRender==="function")setTimeout(rpeAfterRender,0);if(changed){try{window.scrollTo(0,0)}catch(e){}}}
+// Replace the original shell functions with the optimized versions.
+nav=axRenderNav;render=axRender;showApp=axShowApp;
+</script>
+<script>
+/* ===== Admin optimization: overview widgets, data helpers and preferences page ===== */
+async function axAsk(builders){const rs=await Promise.allSettled(builders.map(fn=>Promise.resolve().then(fn)));return rs.map(r=>{if(r.status==="rejected")return {data:[],error:r.reason};const v=r.value;if(v&&v.error)return {data:[],error:v.error};return {data:(v&&v.data)||[],error:null}})}
+const axErr=(label,err)=>`<p class="wempty">Could not load ${esc(label)} right now.</p>`;
+const axDate=d=>{if(!d)return"";const t=/^\d{4}-\d{2}-\d{2}$/.test(String(d))?new Date(d+"T00:00:00"):new Date(d);return isNaN(t)?String(d):t.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
+const axWhen=d=>{if(!d)return"";const t=new Date(d);return isNaN(t)?String(d):t.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})};
+const axNum=n=>Number(n)||0;
+function axAggItems(orderItems){const excluded=new Set(["Declined","Cancelled"]);let lines=0;const p=new Map(),f=new Map();for(const it of orderItems||[]){const st=it.orders&&it.orders.status;if(!st||excluded.has(st))continue;const qty=Number(it.quantity)||0;const name=it.product_name||"Unnamed item";const rev=Number(it.line_total_cents)||0;const cur=p.get(name)||{name,qty:0,rev:0};cur.qty+=qty;cur.rev+=rev;p.set(name,cur);const opts=Array.isArray(it.options)?it.options:[];for(const z of opts){if(Array.isArray(z)&&z[1]){const k=String(z[0]||"Option")+": "+String(z[1]);const cf=f.get(k)||{name:k,qty:0};cf.qty+=qty||1;f.set(k,cf)}}lines++}return {lines,products:[...p.values()].sort((a,b)=>b.qty-a.qty),flavors:[...f.values()].sort((a,b)=>b.qty-a.qty)}}
+const AX_TASK_FIELDS=[["prep_date","Prep"],["bake_date","Bake"],["pickup_date","Pickup"],["delivery_date","Delivery"],["deadline","Deadline"]];
+function axTaskNext(t){const all=AX_TASK_FIELDS.map(([k,l])=>({date:t[k],label:l})).filter(x=>x.date).sort((a,b)=>a.date.localeCompare(b.date));if(!all.length)return {date:null,label:null,all,overdue:false};const future=all.find(x=>x.date>=today());return future?{...future,all,overdue:false}:{...all[all.length-1],all,overdue:true}}
+async function axBiz(){
+ const R=await axAsk([
+  ()=>sb.from("orders").select("id,order_number,customer_name,status,fulfillment,requested_date,total_cents,created_at").order("created_at",{ascending:false}).limit(1000),
+  ()=>sb.from("payments").select("order_id,amount_cents,kind,method,received_on,created_at").order("created_at",{ascending:false}).limit(2000),
+  ()=>sb.from("md_refunds").select("amount_cents,status,refunded_on").eq("status","active").limit(2000),
+  ()=>sb.from("order_requests").select("id,kind,order_id,message,created_at,orders(order_number,customer_name)").eq("status","open").order("created_at",{ascending:false}).limit(100),
+  ()=>sb.from("inventory_items").select("id,name,quantity,low_at,unit,supplier").order("name").limit(1000),
+  ()=>sb.from("md_baking_tasks").select("*").order("bake_date",{ascending:true}).limit(500),
+  ()=>sb.from("md_admin_activity_log").select("id,action,entity_type,entity_id,admin_email,created_at").order("id",{ascending:false}).limit(200),
+  ()=>sb.from("order_items").select("product_name,quantity,line_total_cents,options,orders(status,created_at)").limit(2000),
+  ()=>sb.from("reviews").select("id,status,created_at").limit(1000),
+  ()=>sb.from("md_newsletter_campaigns").select("id,subject_en,status,scheduled_at,sent_at,created_at").order("created_at",{ascending:false}).limit(200),
+  ()=>sb.from("md_newsletter_subscribers").select("id,unsubscribed_at,consent").limit(2000),
+     ()=>sb.from("settings").select("key,value").in("key",["ordering_open","emails_enabled",AX_INV_ARCHIVE_KEY])
+ ]);
+ return {orders:R[0],payments:R[1],refunds:R[2],requests:R[3],inventory:R[4],tasks:R[5],activity:R[6],orderItems:R[7],reviews:R[8],campaigns:R[9],subscribers:R[10],settings:R[11]}}
+function axQuickGrid(){return `<div class="qa-grid">${AX_QUICK.map(q=>`<button type="button" class="qa-btn" data-ax="quick" data-q="${q.id}">${axIcon(q.icon)}<span><b>${esc(q.label)}</b><small>${esc(q.hint)}</small></span></button>`).join("")}</div>`}
+function axWidgetBody(id,D,CHK){
+ if(id==="quick")return axQuickGrid();
+ if(id==="orders"){if(D.orders.error)return axErr("orders",D.orders.error);const os=D.orders.data,c={};os.forEach(o=>c[o.status]=(c[o.status]||0)+1);return `<div class="status-chips">${ST.map(s=>`<button type="button" class="status-chip" data-ax="ordersFilter" data-s="${esc(s)}"><b>${c[s]||0}</b><span>${esc(s)}</span></button>`).join("")}</div><div class="widget-foot"><span>${os.length} order${os.length===1?"":"s"} loaded${os.length>=1000?" (newest 1,000)":""}.</span><button class="btn o s" data-a="v" data-v="orders">Open Orders</button></div>`}
+ if(id==="requests"){if(D.requests.error)return axErr("customer requests",D.requests.error);const rs=D.requests.data;if(!rs.length)return `<p class="wempty">No open customer requests.</p>`;return `<ul class="wlist">${rs.slice(0,6).map(r=>{const o=r.orders||{};return `<li><span><b>${r.kind==="cancellation"?"Cancellation":"Change"} request</b> · <a href="#" data-a="openn" data-n="${esc(o.order_number||"")}">${esc(o.order_number||"Order")}</a>${o.customer_name?` · ${esc(o.customer_name)}`:""}<br><span class="wm">${esc(String(r.message||"").slice(0,110))}</span></span><span class="wm">${esc(axWhen(r.created_at))}</span></li>`}).join("")}</ul><div class="widget-foot"><span>${rs.length} open request${rs.length===1?"":"s"} waiting.</span><button class="btn o s" data-ax="openRequests">View requests</button></div>`}
+ if(id==="inventory"){if(D.inventory.error)return axErr("inventory",D.inventory.error);const arch=axArchiveIdsFromSettings(D);if(!arch)return axErr("inventory archive status",D.settings.error);const it=D.inventory.data.filter(i=>!arch.has(i.id)),low=it.filter(i=>axNum(i.quantity)<=axNum(i.low_at)),out=it.filter(i=>axNum(i.quantity)<=0);return `<div class="mini-grid"><div class="mini-stat"><b>${it.length}</b><span>Inventory items</span></div><div class="mini-stat"><b>${low.length}</b><span>Low stock</span></div><div class="mini-stat"><b>${out.length}</b><span>Out of stock</span></div></div>${low.length?`<ul class="wlist" style="margin-top:10px">${low.slice(0,6).map(i=>`<li><span>${esc(i.name)}</span><span class="wm">${axNum(i.quantity)} ${esc(i.unit||"")} · low at ${axNum(i.low_at)}</span></li>`).join("")}</ul>`:"<p class=\"wempty\" style=\"margin-top:10px\">All items are above their low-stock level.</p>"}<div class="widget-foot"><span>${it.length>=1000?"Newest 1,000 items shown.":"Active items only."}</span><button class="btn o s" data-a="v" data-v="inventory">Open Inventory</button></div>`}
+ if(id==="prep"){if(D.tasks.error)return axErr("baking schedule",D.tasks.error);const open=D.tasks.data.filter(t=>!["done","cancelled"].includes(t.status)).map(t=>({t,nx:axTaskNext(t)}));open.sort((a,b)=>(a.nx.date||"9999").localeCompare(b.nx.date||"9999"));if(!open.length)return `<p class="wempty">No active preparation tasks.</p><div class="widget-foot"><span>Use Baking Schedule to add tasks.</span><button class="btn o s" data-a="v" data-v="baking">Open Baking Schedule</button></div>`;return `<ul class="wlist">${open.slice(0,6).map(({t,nx})=>`<li><span><b>${esc(t.order_number)}</b> · ${esc(t.status)}${t.notes?`<br><span class="wm">${esc(String(t.notes).slice(0,90))}</span>`:""}<br><span class="wm">${nx.date?`${nx.overdue?"Overdue":nx.label}: ${esc(axDate(nx.date))}`:"No dates set"}</span></span></li>`).join("")}</ul><div class="widget-foot"><span>${open.length} active task${open.length===1?"":"s"}.</span><button class="btn o s" data-a="v" data-v="planner">Open Preparation Planner</button></div>`}
+ if(id==="activity"){if(D.activity.error)return axErr("activity",D.activity.error);const a=D.activity.data;if(!a.length)return `<p class="wempty">No activity recorded yet.</p>`;return `<ul class="wlist">${a.slice(0,6).map(x=>`<li><span><b>${esc(x.action)}</b>${x.entity_type?` · ${esc(x.entity_type)}`:""}${x.entity_id?` ${esc(x.entity_id)}`:""}<br><span class="wm">${esc(x.admin_email||"system")}</span></span><span class="wm">${esc(axWhen(x.created_at))}</span></li>`).join("")}</ul><div class="widget-foot"><span>Latest recorded admin activity.</span><button class="btn o s" data-a="v" data-v="security">Open Admin Activity</button></div>`}
+ if(id==="revenue"){const pe=D.payments.error,re=D.refunds.error;if(pe)return axErr("payments",D.payments.error);const pay=D.payments.data,received=pay.reduce((a,x)=>a+axNum(x.amount_cents),0),month=today().slice(0,7),monthReceived=pay.filter(x=>String(x.received_on||"").slice(0,7)===month).reduce((a,x)=>a+axNum(x.amount_cents),0),refunded=re?null:D.refunds.data.reduce((a,x)=>a+axNum(x.amount_cents),0);return `<div class="metric-row"><div class="metric"><b>${m(received)}</b><span>Received payments</span></div><div class="metric"><b>${m(monthReceived)}</b><span>Received this month</span></div><div class="metric"><b>${re?"—":m(refunded)}</b><span>Active refunds</span></div><div class="metric"><b>${re?"—":m(received-refunded)}</b><span>Net received</span></div></div><div class="widget-foot"><span>From up to 2,000 newest payment records${re?" · refund data unavailable":""}.</span><button class="btn o s" data-a="v" data-v="money">Open Money</button></div>`}
+ if(id==="popular"){if(D.orderItems.error)return axErr("order lines",D.orderItems.error);const A=axAggItems(D.orderItems.data);if(!A.lines)return `<p class="wempty">No eligible order lines found.</p>`;const list=(l,u)=>l.length?`<ul class="wlist">${l.slice(0,5).map(x=>`<li><span>${esc(x.name)}</span><span class="wm">${x.qty}${u?` · ${m(x.rev)}`:''}</span></li>`).join("")}</ul>`:'<p class="wempty">No data.</p>';return `<div class="two-col"><div><h3>Top products by quantity</h3>${list(A.products,true)}</div><div><h3>Top flavors & options</h3>${list(A.flavors,false)}</div></div><div class="widget-foot"><span>From ${A.lines} eligible line${A.lines===1?"":"s"} (up to 2,000 newest); cancelled and declined orders excluded.</span><button class="btn o s" data-a="v" data-v="performance">Open Snapshot</button></div>`}
+ if(id==="reviews"){if(D.reviews.error)return axErr("reviews",D.reviews.error);const rs=D.reviews.data,c={pending:0,approved:0,rejected:0};rs.forEach(r=>{if(c[r.status]!=null)c[r.status]++});return `<div class="mini-grid"><div class="mini-stat"><b>${c.pending}</b><span>Pending review</span></div><div class="mini-stat"><b>${c.approved}</b><span>Approved</span></div><div class="mini-stat"><b>${c.rejected}</b><span>Rejected</span></div></div><div class="widget-foot"><span>${c.pending?`${c.pending} review${c.pending===1?"":"s"} need moderation.`:"No reviews are waiting."}</span><button class="btn o s" data-a="v" data-v="reviews">Open Reviews</button></div>`}
+ if(id==="newsletter"){if(D.campaigns.error&&D.subscribers.error)return axErr("newsletter",D.campaigns.error);const cs=D.campaigns.data||[],subs=D.subscribers.data||[],cnt=s=>cs.filter(c=>c.status===s).length,active=subs.filter(s=>!s.unsubscribed_at&&s.consent!==false).length,latest=cs[0];return `<div class="mini-grid"><div class="mini-stat"><b>${active}</b><span>Active subscribers</span></div><div class="mini-stat"><b>${cnt("draft")}</b><span>Draft campaigns</span></div><div class="mini-stat"><b>${cnt("scheduled")}</b><span>Scheduled</span></div><div class="mini-stat"><b>${cnt("sent")}</b><span>Sent</span></div></div>${latest?`<p class="widget-note">Latest campaign: <b>${esc(latest.subject_en||"Untitled")}</b> · ${esc(latest.status)}${latest.sent_at?" · sent "+esc(axDate(latest.sent_at)):""}</p>`:"<p class=\"widget-note\">No campaigns yet.</p>"}<div class="widget-foot"><span>From saved campaign and subscriber records.</span><button class="btn o s" data-a="v" data-v="newsletter">Open Sweet Notes</button></div>`}
+ if(id==="checklist"){const ck=CHK||{items:[],sync:"synced"},items=ck.items||[],open=items.filter(x=>!x.done);if(ck.sync==="error")return `<p class="wempty">Checklist sync is unavailable right now.</p><div class="widget-foot"><button class="btn o s" data-a="v" data-v="checklist">Open Checklist</button></div>`;if(!items.length)return `<p class="wempty">No checklist tasks yet. Add recurring business tasks to stay organized.</p><div class="widget-foot"><button class="btn o s" data-a="v" data-v="checklist">Open Checklist</button></div>`;return `<div class="mini-grid"><div class="mini-stat"><b>${open.length}</b><span>Open tasks</span></div><div class="mini-stat"><b>${items.length-open.length}</b><span>Completed</span></div></div>${open.length?`<ul class="wlist" style="margin-top:10px">${open.slice(0,4).map(x=>`<li><span>${esc(x.text)}</span>${x.note?`<span class="wm">${esc(x.note)}</span>`:""}</li>`).join("")}</ul>`:"<p class=\"wempty\" style=\"margin-top:10px\">All checklist tasks are complete.</p>"}<div class="widget-foot"><span>Shared across admin devices.</span><button class="btn o s" data-a="v" data-v="checklist">Open Checklist</button></div>`}
+ return ""}
+</script>
+<script>
+/* ===== Admin optimization: overview, widgets and preferences page ===== */
+function axVisibleWidgets(){return PREF.widgets.order.filter(id=>!PREF.widgets.hidden.includes(id))}
+function axMoveVisibleWidget(id,dir){const vis=axVisibleWidgets(),i=vis.indexOf(id),j=i+dir;if(i<0||j<0||j>=vis.length)return;const order=PREF.widgets.order,a=order.indexOf(id),b=order.indexOf(vis[j]);if(a<0||b<0)return;[order[a],order[b]]=[order[b],order[a]]}
+function axMoveFullWidget(id,dir){const order=PREF.widgets.order,i=order.indexOf(id),j=i+dir;if(i<0||j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]]}
+async function axRerenderScroll(y){const sy=(typeof y==="number"?y:window.scrollY);await render();try{window.scrollTo(0,sy)}catch(e){}}
+async function axOverviewPage(){
+ const [D,chk]=await Promise.all([axBiz(),axLoadChecklist()]);
+ AX_OVERVIEW_CACHE={D,chk,at:Date.now()};
+ return axOverviewHtml(D,chk);
+}
+async function axRerenderOverviewFromCache(y){
+ if(V!=="overview"||!AX_OVERVIEW_CACHE){await axRerenderScroll(y);return}
+ const sy=(typeof y==="number"?y:window.scrollY),mn=$("#mn");if(!mn)return;mn.innerHTML=axOverviewHtml(AX_OVERVIEW_CACHE.D,AX_OVERVIEW_CACHE.chk);try{window.scrollTo(0,sy)}catch(e){}
+}
+async function axAfterPrefUiChange(y){if(V==="overview")await axRerenderOverviewFromCache(typeof y==="number"?y:window.scrollY);else await axRerenderScroll(y)}
+function axOverviewHtml(D,chk){
+ const S=D.settings.error?null:Object.fromEntries(D.settings.data.map(r=>[r.key,r.value]));
+ const ordering=S?`${S.ordering_open===true?`<div class="hint">Ordering is <b>OPEN</b> to the public.</div>`:`<div class="hint err">Ordering is <b>CLOSED</b>. Customers cannot submit orders. Turn it on in Settings only after every test in the setup guide passes.</div>`}`:"";
+ const vis=axVisibleWidgets(),hidden=PREF.widgets.hidden;
+ const cards=vis.map(id=>{const w=AX_WIDGET_BY_ID[id],i=vis.indexOf(id);return `<section class="dash-card w-${id}" data-widget="${id}"><div class="dash-head"><div class="dash-title">${axIcon(w.icon)}<h2>${esc(w.title)}</h2></div><div class="dash-tools"><button type="button" class="wbtn" data-ax="wup" data-w="${id}" title="Move up" aria-label="Move ${esc(w.title)} up" ${i===0?"disabled":""}>↑</button><button type="button" class="wbtn" data-ax="wdown" data-w="${id}" title="Move down" aria-label="Move ${esc(w.title)} down" ${i===vis.length-1?"disabled":""}>↓</button><button type="button" class="wbtn" data-ax="whide" data-w="${id}" title="Hide widget" aria-label="Hide ${esc(w.title)}">×</button></div></div><div class="dash-body">${axWidgetBody(id,D,chk)}</div></section>`}).join("");
+ const hiddenStrip=hidden.length?`<div class="dash-hidden"><b>Hidden widgets</b>${hidden.map(id=>{const w=AX_WIDGET_BY_ID[id];return `<button type="button" class="btn o s" data-ax="wshow" data-w="${id}">Show ${esc(w.title)}</button>`}).join("")}<button type="button" class="btn o s" data-ax="wrestore">Restore all</button></div>`:"";
+ return `<div class="page-head"><div><h1>Overview</h1><p class="sub">A live view of Maison Dulce from your saved records. Hide, reorder or restore widgets as your work changes.</p></div><div class="page-actions"><button type="button" class="btn o s" data-ax="prefsOpen">Customize dashboard</button><button type="button" class="btn o s" data-ax="wrestore">Restore dashboard</button></div></div>${ordering}${hiddenStrip}${cards?`<div class="dash-grid ${PREF.layout==="single"?"single":""}">${cards}</div>`:`<div class="card"><p class="wempty">All dashboard widgets are hidden.</p><div class="bar" style="margin:12px 0 0"><button type="button" class="btn s" data-ax="wrestore">Restore default widgets</button></div></div>`}`}
+/* Preferences */
+function axPrefsPage(){
+ const saved=PREF_SAVED_AT?axWhen(PREF_SAVED_AT):"Not saved yet";
+ const widgetRows=PREF.widgets.order.map((id,i)=>{const w=AX_WIDGET_BY_ID[id],hidden=PREF.widgets.hidden.includes(id);return `<div class="pref-widget ${hidden?"hidden-w":""}" data-pref-row="${id}"><label><input type="checkbox" data-pref-widget="${id}" ${hidden?"":"checked"}><span>${esc(w.title)}</span></label><div class="pw-actions"><button type="button" data-ax="prefWUp" data-w="${id}" title="Move up" aria-label="Move ${esc(w.title)} up" ${i===0?"disabled":""}>↑</button><button type="button" data-ax="prefWDown" data-w="${id}" title="Move down" aria-label="Move ${esc(w.title)} down" ${i===PREF.widgets.order.length-1?"disabled":""}>↓</button></div></div>`}).join("");
+ const favChecks=AX_PAGES.map(p=>`<label class="pref-check"><input type="checkbox" data-pref-fav="${p.id}" ${PREF.fav.includes(p.id)?"checked":""}><span>${esc(p.label)} <small>· ${esc(p.group)}</small></span></label>`).join("");
+ const recents=PREF.recent.length?`<div class="recent-list">${PREF.recent.map(v=>{const p=AX_PAGE_BY_ID[v];return p?`<button type="button" class="recent-chip" data-a="v" data-v="${v}">${esc(p.label)}</button>`:""}).join("")}</div><div class="bar" style="margin-top:10px"><button type="button" class="btn o s" data-ax="prefClearRecent">Clear recent pages</button></div>`:`<p class="pref-note" style="margin-top:6px">No recently visited pages yet.</p>`;
+ const syncHint=PREF_SYNC==="error"?`<div class="hint err" style="margin-top:10px">Cloud sync is unavailable right now. Your changes stay active in this session, and you can retry with Sync now.</div>`:"";
+ return `<div class="page-head"><div><h1>Admin Preferences</h1><p class="sub">Personal display and dashboard settings for this Admin account. Changes save automatically and synchronize across your computer and phone.</p></div></div>
+ <div class="card"><h2>Display</h2><div class="pref-grid"><div><label for="prefDensity">Display density</label><select id="prefDensity" data-pref="density"><option value="comfortable" ${PREF.density==="comfortable"?"selected":""}>Comfortable</option><option value="compact" ${PREF.density==="compact"?"selected":""}>Compact</option></select><p class="pref-note">Compact reduces spacing so more fits on screen.</p></div><div><label for="prefSidebar">Sidebar</label><select id="prefSidebar" data-pref="sidebar"><option value="expanded" ${PREF.sidebar==="expanded"?"selected":""}>Expanded labels</option><option value="icons" ${PREF.sidebar==="icons"?"selected":""}>Minimized to icons</option></select><p class="pref-note">Use the sidebar arrow to switch at any time.</p></div><div><label for="prefLayout">Dashboard layout</label><select id="prefLayout" data-pref="layout"><option value="grid" ${PREF.layout==="grid"?"selected":""}>Balanced grid</option><option value="single" ${PREF.layout==="single"?"selected":""}>Single column</option></select><p class="pref-note">Choose how Overview widgets flow.</p></div></div></div>
+ <div class="card"><h2>Dashboard widgets</h2><p class="pref-note">Tick a widget to show it. Use the arrows to change its order on Overview.</p>${widgetRows}<div class="bar" style="margin-top:12px"><button type="button" class="btn o s" data-ax="wrestore">Restore default widget order and visibility</button></div></div>
+ <div class="card"><h2>Favorite pages</h2><p class="pref-note">Pinned pages appear at the top of the sidebar for one-click access.</p><div class="pref-checks">${favChecks}</div></div>
+ <div class="card"><h2>Recently visited pages</h2><p class="pref-note">The sidebar shows recent pages automatically. Clear them here if you want a fresh start.</p>${recents}</div>
+ <div class="card"><h2>Account and synchronization</h2><p class="pref-note">Signed in as <b>${esc(PREFS_USER_EMAIL||"Admin")}</b>. Preferences are stored in the existing Supabase settings table under this account with private visibility. They are available to Admin accounts only and are never shown on the public website.</p><div class="row" style="margin-top:12px"><div class="sync-badge" id="prefSyncState"><span class="sync-dot"></span><span>${PREF_SYNC==="saving"?"Saving…":PREF_SYNC==="error"?"Sync unavailable":PREF_SYNC==="loading"?"Loading preferences":"Synced"}</span></div><span class="pref-note" id="prefLastSynced">Last synced: ${esc(saved)}</span></div>${syncHint}<div class="bar" style="margin-top:12px"><button type="button" class="btn s" data-ax="prefSync">Sync now</button><button type="button" class="btn o s" data-ax="prefReset">Reset display and widgets</button></div></div>`}
+</script>
+<script>
+/* ===== Admin optimization: business checklist and inventory improvements ===== */
+const AX_CHK_KEY="md_business_checklist";
+const AX_CHK_SUGGESTIONS=["Review inventory","Check upcoming preparation","Review pending requests","Check product availability","Review website content","Prepare seasonal collections"];
+const axUid=()=>{try{return crypto.randomUUID()}catch(e){return "chk-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}};
+let CHK={items:[],updated_at:null,sync:"loading"};
+const AX_INV_ARCHIVE_KEY="md_inventory_archive";
+let INV_ARCHIVE={ids:[],updated_at:null};
+function axArchiveIdsFromSettings(D){if(!D||!D.settings||D.settings.error)return null;const row=D.settings.data.find(r=>r.key===AX_INV_ARCHIVE_KEY),v=row&&row.value;return new Set(v&&Array.isArray(v.ids)?v.ids:[])}
+function axNormChkItem(x){return {id:String(x&&x.id||axUid()),text:String(x&&x.text||"").trim().slice(0,180),note:String(x&&x.note||"").trim().slice(0,300),done:!!(x&&x.done),created_at:x&&x.created_at||new Date().toISOString(),updated_at:x&&x.updated_at||new Date().toISOString()}}
+async function axLoadChecklist(){try{const r=await q(sb.from("settings").select("value,updated_at").eq("key",AX_CHK_KEY).maybeSingle());const v=r&&r.value||{};CHK={items:Array.isArray(v.items)?v.items.map(axNormChkItem).filter(x=>x.text):[],updated_at:r&&r.updated_at||null,sync:"synced"}}catch(e){console.warn("Checklist unavailable",e);CHK={items:[],updated_at:null,sync:"error"}}return CHK}
+async function axSaveChecklist(){
+ if(!sb||!PREFS_USER){CHK.sync="error";return "error"}
+ CHK.sync="saving";
+ try{
+  const now=new Date().toISOString(),payload={items:CHK.items,updated_at:now},expected=CHK.updated_at||null;
+  const res=await axWriteSettingSafe(AX_CHK_KEY,payload,expected);
+  if(!res.ok&&res.conflict){await axLoadChecklist();toast("Checklist changed on another device. The latest saved version was loaded. Please retry your change.",true);return "conflict"}
+  CHK.updated_at=res.updated_at||now;CHK.sync="synced";return "ok";
+ }catch(e){CHK.sync="error";toast("Could not save the checklist. Check your connection and try again.",true);console.warn(e);return "error"}
+}
+function axChecklistSyncLabel(){if(CHK.sync==="error")return `<div class="hint err">Checklist cloud sync is unavailable right now. Retry by opening this page again after the connection is restored.</div>`;if(CHK.sync==="saving")return `<div class="hint">Saving checklist…</div>`;return ""}
+async function axChecklistPage(){await axLoadChecklist();return axChecklistHtml()}
+function axChecklistHtml(){
+ const items=CHK.items,done=items.filter(x=>x.done).length,open=items.length-done;
+ const suggested=AX_CHK_SUGGESTIONS.filter(s=>!items.some(x=>x.text.toLowerCase()===s.toLowerCase())).map(s=>`<button type="button" class="btn o s" data-ax="chkAddSuggested" data-text="${esc(s)}">+ ${esc(s)}</button>`).join("");
+ const rows=items.map(it=>`<div class="chk-item ${it.done?"done":""}" data-chk-id="${esc(it.id)}"><div class="chk-item-top"><input type="checkbox" data-chk-toggle="${esc(it.id)}" ${it.done?"checked":""} aria-label="Mark ${esc(it.text)} complete"><div class="chk-title"><b>${esc(it.text)}</b><div class="chk-meta">Added ${esc(axDate(it.created_at))}${it.done?" · Completed":""}</div></div></div><div class="chk-fields"><div><label for="chkt_${esc(it.id)}">Task</label><input id="chkt_${esc(it.id)}" data-chk-text maxlength="180" value="${esc(it.text)}"></div><div><label for="chkn_${esc(it.id)}">Note (optional)</label><input id="chkn_${esc(it.id)}" data-chk-note maxlength="300" value="${esc(it.note||"")}"></div></div><div class="chk-actions"><button type="button" class="btn o s" data-ax="chkSave" data-id="${esc(it.id)}">Save changes</button><button type="button" class="btn d s" data-ax="chkDel" data-id="${esc(it.id)}">Remove</button></div></div>`).join("");
+ return `<div class="page-head"><div><h1>Business Checklist</h1><p class="sub">A practical internal checklist for recurring business tasks. It syncs across admin devices and never changes order, product or customer records.</p></div></div>${axChecklistSyncLabel()}
+ <div class="grid"><div class="stat"><b>${open}</b><span>Open tasks</span></div><div class="stat"><b>${done}</b><span>Completed</span></div><div class="stat"><b>${items.length}</b><span>Total tasks</span></div></div>
+ <div class="card alt"><h2>Add a checklist task</h2><div class="chk-add"><div><label for="chkNew">Task</label><input id="chkNew" maxlength="180" placeholder="e.g. Review inventory"></div><div><label for="chkNewNote">Note (optional)</label><input id="chkNewNote" maxlength="300" placeholder="Who, when or what to check"></div><button type="button" class="btn s" data-ax="chkAdd">Add task</button></div>${suggested?`<div class="chk-suggest">${suggested}</div>`:""}<p class="chk-meta">${CHK.updated_at?`Last synced ${esc(axWhen(CHK.updated_at))}`:"Checklist is ready to use."}</p></div>
+ <div>${rows||'<div class="card"><p class="wempty">No checklist tasks yet. Add one above or choose a suggested task.</p></div>'}</div>`}
+async function axRenderChecklistInPlace(y){const sy=(typeof y==="number"?y:window.scrollY),mn=$("#mn");if(!mn)return;mn.innerHTML=axChecklistHtml();try{window.scrollTo(0,sy)}catch(e){}}
+async function axChecklistAdd(text,note){text=String(text||"").trim();if(!text)throw new Error("Enter a checklist task.");if(CHK.items.some(x=>x.text.toLowerCase()===text.toLowerCase()))throw new Error("That checklist task already exists.");const now=new Date().toISOString();CHK.items.unshift({id:axUid(),text:text.slice(0,180),note:String(note||"").trim().slice(0,300),done:false,created_at:now,updated_at:now});const res=await axSaveChecklist();if(res==="ok")toast("Checklist task added.");await axRenderChecklistInPlace()}
+async function axChecklistSave(id){const it=CHK.items.find(x=>x.id===id);if(!it)throw new Error("That checklist task no longer exists.");const box=[...document.querySelectorAll(".chk-item")].find(x=>x.dataset.chkId===id);const text=box&&box.querySelector("[data-chk-text]")?box.querySelector("[data-chk-text]").value.trim():"";if(!text)throw new Error("Enter a checklist task.");it.text=text.slice(0,180);it.note=box&&box.querySelector("[data-chk-note]")?box.querySelector("[data-chk-note]").value.trim().slice(0,300):"";it.updated_at=new Date().toISOString();const res=await axSaveChecklist();if(res==="ok")toast("Checklist task saved.");await axRenderChecklistInPlace()}
+async function axChecklistDelete(id){const it=CHK.items.find(x=>x.id===id);if(!it)return;if(!confirm(`Remove checklist task "${it.text}"?`))return;CHK.items=CHK.items.filter(x=>x.id!==id);const res=await axSaveChecklist();if(res==="ok")toast("Checklist task removed.");await axRenderChecklistInPlace()}
+/* Inventory: same existing workflows, plus clearer edit and safe removal. */
+async function axInventoryPage(){
+ const R=await axAsk([()=>sb.from("inventory_items").select("*").order("name").limit(1000),()=>sb.from("inventory_moves").select("*,inventory_items(name,unit)").order("id",{ascending:false}).limit(60),()=>sb.from("settings").select("value,updated_at").eq("key",AX_INV_ARCHIVE_KEY).maybeSingle()]);
+ if(R[0].error)throw R[0].error;if(R[2].error)throw R[2].error;
+ const it=R[0].data,mv=R[1].data,arRow=R[2].data,arVal=(arRow&&!Array.isArray(arRow)&&arRow.value)||{};
+ INV_ARCHIVE={ids:Array.isArray(arVal.ids)?arVal.ids.filter(Boolean):[],updated_at:arRow&&!Array.isArray(arRow)?arRow.updated_at||null:null};
+ const archSet=new Set(INV_ARCHIVE.ids),active=it.filter(i=>!archSet.has(i.id)),archived=it.filter(i=>archSet.has(i.id));
+ const low=active.filter(i=>axNum(i.quantity)<=axNum(i.low_at)),out=active.filter(i=>axNum(i.quantity)<=0);
+ const field=(i,p,l,v)=>`<div><label for="${p}${esc(i)}">${esc(l)}</label><input id="${p}${esc(i)}" value="${esc(v==null?"":v)}"></div>`;
+ const rows=active.map(i=>`<div class="card"><div class="row"><div><h2 style="margin-bottom:3px">${esc(i.name)} <span class="sub" style="font-family:Lato,sans-serif;font-size:.8rem">· ${axNum(i.quantity)} ${esc(i.unit)}</span></h2>${axNum(i.quantity)<=axNum(i.low_at)?'<span class="bg no">Low stock</span> ':''}${axNum(i.quantity)<=0?'<span class="bg no">Out of stock</span>':''}<div class="sub" style="margin-top:5px">Low-stock level ${axNum(i.low_at)}${i.supplier?` · Supplier: ${esc(i.supplier)}`:""}</div></div><div class="bar" style="margin:0"><button type="button" class="btn o s" data-ax="invArchive" data-id="${esc(i.id)}" data-name="${esc(i.name)}">Archive</button><button type="button" class="btn d s" data-ax="invDel" data-id="${esc(i.id)}" data-name="${esc(i.name)}">Remove item</button></div></div><div class="bar" style="margin-top:12px"><input id="iq${esc(i.id)}" type="number" step="any" placeholder="Change (+ or -)" aria-label="Stock change for ${esc(i.name)}"><input id="ir${esc(i.id)}" placeholder="Reason" aria-label="Reason for stock change"><button type="button" class="btn s" data-a="iadj" data-id="${esc(i.id)}">Adjust stock</button></div><details class="inv-edit"><summary>Edit item details</summary><div class="two">${field(i.id,"en","Name",i.name)}${field(i.id,"eu","Unit",i.unit)}${field(i.id,"el","Low-stock level",i.low_at)}${field(i.id,"es","Supplier",i.supplier||"")}</div><button type="button" class="btn o s" data-a="iedit" data-id="${esc(i.id)}">Save changes</button></details></div>`).join("");
+ const archivedCards=archived.map(i=>`<div class="card alt"><div class="row"><div><h2 style="margin-bottom:3px">${esc(i.name)} <span class="sub" style="font-family:Lato,sans-serif;font-size:.8rem">· ${axNum(i.quantity)} ${esc(i.unit)}</span></h2><span class="bg">Archived</span><div class="sub" style="margin-top:5px">Low-stock level ${axNum(i.low_at)}${i.supplier?` · Supplier: ${esc(i.supplier)}`:""}</div></div><div class="bar" style="margin:0"><button type="button" class="btn o s" data-ax="invRestore" data-id="${esc(i.id)}">Restore to inventory</button></div></div><p class="pref-note" style="margin-top:8px">Hidden from active inventory and low-stock counts. Stock history is kept. Restore this item before editing or adjusting stock.</p></div>`).join("");
+ return `<div class="page-head"><div><h1>Inventory</h1><p class="sub">Track supplies, adjust stock and edit item details. Archive items you no longer use to hide them from active inventory while keeping all stock history.</p></div></div>${low.length?`<div class="hint err">Low stock: ${low.map(i=>esc(i.name)).join(", ")}</div>`:""}<div class="grid"><div class="stat"><b>${active.length}</b><span>Active items</span></div><div class="stat"><b>${low.length}</b><span>Low stock</span></div><div class="stat"><b>${out.length}</b><span>Out of stock</span></div></div>
+ <div class="card alt"><h2>Add an item</h2><div class="two"><div><label for="in1">Name</label><input id="in1"></div><div><label for="in2">Unit</label><input id="in2" placeholder="lb, each"></div><div><label for="in3">Low-stock level</label><input id="in3" type="number" min="0" step="any"></div><div><label for="in4">Supplier</label><input id="in4"></div></div><div class="bar" style="margin:10px 0 0"><button type="button" class="btn s" data-a="inew">Add item</button></div></div>
+ ${rows||'<div class="card"><p class="wempty">No active inventory items. Add one above or restore an archived item below.</p></div>'}
+ ${archived.length?`<div class="card"><h2>Archived items <span class="bg">${archived.length}</span></h2><p class="pref-note">Archived items are not active inventory. They are excluded from low-stock warnings and dashboard counts. All stock history is preserved.</p>${archivedCards}</div>`:""}
+ <div class="card"><h2>Recent stock changes</h2>${R[1].error?'<p class="wempty">Stock history could not be loaded right now.</p>':`<ul class="l">${mv.map(x=>`<li>${esc(axWhen(x.created_at))}: ${esc((x.inventory_items&&x.inventory_items.name)||"Item")} ${axNum(x.change)>0?"+":""}${axNum(x.change)} ${esc(x.note||"")}</li>`).join("")||"<li>None.</li>"}</ul>`}</div>`}
+async function axInventoryArchiveToggle(id,archive,name){
+ if(!id||!sb||!PREFS_USER)return;
+ const label=name||"this item";if(archive&&!confirm(`Archive "${label}"? It will be hidden from active inventory. All stock history will be kept.`))return;
+ const set=new Set(INV_ARCHIVE.ids);if(archive){if(set.has(id))return;set.add(id)}else{if(!set.has(id))return;set.delete(id)}
+ const ids=[...set],value={ids};
+ try{
+  const res=await axWriteSettingSafe(AX_INV_ARCHIVE_KEY,value,INV_ARCHIVE.updated_at||null);
+  if(!res.ok&&res.conflict){toast("Inventory archive changed on another device. The latest archive list was reloaded.",true);await render();return}
+  INV_ARCHIVE={ids,updated_at:res.updated_at||new Date().toISOString()};toast(archive?"Item archived. Stock history is kept.":"Item restored to active inventory.");await render();
+ }catch(e){fail(e)}
+}
+async function axInventoryDelete(t){const id=t.dataset.id,name=t.dataset.name||"this item";const r=await sb.from("inventory_moves").select("id",{count:"exact",head:true}).eq("item_id",id);if(r.error)throw r.error;const count=r.count||0;if(count>0){toast(`"${name}" has stock adjustment history. It cannot be removed. Use Archive to hide it while keeping the history.`,true);return}if(!confirm(`Remove "${name}" from inventory? This cannot be undone.`))return;await q(sb.from("inventory_items").delete().eq("id",id));toast("Inventory item removed.");await render()}
+</script>
+<script>
+/* ===== Admin optimization: performance snapshot and preparation planner ===== */
+async function axPerfData(){
+ const R=await axAsk([
+  ()=>sb.from("orders").select("id,status,total_cents,created_at").order("created_at",{ascending:false}).limit(1000),
+  ()=>sb.from("order_items").select("product_name,quantity,line_total_cents,options,orders(status,created_at)").limit(2000),
+  ()=>sb.from("payments").select("amount_cents,method").order("created_at",{ascending:false}).limit(2000),
+  ()=>sb.from("md_refunds").select("amount_cents,status").eq("status","active").limit(2000),
+  ()=>sb.from("inventory_items").select("id,name,quantity,low_at,unit").order("name").limit(1000),
+  ()=>sb.from("reviews").select("id,status").limit(1000),
+  ()=>sb.from("settings").select("key,value").in("key",[AX_INV_ARCHIVE_KEY])
+ ]);
+ return {orders:R[0],orderItems:R[1],payments:R[2],refunds:R[3],inventory:R[4],reviews:R[5],settings:R[6]}
+}
+async function axPerformancePage(){
+ const [D,R]=await Promise.all([axPerfData(),axAsk([()=>sb.from("products").select("id,name_en,status,active").order("sort_order").limit(500),()=>sb.from("product_prices").select("product_id,size,price_cents").limit(3000),()=>sb.from("md_product_costs").select("*").limit(1000)])]);
+ const products=R[0].data||[],prices=R[1].data||[],costs=R[2].data||[],A=D.orderItems.error?null:axAggItems(D.orderItems.data);
+ const priceMap={};prices.forEach(x=>{if(x.price_cents==null)return;const p=axNum(x.price_cents);if(priceMap[x.product_id]==null||p<priceMap[x.product_id])priceMap[x.product_id]=p});
+ const costMap=Object.fromEntries(costs.map(c=>[c.product_id,c]));
+ const profitRows=products.map(p=>{const price=priceMap[p.id],c=costMap[p.id]||{ingredient_cents:0,packaging_cents:0,other_cents:0},cost=axNum(c.ingredient_cents)+axNum(c.packaging_cents)+axNum(c.other_cents),has=price!=null,profit=has?price-cost:null,margin=has&&price>0?Math.round(profit/price*1000)/10:null;return {name:p.name_en||p.id,status:p.status,price,cost,profit,margin}}).sort((a,b)=>{if(a.profit==null&&b.profit==null)return a.name.localeCompare(b.name);if(a.profit==null)return 1;if(b.profit==null)return -1;return b.profit-a.profit});
+ const months=[];const now=new Date();for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),label:d.toLocaleDateString("en-US",{month:"short",year:"2-digit"}),count:0,value:0})}
+ if(!D.orders.error)D.orders.data.forEach(o=>{const row=months.find(x=>x.key===String(o.created_at||"").slice(0,7));if(!row)return;row.count++;if(!["Declined","Cancelled"].includes(o.status)&&o.total_cents!=null)row.value+=axNum(o.total_cents)});
+ const maxCount=Math.max(1,...months.map(x=>x.count));const trend=months.map(x=>`<div class="trend-row"><span class="tl">${esc(x.label)}</span><div class="trend-track"><div class="trend-fill" style="width:${Math.round(x.count/maxCount*100)}%"></div></div><span class="tv">${x.count} · ${m(x.value)}</span></div>`).join("");
+ const pay=D.payments.error?null:D.payments.data,received=pay?pay.reduce((a,x)=>a+axNum(x.amount_cents),0):null,refunded=D.refunds.error?null:D.refunds.data.reduce((a,x)=>a+axNum(x.amount_cents),0);
+ const methods={};if(pay)pay.forEach(x=>{const k=x.method||"other";methods[k]=(methods[k]||0)+axNum(x.amount_cents)});
+ const arch=axArchiveIdsFromSettings(D),inv=(D.inventory.error||!arch)?null:D.inventory.data.filter(i=>!arch.has(i.id)),low=inv?inv.filter(i=>axNum(i.quantity)<=axNum(i.low_at)):[],out=inv?inv.filter(i=>axNum(i.quantity)<=0):[];
+ const rev=D.reviews.error?null:D.reviews.data,pendingRev=rev?rev.filter(r=>r.status==="pending").length:null;
+ const list=(l,unit)=>l.length?`<ul class="wlist">${l.slice(0,8).map(x=>`<li><span>${esc(x.name)}</span><span class="wm">${x.qty}${unit?` · ${m(x.rev)}`:''}</span></li>`).join("")}</ul>`:'<p class="wempty">No data in loaded records.</p>';
+ const profitTable=profitRows.length?`<div class="table-wrap"><table class="perf-table"><thead><tr><th>Product</th><th>Status</th><th class="num">Lowest price</th><th class="num">Entered cost</th><th class="num">Est. gross profit</th><th class="num">Est. margin</th></tr></thead><tbody>${profitRows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.status||"")}</td><td class="num">${r.price!=null?m(r.price):"—"}</td><td class="num">${m(r.cost)}</td><td class="num ${r.profit!=null&&r.profit<0?"bad":"good"}">${r.profit!=null?m(r.profit):"—"}</td><td class="num">${r.margin!=null?r.margin+"%":"—"}</td></tr>`).join("")}</tbody></table></div>`:"<p class=\"wempty\">No products found.</p>";
+ const invList=inv?(low.length?`<ul class="wlist">${low.slice(0,8).map(i=>`<li><span>${esc(i.name)}</span><span class="wm">${axNum(i.quantity)} ${esc(i.unit||"")} · low at ${axNum(i.low_at)}</span></li>`).join("")}</ul>`:'<p class="wempty">No low-stock items.</p>'):axErr("inventory archive status",D.inventory.error||D.settings.error);
+ return `<div class="page-head"><div><h1>Business Performance Snapshot</h1><p class="sub">A compact summary from existing records. It reuses saved orders, payments, reviews, inventory and product cost data, and does not change anything.</p></div><div class="page-actions"><button type="button" class="btn o s" data-a="v" data-v="reports">Open Reports</button><button type="button" class="btn o s" data-a="v" data-v="margins">Open Profit Margins</button></div></div>
+ <div class="grid"><div class="stat"><b>${D.orders.error?"—":D.orders.data.length}</b><span>Orders loaded</span></div><div class="stat"><b>${A?A.lines:"—"}</b><span>Eligible order lines</span></div><div class="stat"><b>${received!=null?m(received):"—"}</b><span>Received payments</span></div><div class="stat"><b>${inv?low.length:"—"}</b><span>Low-stock items</span></div><div class="stat"><b>${pendingRev!=null?pendingRev:"—"}</b><span>Pending reviews</span></div></div>
+ <div class="two-col"><div class="card"><h2>Product popularity</h2>${A?list(A.products,true):axErr("order lines",D.orderItems.error)}</div><div class="card"><h2>Popular flavors and options</h2>${A?list(A.flavors,false):axErr("order lines",D.orderItems.error)}</div></div>
+ <div class="card"><h2>Order trends — last 6 months</h2>${D.orders.error?axErr("orders",D.orders.error):`<div class="trend-list">${trend}</div><p class="widget-note">Bars show order count. Totals are saved order totals for non-cancelled, non-declined orders, not received payments.${D.orders.data.length>=1000?" Based on the newest 1,000 orders.":""}</p>`}</div>
+ <div class="two-col"><div class="card"><h2>Payment summary</h2>${pay?`<div class="metric-row"><div class="metric"><b>${m(received)}</b><span>Received payments</span></div><div class="metric"><b>${refunded!=null?m(refunded):"—"}</b><span>Active refunds</span></div><div class="metric"><b>${refunded!=null?m(received-refunded):"—"}</b><span>Net received</span></div></div><ul class="wlist" style="margin-top:10px">${Object.entries(methods).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<li><span>${esc(k)}</span><span class="wm">${m(v)}</span></li>`).join("")||"<li>No payment records.</li>"}</ul>`:axErr("payments",D.payments.error)}<p class="widget-note">From up to 2,000 newest payment records.</p></div>
+ <div class="card"><h2>Inventory status</h2>${inv?`<div class="mini-grid"><div class="mini-stat"><b>${inv.length}</b><span>Items</span></div><div class="mini-stat"><b>${low.length}</b><span>Low stock</span></div><div class="mini-stat"><b>${out.length}</b><span>Out of stock</span></div></div><div style="margin-top:10px">${invList}</div>`:invList}</div></div>
+ <div class="card"><h2>Estimated product profitability</h2><div class="hint">Estimated only. Uses the lowest saved selling price and entered cost values. It is not accounting profit and excludes taxes, fees, waste, labor and refunds. Reuse of Profit Margins data does not change product records.</div>${R[0].error||R[1].error||R[2].error?'<p class="wempty">Some product cost data could not be loaded right now.</p>':profitTable}</div>`}
+const AX_PLAN_FIELDS=AX_TASK_FIELDS;
+function axPlannerTask(t,nx){const dates=nx.all.length?nx.all.map(x=>`<span class="date-chip">${esc(x.label)}: <b>${esc(axDate(x.date))}</b></span>`).join(""):'<span class="date-chip">No dates set</span>';return `<div class="planner-task ${nx.overdue?"overdue":nx.date===today()?"today":""}"><div class="pt-head"><b>${esc(t.order_number)}</b><span class="bg ${t.status==="ready"?"ok":""}">${esc(t.status)}</span></div><div class="pt-dates">${dates}</div>${t.notes?`<p class="pt-notes">${esc(t.notes)}</p>`:""}<div class="pt-links">${t.order_number?`<a href="#" data-a="openn" data-n="${esc(t.order_number)}">Open order</a>`:""}<a href="#" data-a="v" data-v="baking">Open Baking Schedule</a></div></div>`}
+async function axPlannerPage(){
+ const R=await axAsk([()=>sb.from("md_baking_tasks").select("*").order("bake_date",{ascending:true}).limit(500),()=>sb.from("orders").select("id,order_number,customer_name,status,fulfillment,requested_date").not("status","in",'(\"Completed\",\"Declined\",\"Cancelled\")').order("requested_date").limit(300)]);
+ if(R[0].error)throw R[0].error;const tasks=R[0].data.filter(t=>!["done","cancelled"].includes(t.status)),orders=R[1].error?[]:R[1].data;
+ const groups=[{key:"overdue",title:"Overdue",items:[]},{key:"today",title:"Today",items:[]},{key:"week",title:"Next 7 days",items:[]},{key:"later",title:"Later",items:[]},{key:"none",title:"No date set",items:[]}];
+ const base=new Date(today()+"T00:00:00");tasks.forEach(t=>{const nx=axTaskNext(t);let key="none";if(nx.date){const d=new Date(nx.date+"T00:00:00"),days=Math.round((d-base)/86400000);key=nx.overdue?"overdue":days===0?"today":days>0&&days<=7?"week":"later"}groups.find(g=>g.key===key).items.push({t,nx})});
+ groups.forEach(g=>g.items.sort((a,b)=>(a.nx.date||"9999").localeCompare(b.nx.date||"9999")));
+ const upcoming=[...orders].filter(o=>o.requested_date&&o.requested_date>=today()).sort((a,b)=>String(a.requested_date).localeCompare(String(b.requested_date))).slice(0,12);
+ const sections=groups.filter(g=>g.items.length).map(g=>`<section class="planner-group"><h2>${esc(g.title)} <span class="bg ${g.key==="overdue"?"no":""}">${g.items.length}</span></h2>${g.items.map(({t,nx})=>axPlannerTask(t,nx)).join("")}</section>`).join("");
+ return `<div class="page-head"><div><h1>Preparation Planner</h1><p class="sub">A convenient planning view built from existing Baking Schedule tasks. This page is read-only for orders: edit tasks in Baking Schedule and orders in Orders.</p></div><div class="page-actions"><button type="button" class="btn s" data-a="v" data-v="baking">Open Baking Schedule</button></div></div>
+ ${sections||'<div class="card"><p class="wempty">No active preparation tasks. Add tasks in Baking Schedule to plan upcoming work.</p></div>'}
+ <div class="card"><h2>Upcoming open orders</h2>${R[1].error?axErr("orders",R[1].error):upcoming.length?`<ul class="wlist">${upcoming.map(o=>`<li><span><a href="#" data-a="openn" data-n="${esc(o.order_number)}">${esc(o.order_number)}</a> · ${esc(o.customer_name)} · ${esc(o.status)} · ${esc(o.fulfillment)}</span><span class="wm">${esc(axDate(o.requested_date))}</span></li>`).join("")}</ul><p class="widget-note">Read-only list of existing open orders. Order records are not changed here.</p>`:'<p class="wempty">No upcoming open orders.</p>'}</div>`}
+</script>
+<script>
+/* ===== Admin optimization: delegated interactions ===== */
+document.addEventListener("click",async e=>{
+ const el=e.target.closest("[data-ax]");
+ if(!el){if(!e.target.closest(".top-search"))axCloseSearch();if(!e.target.closest(".quick-wrap"))axCloseQuick();if(e.target.closest("[data-a]")){axCloseDrawer();axCloseSearch();axCloseQuick()}return}
+ const act=el.dataset.ax;
+ try{
+     if(act==="sideToggle"){if(axIsMobile()){axCloseDrawer();return}PREF.sidebar=PREF.sidebar==="icons"?"expanded":"icons";axMarkPref("sidebar");axApplyChrome();axRenderNav();return}
+  if(act==="drawer"){const app=$("#app");if(app&&app.classList.contains("nav-open"))axCloseDrawer();else{axCloseSearch();axCloseQuick();axOpenDrawer()}return}
+  if(act==="navClose"){axCloseDrawer();return}
+     if(act==="grp"){const gid=el.dataset.g;if(!axIsMobile()&&PREF.sidebar==="icons"){PREF.sidebar="expanded";PREF.groups[gid]=true;axMarkPref("sidebar");axMarkPref("groups");axApplyChrome();axRenderNav();return}PREF.groups[gid]=!axGroupOpen(gid);axMarkPref("groups");axRenderNav();return}
+   if(act==="pin"){const v=el.dataset.v,f=PREF.fav.includes(v);PREF.fav=f?PREF.fav.filter(x=>x!==v):[...PREF.fav,v];axMarkPref("fav");axRenderNav();if(V==="preferences")await axRerenderScroll();return}
+  if(act==="prefsOpen"){axCloseDrawer();axCloseSearch();axCloseQuick();await axNavigate("preferences");return}
+  if(act==="quickToggle"){const p=$("#quickPanel");if(!p)return;const open=p.hidden;if(open){axRenderQuick();axCloseSearch();p.hidden=false;el.setAttribute("aria-expanded","true")}else axCloseQuick();return}
+  if(act==="quick"){await axRunQuick(el.dataset.q);return}
+  if(act==="searchOpen"){const view=el.dataset.view||"overview",target=el.dataset.target||"";axCloseSearch();axCloseDrawer();await axNavigate(view);if(target)setTimeout(()=>axFocusTarget(target),140);return}
+  if(act==="ordersFilter"){QF=el.dataset.s||"";QS="";QD="";await axNavigate("orders");return}
+  if(act==="openRequests"){MSF="request";await axNavigate("messages");return}
+     if(act==="wup"||act==="wdown"){axMoveVisibleWidget(el.dataset.w,act==="wup"?-1:1);axMarkPref("widgetOrder");await axAfterPrefUiChange();return}
+   if(act==="whide"){const id=el.dataset.w;if(!PREF.widgets.hidden.includes(id))PREF.widgets.hidden.push(id);axMarkPref("widgetHidden");await axAfterPrefUiChange();return}
+   if(act==="wshow"){const id=el.dataset.w;PREF.widgets.hidden=PREF.widgets.hidden.filter(x=>x!==id);axMarkPref("widgetHidden");await axAfterPrefUiChange();return}
+   if(act==="wrestore"){PREF.widgets={order:AX_WIDGET_IDS.slice(),hidden:[]};axMarkPref("widgetOrder");axMarkPref("widgetHidden");await axAfterPrefUiChange();toast("Dashboard widgets restored.");return}
+   if(act==="prefWUp"||act==="prefWDown"){axMoveFullWidget(el.dataset.w,act==="prefWUp"?-1:1);axMarkPref("widgetOrder");await axAfterPrefUiChange();return}
+   if(act==="prefClearRecent"){PREF.recent=[];axMarkPref("recent");await axAfterPrefUiChange();return}
+   if(act==="prefSync"){await axSyncNow();return}
+   if(act==="prefReset"){if(!confirm("Reset display density, sidebar mode, dashboard layout and widget order/visibility to defaults? Favorites and recent pages stay."))return;const d=PREFS_DEFAULT();PREF.density=d.density;PREF.sidebar=d.sidebar;PREF.layout=d.layout;PREF.widgets=d.widgets;PREF.groups={};["density","sidebar","layout","widgetOrder","widgetHidden","groups"].forEach(f=>axMarkPref(f));axApplyChrome();await axAfterPrefUiChange();toast("Display and dashboard preferences reset.");return}
+   if(act==="invArchive"){await axInventoryArchiveToggle(el.dataset.id,true,el.dataset.name);return}
+   if(act==="invRestore"){await axInventoryArchiveToggle(el.dataset.id,false);return}
+   if(act==="invDel"){await axInventoryDelete(el);return}
+  if(act==="chkAdd"){const txt=($("#chkNew")||{value:""}).value,note=($("#chkNewNote")||{value:""}).value;await axChecklistAdd(txt,note);return}
+  if(act==="chkAddSuggested"){await axChecklistAdd(el.dataset.text||"","");return}
+  if(act==="chkSave"){await axChecklistSave(el.dataset.id);return}
+  if(act==="chkDel"){await axChecklistDelete(el.dataset.id);return}
+ }catch(x){fail(x)}}
+);
+document.addEventListener("change",async e=>{
+ const t=e.target;if(!t||!t.dataset)return;
+ try{
+     if(t.dataset.pref){const p=t.dataset.pref;if(p==="density"){PREF.density=t.value==="compact"?"compact":"comfortable";axApplyChrome();axMarkPref("density")}else if(p==="sidebar"){PREF.sidebar=t.value==="icons"?"icons":"expanded";axApplyChrome();axRenderNav();axMarkPref("sidebar")}else if(p==="layout"){PREF.layout=t.value==="single"?"single":"grid";axMarkPref("layout")}return}
+   if(t.dataset.prefWidget){const id=t.dataset.prefWidget;if(t.checked)PREF.widgets.hidden=PREF.widgets.hidden.filter(x=>x!==id);else if(!PREF.widgets.hidden.includes(id))PREF.widgets.hidden.push(id);const row=t.closest(".pref-widget");if(row)row.classList.toggle("hidden-w",!t.checked);axMarkPref("widgetHidden");return}
+   if(t.dataset.prefFav){const v=t.dataset.prefFav;if(t.checked){if(!PREF.fav.includes(v))PREF.fav.push(v)}else PREF.fav=PREF.fav.filter(x=>x!==v);axMarkPref("fav");axRenderNav();return}
+     if(t.dataset.chkToggle){const id=t.dataset.chkToggle,it=CHK.items.find(x=>x.id===id);if(!it)return;it.done=!!t.checked;it.updated_at=new Date().toISOString();const y=window.scrollY;await axSaveChecklist();await axRenderChecklistInPlace(y);return}
+ }catch(x){fail(x)}}
+);
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="axSearch"){axRenderSearch();return}});
+document.addEventListener("focusin",e=>{if(e.target&&e.target.id==="axSearch"&&e.target.value.trim())axRenderSearch()});
+document.addEventListener("keydown",e=>{
+ const t=e.target;const typing=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable);
+ if((e.key==="/"&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k")){const inp=$("#axSearch");if(inp){e.preventDefault();inp.focus();inp.select()}}
+ if(e.key==="Escape"){axCloseSearch();axCloseQuick();axCloseDrawer();return}
+ if(t&&t.id==="axSearch"){const panel=$("#axSearchPanel"),first=panel&&panel.querySelector(".search-item");if(e.key==="Enter"&&first){e.preventDefault();first.click()}else if(e.key==="ArrowDown"&&first){e.preventDefault();first.focus()}return}
+ if((t&&(t.id==="chkNew"||t.id==="chkNewNote"))&&e.key==="Enter"){e.preventDefault();const b=document.querySelector('[data-ax="chkAdd"]');if(b)b.click()}
+});
+// Flush pending preference saves before a deliberate sign-out.
+document.addEventListener("click",async e=>{
+ const out=e.target&&e.target.closest?e.target.closest('[data-a="logout"]'):null;if(!out||!sb)return;
+ e.preventDefault();e.stopImmediatePropagation();if(out.dataset.axBusy)return;out.dataset.axBusy="1";
+ let ok=true;try{if(PREFS_USER)ok=await axFlushPrefs();if(ok)ok=await axWaitPendingWrites()}catch(x){console.warn(x);ok=false}
+ if(!ok){delete out.dataset.axBusy;toast("Could not save your latest changes. You are still signed in. Check your connection and try again.",true);return}
+ await sb.auth.signOut();
+},true);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&sb&&PREFS_USER)axFlushPrefs()});
+window.addEventListener("pagehide",()=>{if(sb&&PREFS_USER)axFlushPrefs()});
+// Apply optimized page renderers after all scripts are ready.
+overview=axOverviewPage;inventory=axInventoryPage;
 </script>
 </body>
 </html>
