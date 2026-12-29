@@ -223,6 +223,65 @@ body.density-compact{font-size:.92rem}body.density-compact main{padding:20px 26p
 .mdbulk-op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px 12px;align-items:end}.mdbulk-op label{margin:0 0 4px}.mdbulk-op input,.mdbulk-op select{padding:8px 10px;font-size:.84rem}
 .mdbulk-preview{border:1px solid var(--ax-line);border-radius:12px;background:#FBF6EE;padding:14px 16px;margin-top:12px}.mdbulk-table{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:8px}.mdbulk-table th,.mdbulk-table td{text-align:left;vertical-align:top;padding:6px 5px;border-bottom:1px solid rgba(183,154,107,.22)}.mdbulk-table th{font:600 .56rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ax-muted)}
 @media(max-width:600px){.mdbulk-row{grid-template-columns:24px minmax(0,1fr)}.mdbulk-row .bg{grid-column:2}}
+.cms-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.cms-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cms-statusbar{padding:12px 14px;margin-bottom:10px}
+.cms-st{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cms-filters{padding:12px 14px;margin-bottom:10px}
+.cms-frow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.cms-chk{display:flex;align-items:center;gap:6px;margin:0;font-size:.84rem}
+.cms-chk input{width:auto;margin:0}
+.cms-fhint{flex:1 1 260px;font-size:.8rem}
+.cms-cat{padding:0;overflow:hidden;margin-bottom:10px}
+.cms-cat>summary{cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;list-style:none;background:#fff}
+.cms-cat>summary::-webkit-details-marker{display:none}
+.cms-cat>summary::before{content:"▸";font-size:.8rem;color:var(--go,#b08d57);transition:transform .15s}
+.cms-cat[open]>summary::before{transform:rotate(90deg)}
+.cms-catbody{padding:4px 14px 14px;border-top:1px solid var(--ln,#eee)}
+.cms-rows{display:grid;gap:10px;margin-top:10px}
+.cms-row{margin:0;padding:12px}
+.cms-rh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-bottom:8px}
+.cms-k{font-size:.86rem;line-height:1.45;overflow-wrap:anywhere;flex:1 1 240px}
+.cms-k b{font-size:.62rem;letter-spacing:.1em;color:var(--go,#b08d57);margin-right:4px}
+.cms-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cms-badges .bg{font-size:.66rem}
+.cms-row label,.cms-entry label{font-size:.72rem;letter-spacing:.04em;display:block;margin-bottom:4px}
+.cms-row .two,.cms-entry .two{gap:10px;margin-bottom:4px}
+.cms-hint{display:block;font-size:.74rem;color:var(--mu,#7a6a66);margin-top:4px;line-height:1.45}
+.cms-pvbx{margin-top:8px;padding:8px 10px;border:1px dashed var(--ln,#ddd);border-radius:8px;background:#fffdf9;font-size:.86rem;line-height:1.5}
+.cms-pvbx .lab{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--go,#b08d57);margin-bottom:2px}
+.cms-sty{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px dashed var(--ln,#e5ddd6)}
+.cms-sty-l{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--go,#b08d57)}
+.cms-sty select{width:auto;min-width:0;padding:4px 6px;font-size:.78rem;margin:0}
+.cms-sty input[type=color]{width:34px;height:30px;padding:1px;border-radius:6px}
+.cms-tb{width:30px;height:30px;border:1px solid var(--ln,#d9cfc6);border-radius:6px;background:#fff;color:var(--es,#49383D);cursor:pointer;font-size:.82rem;line-height:1;padding:0}
+.cms-tb.on{background:var(--bu,#49383D);color:#fff;border-color:var(--bu,#49383D)}
+.cms-contrast{font-size:.72rem;flex:1 1 180px}
+.cms-contrast.warn{color:#8a5a00}
+.cms-contrast.bad{color:#a12b2b;font-weight:600}
+.cms-contrast.ok{color:#2f6b3a}
+.cms-mgrs{margin:10px 0 4px;display:grid;gap:8px}
+.cms-mgr{border:1px solid var(--ln,#e7ded5);border-radius:10px;padding:10px 12px;background:#fffdf9}
+.cms-mgr-h{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.cms-mgr-h h3{margin:0;font-size:.95rem}
+.cms-entry{margin:8px 0;padding:10px;box-shadow:none}
+.cms-entry.is-hidden{opacity:.72;border-style:dashed}
+.cms-eh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;justify-content:space-between}
+.cms-ea{display:flex;gap:5px;flex-wrap:wrap}
+.cms-ea .btn{padding:4px 8px;font-size:.74rem}
+.cms-epv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.cms-epv b{display:block;font-size:.84rem}
+.cms-epv p{margin:2px 0 0;font-size:.8rem;line-height:1.5}
+.cms-linkcard{margin:6px 0 10px}
+.cms-pvpanel{padding:12px 14px;margin-bottom:10px}
+.cms-pvtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.cms-pvtools select{width:auto;margin:0}
+.cms-pvtools label{display:flex;align-items:center;gap:5px;margin:0;font-size:.78rem}
+.cms-dev{max-width:100%;margin:0 auto;border:1px solid var(--ln,#ddd);border-radius:12px;overflow:hidden;background:#fff;transition:max-width .2s}
+.cms-dev.mobile{max-width:390px;border:6px solid #2b1b1f;border-radius:22px}
+#cmsPvFrame{display:block;width:100%;height:560px;border:0;background:#fff}
+.cms-dev.mobile #cmsPvFrame{height:640px}
+@media(max-width:700px){.cms-epv{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -397,28 +456,7 @@ const TSEC=[["header","Header, menu & footer","#/",["layout","NAV","annText"]],[
  ["status","Order status page","#/status",["ST","SDESC","stName","renderOrder","ostat","wire2"]],["gal","Gallery page","#/gallery",["gallery"]],["about","About page","#/about",["about"]],["faq","FAQ page","#/faq",["faq"]],["pol","Policies page","#/policies",["policies"]],["contact","Contact page","#/contact",["contact","mail","wire"]],
  ["shared","Shared banners & notices","#/",["pre","soon","dis","soc","nlf","head","favs","nf"]],["data","Built-in menu data (collections and desserts)","#/menu",["C","P"]]];
 let TX=[];
-async function website(){const res=await fetch("index.html",{cache:"no-store"});if(!res.ok)throw new Error("index.html must be in the same folder");
- const src=await res.text(),S=/("(?:[^"\\\n]|\\.)*")/.source,seen=new Map(),fs={},
-  an=[...src.matchAll(/^(?:async\s+)?function\s+(\w+)|^(?:const|let)\s+(\w+)\s*[=,]/gm)].map(m=>({i:m.index,n:m[1]||m[2]}));
- TSEC.forEach(([id,,,f])=>f.forEach(n=>fs[n]=id));let cur="shared";an.forEach(a=>{cur=fs[a.n]||cur;a.s=cur});
- const secAt=pos=>{let s="shared";for(const a of an){if(a.i>pos)break;s=a.s}return s};
- for(const re of [new RegExp("_\\(\\s*"+S+"\\s*,\\s*"+S+"\\s*\\)","g"),new RegExp("\\[\\s*"+S+"\\s*,\\s*"+S+"\\s*\\]","g")])for(const x of src.matchAll(re))try{const a=JSON.parse(x[1]),b=JSON.parse(x[2]);if(a!==b&&(re.source[0]==="_"||a.includes(" "))&&!a.includes("<")&&!seen.has(a))seen.set(a,{k:a,es:b,sec:secAt(x.index),pos:x.index})}catch(e){}
- const [ov,z,saved,cash]=await Promise.all([sv("site_text",{}),sv("site_biz",{}),sv("site_lists",{}),sv("md_cashapp",{})]),lm=src.match(/\/\*LISTS\*\/(\{.*?\})\/\*END\*\//);if(!lm)throw new Error("Upload the updated index.html first");
- TX=[...seen.values()].sort((a,b)=>a.pos-b.pos);const have=new Set(TX.map(r=>r.k));Object.keys(ov).forEach(k=>{if(!have.has(k))TX.push({k,es:"",sec:"orphan",pos:1e9})});TX.forEach((r,i)=>r.i=i);
- const row=r=>{const o=ov[r.k]||{},ed=!!(o.en||o.es),long=r.k.length>70||r.es.length>70||(o.en||"").length>70||(o.es||"").length>70,
-   ctl=(c,v,ph)=>long?`<textarea class="${c}" rows="3" placeholder="${esc(ph)}">${esc(v||"")}</textarea>`:`<input class="${c}" placeholder="${esc(ph)}" value="${esc(v||"")}">`;
-  return `<div class="card tx ${ed?"ed":""}" data-i="${r.i}" data-ed="${ed?1:0}" data-s="${esc((r.k+" "+r.es).toLowerCase())}"><div class="row"><b>${esc(r.k)}</b><span class="bg ok ebg" ${ed?"":"hidden"}>Edited</span></div><div class="two"><div><label>English</label>${ctl("te",o.en,r.k)}</div><div><label>Spanish</label>${ctl("ts",o.es,r.es||"(no built-in Spanish)")}</div></div><div class="two"><div class="pv"><small>Preview, English</small><span class="pe">${esc(o.en?san(o.en):r.k)}</span></div><div class="pv"><small>Preview, Spanish</small><span class="ps">${esc(o.es?san(o.es):r.es)}</span></div></div><div class="bar" style="margin:10px 0 0"><button class="btn s" data-a="tsave">Save</button><button class="btn o s" data-a="treset">Reset to built-in</button></div></div>`};
- const by={};TX.forEach(r=>(by[r.sec]=by[r.sec]||[]).push(r));
- const secs=[...TSEC.map(([id,l,h])=>[id,l,h]),["orphan","Saved wording that no longer matches the site",""]].filter(([id])=>by[id]).map(([id,l,h])=>{const n=by[id].filter(r=>ov[r.k]&&(ov[r.k].en||ov[r.k].es)).length;
-  return `<details class="card tsec" data-sec="${id}"><summary>${esc(l)} <span class="bg">${by[id].length} texts${n?", "+n+" edited":""}</span></summary>${h?`<p class="sub" style="margin-top:10px"><a href="index.html${h}" target="_blank" rel="noopener" style="text-decoration:underline">Open this page in a new tab</a> to see saved wording live.</p>`:""}${id==="orphan"?`<p class="sub">These edits no longer match any text on the site. Reset them to clean up.</p>`:""}${by[id].map(row).join("")}<div class="bar"><button class="btn s" data-a="tsaveall">Save all in this section</button></div></details>`}).join("");
- const N={faq:"FAQ page: questions and answers",pol0:"Policies: ordering and payment",pol1:"Policies: pickup and delivery",pol2:"Policies: cancellations",pol3:"Policies: support",pol4:"Policies: food information",pol5:"Policies: promotions"};
- const lists=Object.entries(JSON.parse(lm[1])).map(([k,d])=>{const rows=saved[k]||d,H=k==="faq"?["Question (English)","Question (Spanish)","Answer (English)","Answer (Spanish)"]:["English","Spanish"];return `<details class="card" data-list="${k}"><summary>${esc(N[k]||k)}</summary>${[...rows,H.map(()=>"")].map(r=>`<div class="card lr">${H.map((h,j)=>`<label>${h}<textarea>${esc(r[j])}</textarea></label>`).join("")}</div>`).join("")}<p class="sub">Clear a row to remove it. Use the empty row to add one. Clear every row to restore the defaults.</p><button class="btn s" data-a="lsave">Save list</button></details>`}).join("");
- return `<h1>Website text</h1><p class="sub">All wording is grouped by page section, in English and Spanish. Leave a box empty to keep the built-in wording. Previews show what visitors will read once you save.</p>
- <div class="bar"><input id="tq" type="search" placeholder="Search all wording (English or Spanish)" aria-label="Search wording"><span class="sw" style="margin:0"><input type="checkbox" id="ted"><label for="ted">Edited only</label></span><button class="btn o s" data-a="texp">Export edits</button><label class="btn o s" style="margin:0;display:inline-block">Import<input type="file" id="timp" accept="application/json" hidden></label></div>
- <div class="hint" id="tnone" hidden>Nothing matches.</div>
- <div class="card"><h2>Contact and social links</h2>${["email","instagram","tiktok","facebook"].map(k=>fld("bz-"+k,k,z[k])).join("")}<div class="bar"><button class="btn s" data-a="bsave">Save contacts</button></div></div>
- <div class="card"><h2>Cash App footer link</h2><p class="sub">Small external link at the bottom of the public website footer. Changes appear after you save and reload the public website.</p><div class="two"><div><label for="bf-cash-label">Displayed label</label><input id="bf-cash-label" maxlength="40" value="${esc(cash.label||"Cash App")}"></div><div><label for="bf-cash-user">Username</label><input id="bf-cash-user" maxlength="41" placeholder="$shopmaisondulce" value="${esc(cash.username||"$shopmaisondulce")}"></div><div style="grid-column:1/-1"><label for="bf-cash-url">Destination URL</label><input id="bf-cash-url" type="url" maxlength="500" placeholder="https://cash.app/$shopmaisondulce" value="${esc(cash.url||"https://cash.app/$shopmaisondulce")}"></div></div><div class="sw"><input type="checkbox" id="bf-cash-on" ${cash.enabled!==false?"checked":""}><label for="bf-cash-on">Show Cash App link in the footer</label></div><div class="bar"><button class="btn s" data-a="cashsave">Save Cash App link</button></div></div>
- <h2 style="margin-top:20px">Lists</h2>${lists}<h2 style="margin-top:20px">Wording by section</h2>${secs}`}
+async function website(){return cmsWebsite()}
 const SL=async()=>[["hero","Homepage main image"],["about","About image"],...(await q(sb.from("collections").select("id,name_en").order("sort_order"))).map(c=>["col:"+c.id,"Collection: "+c.name_en])];
 async function media(){const [lib,md,sl]=await Promise.all([sv("site_library",[]),sv("site_media",{}),SL()]);
  return `<h1>Media</h1><p class="sub">JPEG, PNG or WebP under 2 MB. No photos of people.</p><div class="card alt"><h2>Upload</h2><input type="file" id="mu" accept="image/jpeg,image/png,image/webp" aria-label="Image file">${fld("ae","Alt text (English)")}${fld("as","Alt text (Spanish)")}<div class="bar"><button class="btn s" data-a="mup">Upload</button></div></div>
@@ -2018,7 +2056,7 @@ overview=axOverviewPage;inventory=axInventoryPage;
 const mdSafe=async p=>{try{return {ok:true,data:await q(p)}}catch(e){return {ok:false,error:e}}};
 const mdFetchText=async url=>{try{const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("index.html must be in the same folder (HTTP "+r.status+")");return {data:await r.text()}}catch(e){return {error:e.message||e}}};
 const MDREV_KEY="md_content_history_v1",MDREV_MAX=80;
-const MDREV_SETTINGS={site_text:["Website text","website"],site_lists:["Website lists","website"],site_biz:["Contact and social links","website"],site_media:["Website media","website"],md_cashapp:["Cash App link","website"],md_rewards_page_published:["Rewards page","rewardspage"]};
+const MDREV_SETTINGS={site_text:["Website text","website"],site_lists:["Website lists","website"],site_cms:["Website content (sections, lists, announcements)","website"],site_biz:["Contact and social links","website"],site_media:["Website media","website"],md_cashapp:["Cash App link","website"],md_rewards_page_published:["Rewards page","rewardspage"]};
 function mdRevAll(){try{const a=JSON.parse(localStorage.getItem(MDREV_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function mdRevSave(list){try{localStorage.setItem(MDREV_KEY,JSON.stringify(list.slice(0,MDREV_MAX)))}catch(e){}}
 function mdRevAdd(entry){const list=mdRevAll();list.unshift({id:"rev-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),...entry});mdRevSave(list)}
@@ -2403,6 +2441,537 @@ async function mdHealthRunRuntime(){
  replaceRuntime();
 }
 document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest('[data-mdact="health-refresh"]');if(r){axNavigate("health")}},true);
+</script>
+<script>
+/* ================= Website Content Manager (CMS) =================
+   Frontend-only extension of the existing Website text editor. It reuses the
+   existing "settings" key/value storage: site_text, site_lists, site_cms (public)
+   and site_cms_draft (private draft). No SQL or database changes are required. */
+const CM_POLKEYS=["pol0","pol1","pol2","pol3","pol4","pol5"];
+const CM_POL_TITLES={pol0:"Ordering and payment",pol1:"Pickup and delivery",pol2:"Cancellations and order issues",pol3:"Support",pol4:"Food information",pol5:"Promotions and gift cards"};
+const CM_BRAND=[["","Default"],["#49383D","Burgundy"],["#7A5C4F","Cocoa"],["#D9C4A5","Gold"],["#F4DDE3","Blush"],["#F7F1E8","Ivory"],["#FFFFFF","White"],["#2B1B1F","Espresso"]];
+const CM_LINKS=[["#/menu","Menu"],["#/order","Order"],["#/about","About"],["#/gallery","Gallery"],["#/contact","Contact"],["#/faq","FAQ"],["#/policies","Policies"],["#/reviews","Reviews"],["#/rewards","Rewards"],["#/account","Account"],["#/favorites","Favorites"],["#/status","Order status"]];
+const CM_DARK=new Set(["seasonal"]);
+const CM_SEASON_KEYS=["Seasonal and holiday","Seasonal collections","Discover special collections and limited-edition creations throughout the year. Explore seasonal favorites, holiday selections, and occasion-inspired offerings, with availability announced throughout the year."];
+const CM_CATS=[
+ {id:"home",label:"Homepage",fns:["home"],mgrs:["home"]},
+ {id:"about",label:"About",fns:["about"]},
+ {id:"menu",label:"Menu",fns:["menu","menuList","mcountText","renderMenuGrid","grid","clearMenu","toggleMenuFilters"]},
+ {id:"product_desc",label:"Product descriptions",link:{v:"menu",t:"Product descriptions are managed in Menu → Products",d:"Product names, descriptions, prices, options and photos have their own dedicated editor with English and Spanish side by side. Use the Bilingual Checker to find missing product translations.",b:"Open product editor"}},
+ {id:"product_details",label:"Product details and instructions",fns:["prod","card","colCard","mdColCard","cfgHtml","ruleTxt","premTxt","estInner","prodCta","cardPrice","pgAdd","galHtml","galSet","cfgInput","cfgSync","cfgPick","infoHtml","legacyView","mdSizeGuide"]},
+ {id:"collections",label:"Collections",link:{v:"collections",t:"Collections are managed in Collections",d:"Collection names, descriptions, seasonal dates, notes and images have their own dedicated editor.",b:"Open collection editor"}},
+ {id:"seasonal",label:"Seasonal and holiday sections",fns:["mdSeasonHomeHtml","comingSoonSec"],keys:CM_SEASON_KEYS},
+ {id:"account",label:"Account pages",fns:["accountPage","accountLoad","mdAccountRecent","recentSec","recentInline","accountMissingHtml"]},
+ {id:"login",label:"Login and registration",fns:["loyLogin","loyErr","loySendLink","loyVerifyCode","loySetMsg","authErrMsg","authRedirectTo","handleAuthCallback","loyaltyNew"]},
+ {id:"loyalty",label:"Loyalty program",fns:["loyalty","loyDash","loyEventHtml","loyPhysicalCard","loyStartCountdown","loyRender","loyRedeem"]},
+ {id:"refer",label:"Refer & Earn",fns:["mountReferEarn"]},
+ {id:"faq",label:"FAQ",fns:["faq","faqHtml","fcountText","renderFaq","clearFaq"],mgrs:["faq"]},
+ {id:"policies",label:"Policies",fns:["policies"],mgrs:["pol0","pol1","pol2","pol3","pol4","pol5","policies"]},
+ {id:"ordering",label:"Ordering instructions",fns:["order","bld","sum","addItem","dhint","oerr","submitOrderForm","orderText","cgHtml","readCG","editItem","minDays","mixInfo","oSupCents","oSupErr","oAddr","oNotes","oSupd","oSync","oSupChoice","oVal","tgt","readSel","upd","pgReset","confirmationHtml","downloadConfirmation","renderOrder","ostat"]},
+ {id:"contact",label:"Contact",fns:["contact","mail"],mgrs:["contact"]},
+ {id:"buttons",label:"Buttons and links",fns:["soc"]},
+ {id:"banners",label:"Announcements and banners",fns:["pre","soon","dis","annText"],mgrs:["announcements"]},
+ {id:"empty",label:"Empty states and customer messages",fns:["menuEmpty","favs","nf","oerr","mdOccasionGo"]},
+ {id:"other",label:"Other customer-facing content",fns:[]}
+];
+const CM_FNCAT={},CM_KEYCAT={};
+CM_CATS.forEach(c=>{(c.fns||[]).forEach(n=>CM_FNCAT[n]=c.id);(c.keys||[]).forEach(k=>CM_KEYCAT[k]=c.id)});
+const CMS={ready:false,src:"",tx:[],polTitles:CM_POL_TITLES,pub:{text:{},lists:{},cms:{}},pubWork:null,work:null,draft:null,draftTs:"",open:{},preview:{open:false,lang:"en",dev:"desktop",page:"",ready:false},bound:false};
+window.CMS=CMS;window.CM_BRAND=CM_BRAND;
+
+const cmClone=o=>JSON.parse(JSON.stringify(o));
+const cmColorOk=c=>typeof c==="string"&&/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(c);
+function cmCleanSt(st){
+ if(!st||typeof st!=="object")return null;
+ const o={};
+ if(cmColorOk(st.c))o.c=st.c;
+ if(st.b===true)o.b=true;
+ if(st.i===true)o.i=true;
+ if(st.u===true)o.u=true;
+ if(st.s==="sm"||st.s==="md"||st.s==="lg"||st.s==="xl")o.s=st.s;
+ if(st.a==="left"||st.a==="center"||st.a==="right")o.a=st.a;
+ if(st.k==="heading"||st.k==="paragraph"||st.k==="label")o.k=st.k;
+ return Object.keys(o).length?o:null;
+}
+function cmHex(h){h=String(h).replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function cmLum(h){const [r,g,b]=cmHex(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b}
+function cmContrast(a,b){const l1=cmLum(a),l2=cmLum(b);return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05)}
+const cmClip=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
+
+/* ---------- scanning index.html for customer-facing bilingual pairs ---------- */
+function cmScan(src,ov){
+ const S=/(\"(?:[^\"\\\n]|\\.)*\")/.source,seen=new Map();
+ const an=[...src.matchAll(/^(?:async\s+)?function\s+(\w+)|^(?:const|let)\s+(\w+)\s*[=,]/gm)].map(m=>({i:m.index,n:m[1]||m[2]}));
+ let cur="other";an.forEach(a=>{cur=CM_FNCAT[a.n]||cur;a.cat=cur});
+ const catAt=pos=>{let c="other";for(const a of an){if(a.i>pos)break;c=a.cat}return c};
+ for(const [ri,re] of [[0,new RegExp("_\\(\\s*"+S+"\\s*,\\s*"+S+"\\s*\\)","g")],[1,new RegExp("\\[\\s*"+S+"\\s*,\\s*"+S+"\\s*\\]","g")]])for(const x of src.matchAll(re))try{
+  const a=JSON.parse(x[1]),b=JSON.parse(x[2]);
+  if(a===b||(ri===1&&!a.includes(" "))||a.includes("<")||seen.has(a)||!a.trim()||/database|supabase|postgres|SQL|PGRST|service_role|anon key/i.test(a))continue;
+  let sty=false,long=Math.max(a.length,b.length)>260;
+  if(ri===0&&!long){const pre=src.slice(Math.max(0,x.index-60),x.index),post=src.slice(x.index+x[0].length,x.index+x[0].length+60);sty=/>[^<>]*$/.test(pre)&&post.indexOf("<")>=0&&!/[{$]/.test(post.slice(0,post.indexOf("<")))}
+  seen.set(a,{k:a,es:b,cat:CM_KEYCAT[a]||catAt(x.index),pos:x.index,sty:sty&&!long});
+ }catch(e){}
+ const out=[...seen.values()].sort((a,b)=>a.pos-b.pos);
+ Object.keys(ov||{}).forEach(k=>{if(!k.trim()||out.some(r=>r.k===k))return;out.push({k,es:"",cat:"other",pos:1e9,sty:false,orphan:true})});
+ out.forEach(r=>{r.i=out.indexOf(r)});
+ return out;
+}
+function cmPolTitlesFrom(src){const t=Object.assign({},CM_POL_TITLES);CM_POLKEYS.forEach((k,n)=>{const i=src.indexOf('LS("'+k+'")');if(i<0)return;const seg=src.slice(Math.max(0,i-600),i);const ms=[...seg.matchAll(/<h3>\$\{_\("((?:[^"\\]|\\.)*)","((?:[^"\\]|\\.)*)"\)\}<\/h3>/g)];if(ms.length)try{t[k]=JSON.parse('"'+ms[ms.length-1][1]+'"')}catch(e){}});return t}
+
+/* ---------- data normalization (work model) ---------- */
+function cmNorm(data,defaults){
+ const tx=data&&data.text&&typeof data.text==="object"&&!Array.isArray(data.text)?cmClone(data.text):{};
+ const lists=data&&data.lists&&typeof data.lists==="object"?data.lists:{};
+ const c=data&&data.cms&&typeof data.cms==="object"?data.cms:{};
+ const w={text:{},lists:{},policies:[],home:[],announcements:[],contact:[]};
+ Object.keys(tx).forEach(k=>{const o=tx[k];if(!k.trim()||!o||typeof o!=="object")return;const n={en:String(o.en==null?"":o.en),es:String(o.es==null?"":o.es)};const st=cmCleanSt(o.st);if(st)n.st=st;w.text[k]=n});
+ const faqSrc=Array.isArray(lists.faq)?lists.faq:((defaults&&defaults.faq)||[]);
+ w.lists.faq=faqSrc.map(r=>{const a=Array.isArray(r)?r:[];return {en:[String(a[0]||""),String(a[2]||"")],es:[String(a[1]||""),String(a[3]||"")],hidden:false}});
+ CM_POLKEYS.forEach(k=>{const srcArr=Array.isArray(lists[k])?lists[k]:((defaults&&defaults[k])||[]);w.lists[k]=srcArr.map(r=>Array.isArray(r)?{en:String(r[0]||""),es:String(r[1]||""),hidden:false}:{en:"",es:"",hidden:false})});
+ const bi=v=>Array.isArray(v)?[String(v[0]||""),String(v[1]||"")]:["",""];
+ (Array.isArray(c.policies)?c.policies:[]).forEach(x=>{if(!x)return;const t=bi(x.t),b=bi(x.b);w.policies.push({tEn:t[0],tEs:t[1],bEn:b[0],bEs:b[1],hidden:false})});
+ (Array.isArray(c.home)?c.home:[]).forEach(x=>{if(!x)return;const t=bi(x.t),b=bi(x.b),l=bi(x.l);w.home.push({tEn:t[0],tEs:t[1],bEn:b[0],bEs:b[1],lEn:l[0],lEs:l[1],h:CM_LINKS.some(z=>z[0]===x.h)?x.h:"",hidden:false})});
+ (Array.isArray(c.announcements)?c.announcements:[]).forEach(x=>{const val=bi(x);w.announcements.push({en:val[0],es:val[1],hidden:false})});
+ (Array.isArray(c.contact)?c.contact:[]).forEach(x=>{if(!x)return;const l=bi(x.l),v=bi(x.v);w.contact.push({lEn:l[0],lEs:l[1],vEn:v[0],vEs:v[1],hidden:false})});
+ return w;
+}
+const cmTextNorm=o=>{const en=String(o&&o.en||""),es=String(o&&o.es||""),st=cmCleanSt(o&&o.st);return {en,es,st:st||null}};
+
+/* ---------- build public shapes from work (strict = publishing, lenient = preview) ---------- */
+function cmBuild(w,strict){
+ const text={};
+ for(const [k,o] of Object.entries(w.text||{})){
+  const en=String(o.en||"").trim(),es=String(o.es||"").trim(),st=cmCleanSt(o.st);
+  if(!en&&!es&&!st)continue;
+  if(strict){
+   if(en.length>1500||es.length>1500)throw new Error('Text "'+cmClip(k,40)+'" is too long (limit 1500 characters per language).');
+   if(st&&st.c){const dark=CM_DARK.has((CMS.tx.find(r=>r.k===k)||{}).cat),bg=dark?"#49383D":"#FFFCF7",ratio=cmContrast(st.c,bg);if(ratio<3)throw new Error('The text color for "'+cmClip(k,40)+'" is too hard to read on its background ('+ratio.toFixed(1)+':1). Choose a higher-contrast color before publishing.');}
+  }
+  const n={en,es};if(st)n.st=st;text[k]=n;
+ }
+ const lists=Object.assign({},cmClone(CMS.pub.lists||{}));
+ const faq=[];
+ (w.lists.faq||[]).forEach((r,i)=>{if(r.hidden)return;const e=[r.en[0],r.en[1]].map(x=>String(x||"").trim()),s=[r.es[0],r.es[1]].map(x=>String(x||"").trim());
+  if(strict&&(!e[0]||!s[0]||!e[1]||!s[1]))throw new Error("FAQ #"+(i+1)+" needs a question and an answer in both English and Spanish, or hide it before publishing.");
+  if(e[0]&&s[0]&&e[1]&&s[1])faq.push([e[0],s[0],e[1],s[1]]);
+ });
+ lists.faq=faq;
+ CM_POLKEYS.forEach(k=>{const arr=[];(w.lists[k]||[]).forEach((r,i)=>{if(r.hidden)return;const en=String(r.en||"").trim(),es=String(r.es||"").trim();
+  if(strict&&(!en||!es))throw new Error('A row under "'+(CMS.polTitles[k]||k)+'" needs both English and Spanish text, or hide it before publishing.');
+  if(en&&es)arr.push([en,es]);
+ });lists[k]=arr});
+ const cms={v:1};
+ cms.policies=[];
+ (w.policies||[]).forEach((r,i)=>{if(r.hidden)return;const t=[r.tEn,r.tEs].map(x=>String(x||"").trim()),b=[r.bEn,r.bEs].map(x=>String(x||"").trim());
+  if(strict){
+   if(!t[0]||!t[1])throw new Error("New policy #"+(i+1)+" needs a title in both English and Spanish, or hide it before publishing.");
+   if(!b[0]||!b[1])throw new Error("New policy #"+(i+1)+" needs content in both English and Spanish, or hide it before publishing.");
+   if(t[0].length>160||t[1].length>160)throw new Error("New policy #"+(i+1)+": the title is limited to 160 characters.");
+   if(b[0].length>4000||b[1].length>4000)throw new Error("New policy #"+(i+1)+": the content is limited to 4000 characters per language.");
+  }
+  if(t[0]&&t[1]&&b[0]&&b[1])cms.policies.push({t,b});
+ });
+ cms.home=[];
+ (w.home||[]).forEach((r,i)=>{if(r.hidden)return;const t=[r.tEn,r.tEs].map(x=>String(x||"").trim()),b=[r.bEn,r.bEs].map(x=>String(x||"").trim()),l=[r.lEn,r.lEs].map(x=>String(x||"").trim()),h=CM_LINKS.some(x=>x[0]===r.h)?r.h:"";
+  if(strict){
+   if(!t[0]||!t[1])throw new Error("Homepage section #"+(i+1)+" needs a heading in both English and Spanish, or hide it before publishing.");
+   if((b[0]||b[1])&&(!b[0]||!b[1]))throw new Error("Homepage section #"+(i+1)+": fill the body text in both languages or leave both empty.");
+   if((l[0]||l[1])&&(!l[0]||!l[1]||!h))throw new Error("Homepage section #"+(i+1)+": a button needs a label in both languages and a valid page link.");
+   if(t[0].length>140||t[1].length>140)throw new Error("Homepage section #"+(i+1)+": the heading is limited to 140 characters.");
+   if(b[0].length>1500||b[1].length>1500)throw new Error("Homepage section #"+(i+1)+": the body text is limited to 1500 characters per language.");
+   if(l[0].length>60||l[1].length>60)throw new Error("Homepage section #"+(i+1)+": the button label is limited to 60 characters.");
+  }
+  if(t[0]&&t[1])cms.home.push({t,b,l,h});
+ });
+ cms.announcements=[];
+ (w.announcements||[]).forEach((r,i)=>{if(r.hidden)return;const en=String(r.en||"").trim(),es=String(r.es||"").trim();
+  if(strict&&(!en||!es))throw new Error("Announcement #"+(i+1)+" needs text in both English and Spanish, or hide it before publishing.");
+  if(strict&&(en.length>240||es.length>240))throw new Error("Announcement #"+(i+1)+" is limited to 240 characters per language.");
+  if(en&&es)cms.announcements.push([en,es]);
+ });
+ cms.contact=[];
+ (w.contact||[]).forEach((r,i)=>{if(r.hidden)return;const l=[r.lEn,r.lEs].map(x=>String(x||"").trim()),v=[r.vEn,r.vEs].map(x=>String(x||"").trim());
+  if(strict&&(!l[0]||!l[1]||!v[0]||!v[1]))throw new Error("Contact detail #"+(i+1)+" needs a label and a value in both English and Spanish, or hide it before publishing.");
+  if(strict&&(l[0].length>60||l[1].length>60||v[0].length>240||v[1].length>240))throw new Error("Contact detail #"+(i+1)+" is too long (label 60 / value 240 characters).");
+  if(l[0]&&l[1]&&v[0]&&v[1])cms.contact.push({l,v});
+ });
+ return {text,lists,cms};
+}
+function cmChangedAreas(){
+ const p=CMS.pubWork,w=CMS.work;if(!p||!w)return 0;let n=0;
+ if(JSON.stringify(w.text)!==JSON.stringify(p.text))n++;
+ if(JSON.stringify(w.lists)!==JSON.stringify(p.lists))n++;
+ ["policies","home","announcements","contact"].forEach(k=>{if(JSON.stringify(w[k])!==JSON.stringify(p[k]))n++});
+ return n;
+}
+const cmHasWork=w=>!!w&&(Object.keys(w.text).length>0||w.lists.faq.some(r=>r.en[0]||r.en[1]||r.es[0]||r.es[1])||CM_POLKEYS.some(k=>w.lists[k].some(r=>r.en||r.es))||w.policies.length>0||w.home.length>0||w.announcements.length>0||w.contact.length>0);
+function cmStatus(){
+ const draftDiff=CMS.pubWork?JSON.stringify(CMS.work)!==JSON.stringify(CMS.pubWork):false;
+ const base=CMS.draft||CMS.pubWork, unsaved=base?JSON.stringify(CMS.work)!==JSON.stringify(CMS.pubWork)&&JSON.stringify(CMS.work)!==JSON.stringify(base):false;
+ const live=$("#cmsLive"),db=$("#cmsDraftBadge"),di=$("#cmsDirty"),note=$("#cmsStatusNote");
+ if(live)live.textContent="Live website: last published version";
+ if(db){db.textContent=CMS.draft?"Draft saved "+(CMS.draftTs||"")+" (not live)":"No saved draft";db.className="bg "+(CMS.draft?"":"")}
+ if(di){
+  if(unsaved){di.textContent="Unsaved changes";di.className="bg no"}
+  else if(draftDiff){di.textContent="Draft changes ready to publish — not live yet";di.className="bg no"}
+  else{di.textContent="No changes since publish";di.className="bg ok"}
+ }
+ if(note)note.textContent=CMS.draft&&!unsaved?"Your saved draft is loaded for editing. It is stored privately for Admin and does not change the live website until you select “Publish changes”.":"Saving a draft keeps changes private to Admin. Publishing updates the live website content. Unpublished and hidden entries stay off the public site.";
+}
+
+/* ---------- shell ---------- */
+async function cmsWebsite(){
+ let src="";
+ try{const res=await fetch("index.html",{cache:"no-store"});if(res&&res.ok)src=await res.text()}catch(e){}
+ if(!src)return `<h1>Website Content Manager</h1><div class="hint err">index.html must be in the same folder as admin.html. Upload both files together, then reload this page.</div>`;
+ const lm=src.match(/\/\*LISTS\*\/(\{.*?\})\/\*END\*\//);
+ if(!lm)return `<h1>Website Content Manager</h1><div class="hint err">The updated index.html was not found (content list marker missing). Upload the matching index.html and admin.html together. Nothing was changed.</div>`;
+ let defaults;try{defaults=JSON.parse(lm[1])}catch(e){return `<h1>Website Content Manager</h1><div class="hint err">index.html content lists could not be read. Upload the matching index.html and reload. Nothing was changed.</div>`}
+ CMS.src=src;CMS.polTitles=cmPolTitlesFrom(src);
+ const [ov,saved,pubCms,draft]=await Promise.all([sv("site_text",{}),sv("site_lists",{}),sv("site_cms",{}),sv("site_cms_draft",{})]);
+ const ovObj=ov&&typeof ov==="object"&&!Array.isArray(ov)?ov:{};
+ CMS.tx=cmScan(src,ovObj);
+ const pubData={text:ovObj,lists:saved&&typeof saved==="object"?saved:{},cms:pubCms&&typeof pubCms==="object"?pubCms:{}};
+ CMS.pub=pubData;CMS.pubWork=cmNorm(pubData,defaults);
+ const dW=draft&&draft.work&&typeof draft.work==="object"?cmNorm(draft.work,defaults):null;
+ CMS.draft=dW;CMS.draftTs=dW&&draft.ts?String(draft.ts):"";
+ CMS.work=dW?cmClone(dW):cmClone(CMS.pubWork);
+ CMS.ready=true;cmBindOnce();
+ setTimeout(()=>{try{cmAfterRender()}catch(e){console.error(e)}},0);
+ const total=CM_CATS.reduce((n,c)=>n+cmsCatRows(c.id).length,0);
+ return `<div class="cms-top"><div><h1>Website Content Manager</h1><p class="sub">Edit customer-facing website text, styling, FAQs, policies, homepage sections, announcements and contact details. English and Spanish are edited independently and never overwritten automatically.</p></div><div class="cms-actions"><button type="button" class="btn" data-cms="draft">Save draft</button><button type="button" class="btn o" data-cms="discard">Discard draft</button><button type="button" class="btn" data-cms="publish">Publish changes</button><button type="button" class="btn o" data-cms="pvToggle">Preview</button></div></div>
+ <div class="card cms-statusbar" id="cmsStatusBar"><div class="cms-st"><span class="bg ok" id="cmsLive">Live website: last published version</span><span class="bg" id="cmsDraftBadge"></span><span class="bg" id="cmsDirty"></span></div><p class="sub" id="cmsStatusNote" style="margin:6px 0 0"></p></div>
+ <div class="card cms-filters"><div class="two"><div><label for="cmsQ">Search all website text (English or Spanish)</label><input id="cmsQ" type="search" placeholder="e.g. pickup, preguntas, cake…" autocomplete="off"></div><div><label for="cmsCat">Category</label><select id="cmsCat"><option value="all">All categories (${total} website texts)</option>${CM_CATS.map(c=>`<option value="${c.id}">${esc(c.label)} (${cmsCatRows(c.id).length})</option>`).join("")}</select></div></div><div class="cms-frow"><label class="cms-chk"><input type="checkbox" id="cmsMissing"> Missing translations only</label><label class="cms-chk"><input type="checkbox" id="cmsEdited"> Edited only</label><span class="sub cms-fhint">Search covers built-in text and your edits in both languages. New FAQ, policy, homepage, announcement and contact entries are under their categories below.</span></div></div>
+ <div class="card cms-pvpanel" id="cmsPvBox" hidden><div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>Preview before publishing</b><span class="bg">Preview only — nothing here is public</span></div><p class="sub" style="margin:6px 0 0">This preview shows your current edits (including unsaved draft content) in English or Spanish and in desktop or mobile width. It does not publish anything. Customers never see this preview.</p><div class="cms-pvtools"><label>Page <select id="cmsPvPage"><option value="">Home</option><option value="menu">Menu</option><option value="about">About</option><option value="faq">FAQ</option><option value="policies">Policies</option><option value="contact">Contact</option><option value="order">Order</option><option value="reviews">Reviews</option><option value="gallery">Gallery</option></select></label><label>Language <select id="cmsPvLang"><option value="en">English</option><option value="es">Español</option></select></label><label>Width <select id="cmsPvDev"><option value="desktop">Desktop</option><option value="mobile">Mobile</option></select></label><button type="button" class="btn s" data-cms="pvSend">Refresh preview</button><button type="button" class="btn o s" data-cms="pvToggle">Close preview</button></div><div class="cms-dev" id="cmsPvWrap"><iframe id="cmsPvFrame" title="Website draft preview"></iframe></div></div>
+ <div id="cmsCats">${CM_CATS.map(cmsCatHtml).join("")}</div>
+ <div class="hint" id="cmsNoRes" hidden>No text matches the current search or filters. Clear the search or choose “All categories”.</div>`;
+}
+const cmsCatRows=id=>CMS.tx.filter(r=>r.cat===id);
+
+function cmTa(label,field,value,single,ph,hint){
+ return `<div><label>${esc(label)}</label>${single?`<input data-mgf="${field}" value="${esc(value||"")}" placeholder="${esc(ph||"")}">`:`<textarea data-mgf="${field}" rows="3" placeholder="${esc(ph||"")}">${esc(value||"")}</textarea>`}${hint?`<small class="cms-hint">${esc(hint)}</small>`:""}</div>`;
+}
+const cmMoveBtns=(m,i,n)=>`<button type="button" class="btn o s" data-cms="up" data-m="${m}" data-i="${i}" ${i===0?"disabled":""}>↑ Up</button><button type="button" class="btn o s" data-cms="down" data-m="${m}" data-i="${i}" ${i===n-1?"disabled":""}>↓ Down</button>`;
+const cmEntryHead=(title,m,i,n,hidden)=>`<div class="cms-eh"><span><b>${esc(title)}</b> ${hidden?'<span class="bg">Hidden — not published</span>':'<span class="bg cms-pubhint">Visible when published</span>'}</span><span class="cms-ea">${cmMoveBtns(m,i,n)}<button type="button" class="btn o s" data-cms="hide" data-m="${m}" data-i="${i}">${hidden?"Show":"Hide / unpublish"}</button><button type="button" class="btn d s" data-cms="del" data-m="${m}" data-i="${i}">Delete</button></span></div>`;
+const cmBiPv=()=>`<div class="cms-epv"><div class="cms-pvbx"><span class="lab">Preview (English)</span><b data-epvq="en"></b><p data-epva="en"></p></div><div class="cms-pvbx"><span class="lab">Preview (Español)</span><b data-epvq="es"></b><p data-epva="es"></p></div></div>`;
+
+function cmFaqMgr(){
+ const rows=CMS.work.lists.faq;
+ return `<div class="cms-mgr" data-cmsmgr="faq"><div class="cms-mgr-h"><h3>FAQ entries</h3><button type="button" class="btn s" data-cms="add" data-m="faq">+ Add New FAQ</button></div>
+ ${rows.length?rows.map((r,i)=>`<div class="card lr cms-entry${r.hidden?" is-hidden":""}" data-mgr="faq" data-i="${i}"><div class="cms-eh"><span><b>FAQ #${i+1}</b> ${r.hidden?'<span class="bg">Hidden — not published</span>':'<span class="bg">Visible when published</span>'}</span><span class="cms-ea">${cmMoveBtns("faq",i,rows.length)}<button type="button" class="btn o s" data-cms="hide" data-m="faq" data-i="${i}">${r.hidden?"Show":"Hide / unpublish"}</button><button type="button" class="btn d s" data-cms="del" data-m="faq" data-i="${i}">Delete</button></span></div>
+ <div class="two">${cmTa("Question (English)","en0",r.en[0],true)}${cmTa("Question (Spanish)","es0",r.es[0],true)}${cmTa("Answer (English)","en1",r.en[1],false)}${cmTa("Answer (Spanish)","es1",r.es[1],false)}</div>${cmBiPv()}</div>`).join(""):`<p class="hint">No FAQ entries yet. Select “+ Add New FAQ” to create one. Hidden entries stay off the public FAQ page.</p>`}</div>`;
+}
+function cmPolMgr(k){
+ const rows=CMS.work.lists[k]||[];
+ return `<div class="cms-mgr" data-cmsmgr="${k}"><div class="cms-mgr-h"><h3>${esc(CMS.polTitles[k]||k)} <small class="sub">— existing policy rows</small></h3><button type="button" class="btn s" data-cms="add" data-m="${k}">+ Add New Row</button></div>
+ ${rows.length?rows.map((r,i)=>`<div class="card lr cms-entry${r.hidden?" is-hidden":""}" data-mgr="${k}" data-i="${i}"><div class="cms-eh"><span><b>Row ${i+1}</b> ${r.hidden?'<span class="bg">Hidden — not published</span>':'<span class="bg">Visible when published</span>'}</span><span class="cms-ea">${cmMoveBtns(k,i,rows.length)}<button type="button" class="btn o s" data-cms="hide" data-m="${k}" data-i="${i}">${r.hidden?"Show":"Hide / unpublish"}</button><button type="button" class="btn d s" data-cms="del" data-m="${k}" data-i="${i}">Delete</button></span></div>
+ <div class="two">${cmTa("Bullet (English)","en",r.en,false,"")}${cmTa("Bullet (Spanish)","es",r.es,false,"")}</div><div class="cms-epv"><div class="cms-pvbx"><span class="lab">Preview (English)</span><p data-epva="en" style="margin:0"></p></div><div class="cms-pvbx"><span class="lab">Preview (Español)</span><p data-epva="es" style="margin:0"></p></div></div></div>`).join(""):`<p class="hint">No rows. An empty or fully hidden group shows no bullets on the Policies page.</p>`}</div>`;
+}
+function cmPoliciesMgr(){
+ const rows=CMS.work.policies;
+ return `<div class="cms-mgr" data-cmsmgr="policies"><div class="cms-mgr-h"><h3>New policies <small class="sub">— extra policy sections on the Policies page</small></h3><button type="button" class="btn s" data-cms="add" data-m="policies">+ Add New Policy</button></div>
+ ${rows.length?rows.map((r,i)=>`<div class="card lr cms-entry${r.hidden?" is-hidden":""}" data-mgr="policies" data-i="${i}">${cmEntryHead("Policy #"+(i+1),"policies",i,rows.length,r.hidden)}
+ <div class="two">${cmTa("Policy title (English)","tEn",r.tEn,true)}${cmTa("Policy title (Spanish)","tEs",r.tEs,true)}${cmTa("Policy content (English)","bEn",r.bEn,false,"Write one point per line. Each line becomes a bullet under the policy title.")}${cmTa("Policy content (Spanish)","bEs",r.bEs,false,"Escribe un punto por línea. Cada línea se convierte en una viñeta.")}</div>${cmBiPv()}</div>`).join(""):`<p class="hint">No new policies yet. Select “+ Add New Policy” to add a titled policy section with bullet points. Existing policy rows are edited above.</p>`}</div>`;
+}
+function cmHomeMgr(){
+ const rows=CMS.work.home;
+ return `<div class="cms-mgr" data-cmsmgr="home"><div class="cms-mgr-h"><h3>Homepage content sections <small class="sub">— shown between the featured desserts and the seasonal section</small></h3><button type="button" class="btn s" data-cms="add" data-m="home">+ Add New Homepage Section</button></div>
+ ${rows.length?rows.map((r,i)=>`<div class="card lr cms-entry${r.hidden?" is-hidden":""}" data-mgr="home" data-i="${i}">${cmEntryHead("Section #"+(i+1),"home",i,rows.length,r.hidden)}
+ <div class="two">${cmTa("Section heading (English)","tEn",r.tEn,true)}${cmTa("Section heading (Spanish)","tEs",r.tEs,true)}${cmTa("Section text (English)","bEn",r.bEn,false,"Optional. Line breaks are kept.")}${cmTa("Section text (Spanish)","bEs",r.bEs,false,"Opcional. Se conservan los saltos de línea.")}${cmTa("Button label (English)","lEn",r.lEn,true,"Optional, e.g. View the menu")}${cmTa("Button label (Spanish)","lEs",r.lEs,true,"Opcional, p. ej. Ver el menú")}<div><label>Button link (optional)</label><select data-mgf="h"><option value="">No button</option>${CM_LINKS.map(([h,l])=>`<option value="${h}"${r.h===h?" selected":""}>${esc(l)} (${h})</option>`).join("")}</select><small class="cms-hint">Only these internal pages are allowed, so a button can never link to an unsafe address.</small></div></div>${cmBiPv()}</div>`).join(""):`<p class="hint">No extra homepage sections yet. Select “+ Add New Homepage Section” to add a heading, text and optional button to the homepage after it is published.</p>`}</div>`;
+}
+function cmAnnMgr(){
+ const rows=CMS.work.announcements;
+ return `<div class="cms-mgr" data-cmsmgr="announcements"><div class="cms-mgr-h"><h3>Announcements <small class="sub">— notice bars at the top of the homepage</small></h3><button type="button" class="btn s" data-cms="add" data-m="announcements">+ Add New Announcement</button></div>
+ ${rows.length?rows.map((r,i)=>`<div class="card lr cms-entry${r.hidden?" is-hidden":""}" data-mgr="announcements" data-i="${i}">${cmEntryHead("Announcement #"+(i+1),"announcements",i,rows.length,r.hidden)}
+ <div class="two">${cmTa("Announcement (English)","en",r.en,false)}${cmTa("Announcement (Spanish)","es",r.es,false)}</div>${cmBiPv()}</div>`).join(""):`<p class="hint">No announcements yet. Published announcements appear as a notice bar above the homepage hero. Hide one to remove it from the live site after publishing.</p>`}</div>`;
+}
+function cmContactMgr(){
+ const rows=CMS.work.contact;
+ return `<div class="cms-mgr" data-cmsmgr="contact"><div class="cms-mgr-h"><h3>Contact details <small class="sub">— extra “More ways to reach us” card on the Contact page</small></h3><button type="button" class="btn s" data-cms="add" data-m="contact">+ Add New Contact Detail</button></div>
+ ${rows.length?rows.map((r,i)=>`<div class="card lr cms-entry${r.hidden?" is-hidden":""}" data-mgr="contact" data-i="${i}">${cmEntryHead("Contact detail #"+(i+1),"contact",i,rows.length,r.hidden)}
+ <div class="two">${cmTa("Label (English)","lEn",r.lEn,true,"e.g. WhatsApp, Email, Pickup area")}${cmTa("Label (Spanish)","lEs",r.lEs,true,"p. ej. WhatsApp, Correo, Zona de recogida")}${cmTa("Value (English)","vEn",r.vEn,true)}${cmTa("Value (Spanish)","vEs",r.vEs,true)}</div>${cmBiPv()}</div>`).join(""):`<p class="hint">No extra contact details yet. Select “+ Add New Contact Detail” to add a label and value to the Contact page after publishing.</p>`}</div>`;
+}
+const cmMgrHtml=m=>m==="faq"?cmFaqMgr():m==="policies"?cmPoliciesMgr():m==="home"?cmHomeMgr():m==="announcements"?cmAnnMgr():m==="contact"?cmContactMgr():cmPolMgr(m);
+
+function cmRow(r){
+ const o=CMS.work.text[r.k]||{},st=cmCleanSt(o.st)||{};
+ const en=String(o.en||""),es=String(o.es||""),long=r.k.length>70||r.es.length>70||en.length>70||es.length>70;
+ const inp=(lg,val,ph)=>long?`<textarea data-cmsf="${lg}" rows="2" placeholder="${esc(ph)}">${esc(val)}</textarea>`:`<input data-cmsf="${lg}" value="${esc(val)}" placeholder="${esc(ph)}">`;
+ let sty="";
+ if(r.sty){
+  const brandSel=!st.c?"":(CM_BRAND.some(x=>x[0]===st.c)?st.c:"custom");
+  sty=`<div class="cms-sty" data-cmssty><span class="cms-sty-l">Styling</span>
+   <select data-cmsst="csel" aria-label="Text color">${CM_BRAND.map(x=>`<option value="${x[0]}"${brandSel===x[0]?" selected":""}>${esc(x[1])}</option>`).join("")}<option value="custom"${brandSel==="custom"?" selected":""}>Custom color…</option></select>
+   <input type="color" data-cmsst="c" value="${esc(/^#[0-9a-f]{6}$/i.test(st.c||"")?st.c:"#49383D")}" aria-label="Custom text color" title="Custom text color">
+   <button type="button" class="cms-tb${st.b?" on":""}" data-cmsst="b" aria-pressed="${st.b?"true":"false"}" title="Bold"><b>B</b></button>
+   <button type="button" class="cms-tb${st.i?" on":""}" data-cmsst="i" aria-pressed="${st.i?"true":"false"}" title="Italic"><i>I</i></button>
+   <button type="button" class="cms-tb${st.u?" on":""}" data-cmsst="u" aria-pressed="${st.u?"true":"false"}" title="Underline"><u>U</u></button>
+   <select data-cmsst="s" aria-label="Font size"><option value="">Size: default</option><option value="sm"${st.s==="sm"?" selected":""}>Small</option><option value="md"${st.s==="md"?" selected":""}>Medium</option><option value="lg"${st.s==="lg"?" selected":""}>Large</option><option value="xl"${st.s==="xl"?" selected":""}>Extra large</option></select>
+   <select data-cmsst="a" aria-label="Text alignment"><option value="">Align: default</option><option value="left"${st.a==="left"?" selected":""}>Align left</option><option value="center"${st.a==="center"?" selected":""}>Align center</option><option value="right"${st.a==="right"?" selected":""}>Align right</option></select>
+   <select data-cmsst="k" aria-label="Text style"><option value="">Style: default</option><option value="heading"${st.k==="heading"?" selected":""}>Heading</option><option value="paragraph"${st.k==="paragraph"?" selected":""}>Paragraph</option><option value="label"${st.k==="label"?" selected":""}>Small label</option></select>
+   <span class="cms-contrast" data-cmscontrast></span></div>`;
+ }
+ return `<div class="card cms-row" data-i="${r.i}" data-cat="${r.cat}" data-cmsrow>
+ <div class="cms-rh"><div class="cms-k"><b>TEXT</b>${esc(cmClip(r.k,110))}</div><div class="cms-badges"><span class="bg cms-state" data-cmsstate></span><span class="bg cms-miss" data-cmsmiss style="display:none">Missing translation</span><span class="bg cms-edited" data-cmsedited style="display:none">Edited</span>${r.sty?'<span class="bg">Styling available</span>':'<span class="bg" title="Styling is only available for body text that sits directly between tags">Wording only</span>'}<button type="button" class="btn o s" data-cms="resetrow" data-i="${r.i}">Reset to built-in</button></div></div>
+ <div class="two"><div><label>English</label>${inp("en",en,r.k)}<small class="cms-hint">Leave empty to use the built-in English text.${en.trim()&&en.trim()!==r.k?" Built-in: “"+esc(cmClip(r.k,120))+"”":""}</small><div class="cms-pvbx"><span class="lab">Preview (English)</span><span data-cmspv="en"></span></div></div>
+ <div><label>Spanish</label>${inp("es",es,r.es)}<small class="cms-hint">Leave empty to use the built-in Spanish text.${r.es?" Built-in: “"+esc(cmClip(r.es,120))+"”":" No built-in Spanish text — add one or this field shows as missing translation."}</small><div class="cms-pvbx"><span class="lab">Preview (Español)</span><span data-cmspv="es"></span></div></div></div>${sty}</div>`;
+}
+function cmsCatHtml(c){
+ const rows=cmsCatRows(c.id),mgrIds=c.mgrs||[];
+ const link=c.link?`<div class="card alt cms-linkcard"><h3>${esc(c.link.t)}</h3><p class="sub">${esc(c.link.d)}</p><button type="button" class="btn s" data-cms="go" data-v="${c.link.v}">${esc(c.link.b)}</button></div>`:"";
+ const mgrs=mgrIds.length?`<div class="cms-mgrs">${mgrIds.map(cmMgrHtml).join("")}</div>`:"";
+ return `<details class="card cms-cat" data-catbox="${c.id}"${CMS.open[c.id]?" open":""}><summary><b>${esc(c.label)}</b> <span class="bg">${rows.length} text${rows.length===1?"":"s"}</span>${mgrIds.length?'<span class="bg">+ Add New available</span>':""}${link?'<span class="bg">Dedicated editor linked</span>':""}</summary><div class="cms-catbody">${mgrs}${link}${rows.length?`<div class="cms-rows">${rows.map(cmRow).join("")}</div>`:""}${!rows.length&&!mgrIds.length&&!link?'<p class="hint">No editable texts were found in this category in index.html. New customer-facing text added later to index.html appears here automatically.</p>':""}</div></details>`;
+}
+
+/* ---------- styling helpers ---------- */
+function cmStyleEl(el,st){
+ if(!st||typeof st!=="object"){el.style.cssText="";return}
+ const css=[];
+ if(cmColorOk(st.c))css.push("color:"+st.c);
+ if(st.b===true)css.push("font-weight:700");
+ if(st.i===true)css.push("font-style:italic");
+ if(st.u===true)css.push("text-decoration:underline");
+ const sz={sm:"0.85rem",md:"1.05rem",lg:"1.22rem",xl:"1.55rem"};
+ if(st.s&&sz[st.s])css.push("font-size:"+sz[st.s]);
+ if(st.a==="left"||st.a==="center"||st.a==="right"){css.push("text-align:"+st.a);css.push("display:block")}
+ if(st.k==="heading"){css.push("font-family:Georgia,'Times New Roman',serif");css.push("line-height:1.2")}
+ else if(st.k==="paragraph")css.push("font-family:inherit");
+ else if(st.k==="label"){css.push("text-transform:uppercase");css.push("letter-spacing:.12em");css.push("font-size:.78rem")}
+ el.style.cssText=css.join(";");
+}
+function cmSetText(el,v){el.innerHTML=esc(v||"").replace(/\n/g,"<br>")}
+function cmAfterRender(){
+ document.querySelectorAll("#cmsCats .cms-row").forEach(el=>cmRefreshRow(el));
+ document.querySelectorAll("#cmsCats .cms-entry").forEach(el=>cmRefreshEntry(el));
+ cmUpdateStatus();
+}
+function cmUpdateStatus(){if(!CMS.ready)return;cmStatus();const b=document.querySelector('[data-cms="pvToggle"]:not(.s)');if(b&&!b.closest("#cmsPvBox"))b.textContent=CMS.preview.open?"Close preview":"Preview"}
+
+function cmRefreshRow(rowEl){
+ const r=CMS.tx[+rowEl.dataset.i];if(!r||!CMS.ready)return;
+ const o=CMS.work.text[r.k]||{},st=cmCleanSt(o.st)||{},pub=CMS.pubWork?CMS.pubWork.text[r.k]:null;
+ const en=String(o.en||""),es=String(o.es||""),effEn=en.trim()?en:r.k,effEs=es.trim()?es:r.es;
+ const missing=!effEn.trim()||!effEs.trim(),edited=!!(en.trim()||es.trim()||Object.keys(st).length);
+ const same=JSON.stringify(cmTextNorm(o))===JSON.stringify(cmTextNorm(pub));
+ rowEl.dataset.missing=missing?"1":"0";rowEl.dataset.edited=edited?"1":"0";
+ rowEl.dataset.s=(r.k+" "+r.es+" "+en+" "+es).toLowerCase();
+ const pe=rowEl.querySelector('[data-cmspv="en"]'),ps=rowEl.querySelector('[data-cmspv="es"]');
+ if(pe){pe.textContent=effEn;cmStyleEl(pe,st)}
+ if(ps){ps.textContent=effEs;cmStyleEl(ps,st)}
+ const missEl=rowEl.querySelector("[data-cmsmiss]");if(missEl){missEl.style.display=missing?"":"none";missEl.textContent=!effEn.trim()?"Missing translation (English)":!effEs.trim()?"Missing translation (Spanish)":"Missing translation";missEl.className="bg cms-miss "+(missing?"no":"")}
+ const edEl=rowEl.querySelector("[data-cmsedited]");if(edEl)edEl.style.display=edited?"":"none";
+ const stEl=rowEl.querySelector("[data-cmsstate]");
+ if(stEl){stEl.textContent=edited?(same?"Published version":"Draft only — not live"):"Built-in";stEl.className="bg cms-state "+(edited?(same?"ok":"no"):"")}
+ const sty=rowEl.querySelector("[data-cmssty]");
+ if(sty){
+  ["b","i","u"].forEach(f=>{const b=sty.querySelector('[data-cmsst="'+f+'"]');if(b){b.classList.toggle("on",!!st[f]);b.setAttribute("aria-pressed",st[f]?"true":"false")}});
+  const csel=sty.querySelector('[data-cmsst="csel"]'),cin=sty.querySelector('[data-cmsst="c"]');
+  if(csel)csel.value=!st.c?"":(CM_BRAND.some(x=>x[0]===st.c)?st.c:"custom");
+  if(cin&&st.c&&/^#[0-9a-f]{6}$/i.test(st.c))cin.value=st.c;
+  ["s","a","k"].forEach(f=>{const sl=sty.querySelector('[data-cmsst="'+f+'"]');if(sl)sl.value=(st[f]||"")});
+  const ce=sty.querySelector("[data-cmscontrast]");
+  if(ce){
+   if(st.c){
+    const bg=CM_DARK.has(r.cat)?"#49383D":"#FFFCF7",ratio=cmContrast(st.c,bg);
+    ce.textContent=ratio<3?"Very low contrast ("+ratio.toFixed(1)+":1) — text is hard to read. Publishing this color is blocked.":ratio<4.5?"Low contrast warning ("+ratio.toFixed(1)+":1) — may be hard to read.":"Contrast OK ("+ratio.toFixed(1)+":1)";
+    ce.className="cms-contrast "+(ratio<3?"bad":ratio<4.5?"warn":"ok");rowEl.dataset.badc=ratio<3?"1":"0";
+   }else{ce.textContent="";ce.className="cms-contrast";delete rowEl.dataset.badc}
+  }
+ }
+ cmUpdateStatus();
+}
+function cmSetStyle(rowEl,field,value){
+ const r=CMS.tx[+rowEl.dataset.i];if(!r)return;
+ const o=CMS.work.text[r.k]||(CMS.work.text[r.k]={en:"",es:""}),st=o.st||(o.st={});
+ if(field==="b"||field==="i"||field==="u"){if(st[field])delete st[field];else st[field]=true}
+ else if(field==="c"){if(cmColorOk(value))st.c=value}
+ else if(field==="csel"){if(value==="")delete st.c;else if(value==="custom")st.c=/^#[0-9a-f]{6}$/i.test(st.c||"")?st.c:"#49383D";else if(cmColorOk(value))st.c=value}
+ else if(field==="s"){if(value)st.s=value;else delete st.s}
+ else if(field==="a"){if(value)st.a=value;else delete st.a}
+ else if(field==="k"){if(value)st.k=value;else delete st.k}
+ const clean=cmCleanSt(st);
+ if(clean)o.st=clean;else delete o.st;
+ if(!String(o.en||"").trim()&&!String(o.es||"").trim()&&!o.st)delete CMS.work.text[r.k];
+ cmRefreshRow(rowEl);
+}
+
+/* ---------- manager entries ---------- */
+function cmSetMgrField(mgr,i,f,v){
+ const w=CMS.work;
+ if(!w)return;
+ if(mgr==="faq"){const q=f.indexOf("en")===0?"en":"es",j=+f[2];if(w.lists.faq[i]&&w.lists.faq[i][q])w.lists.faq[i][q][j]=v}
+ else if(/^pol\d$/.test(mgr)){if(w.lists[mgr]&&w.lists[mgr][i])w.lists[mgr][i][f]=v}
+ else if(mgr==="policies"){if(w.policies[i])w.policies[i][f]=v}
+ else if(mgr==="home"){if(w.home[i])w.home[i][f]=v}
+ else if(mgr==="announcements"){if(w.announcements[i])w.announcements[i][f]=v}
+ else if(mgr==="contact"){if(w.contact[i])w.contact[i][f]=v}
+}
+function cmRefreshEntry(el){
+ const mgr=el.dataset.mgr,i=+el.dataset.i,w=CMS.work;if(!w)return;
+ if(mgr==="faq"&&w.lists.faq[i]){const r=w.lists.faq[i];el.querySelector('[data-epvq="en"]')&&cmSetText(el.querySelector('[data-epvq="en"]'),r.en[0]);cmSetText(el.querySelector('[data-epva="en"]'),r.en[1]);cmSetText(el.querySelector('[data-epvq="es"]'),r.es[0]);cmSetText(el.querySelector('[data-epva="es"]'),r.es[1]);el.dataset.s=(r.en.join(" ")+" "+r.es.join(" ")).toLowerCase()}
+ else if(/^pol\d$/.test(mgr)&&w.lists[mgr][i]){const r=w.lists[mgr][i];cmSetText(el.querySelector('[data-epva="en"]'),r.en);cmSetText(el.querySelector('[data-epva="es"]'),r.es);el.dataset.s=(r.en+" "+r.es).toLowerCase()}
+ else if(mgr==="policies"&&w.policies[i]){const r=w.policies[i];cmSetText(el.querySelector('[data-epvq="en"]'),r.tEn);cmSetText(el.querySelector('[data-epva="en"]'),r.bEn);cmSetText(el.querySelector('[data-epvq="es"]'),r.tEs);cmSetText(el.querySelector('[data-epva="es"]'),r.bEs);el.dataset.s=[r.tEn,r.tEs,r.bEn,r.bEs].join(" ").toLowerCase()}
+ else if(mgr==="home"&&w.home[i]){const r=w.home[i];cmSetText(el.querySelector('[data-epvq="en"]'),r.tEn);cmSetText(el.querySelector('[data-epva="en"]'),r.bEn+(r.lEn?"\nButton: "+r.lEn:""));cmSetText(el.querySelector('[data-epvq="es"]'),r.tEs);cmSetText(el.querySelector('[data-epva="es"]'),r.bEs+(r.lEs?"\nBotón: "+r.lEs:""));el.dataset.s=[r.tEn,r.tEs,r.bEn,r.bEs,r.lEn,r.lEs].join(" ").toLowerCase()}
+ else if(mgr==="announcements"&&w.announcements[i]){const r=w.announcements[i];cmSetText(el.querySelector('[data-epva="en"]'),r.en);cmSetText(el.querySelector('[data-epva="es"]'),r.es);el.dataset.s=(r.en+" "+r.es).toLowerCase()}
+ else if(mgr==="contact"&&w.contact[i]){const r=w.contact[i];cmSetText(el.querySelector('[data-epvq="en"]'),r.lEn);cmSetText(el.querySelector('[data-epva="en"]'),r.vEn);cmSetText(el.querySelector('[data-epvq="es"]'),r.lEs);cmSetText(el.querySelector('[data-epva="es"]'),r.vEs);el.dataset.s=[r.lEn,r.lEs,r.vEn,r.vEs].join(" ").toLowerCase()}
+}
+function cmRerenderMgr(m){
+ const box=document.querySelector('#cmsCats [data-cmsmgr="'+m+'"]');if(!box)return null;
+ const tmp=document.createElement("div");tmp.innerHTML=cmMgrHtml(m);
+ const neu=tmp.firstElementChild;if(!neu)return null;
+ box.replaceWith(neu);
+ neu.querySelectorAll(".cms-entry").forEach(cmRefreshEntry);
+ return neu;
+}
+const CM_NEW={
+ faq:()=>({en:["",""],es:["",""],hidden:false}),
+ policies:()=>({tEn:"",tEs:"",bEn:"",bEs:"",hidden:false}),
+ home:()=>({tEn:"",tEs:"",bEn:"",bEs:"",lEn:"",lEs:"",h:"",hidden:false}),
+ announcements:()=>({en:"",es:"",hidden:false}),
+ contact:()=>({lEn:"",lEs:"",vEn:"",vEs:"",hidden:false})
+};
+function cmMgrArray(m){if(m==="faq")return CMS.work.lists.faq;if(/^pol\d$/.test(m))return CMS.work.lists[m];return CMS.work[m]}
+function cmAddEntry(m){
+ const arr=cmMgrArray(m);if(!arr)return;
+ arr.push(/^pol\d$/.test(m)?{en:"",es:"",hidden:false}:CM_NEW[m]());
+ const box=cmRerenderMgr(m);cmApplyFilter();
+ const entry=box&&box.querySelector('.cms-entry[data-i="'+(arr.length-1)+'"]');
+ if(entry){entry.scrollIntoView&&entry.scrollIntoView({block:"center"});const f=entry.querySelector("[data-mgf]");if(f)f.focus()}
+ cmUpdateStatus();
+}
+function cmRerenderAllMgrs(){["faq","policies","home","announcements","contact",...CM_POLKEYS].forEach(m=>{document.querySelectorAll('#cmsCats [data-cmsmgr="'+m+'"]').forEach(b=>{const tmp=document.createElement("div");tmp.innerHTML=cmMgrHtml(m);const neu=tmp.firstElementChild;if(neu){b.replaceWith(neu);neu.querySelectorAll(".cms-entry").forEach(cmRefreshEntry)}})});cmApplyFilter();cmUpdateStatus()}
+
+/* ---------- filters ---------- */
+function cmFiltersActive(){const q=($("#cmsQ")&&$("#cmsQ").value||"").trim(),cat=$("#cmsCat")&&$("#cmsCat").value||"all";return !!q||cat!=="all"||!!($("#cmsMissing")&&$("#cmsMissing").checked)||!!($("#cmsEdited")&&$("#cmsEdited").checked)}
+function cmApplyFilter(){
+ if(!CMS.ready)return;
+ const q=String(($("#cmsQ")&&$("#cmsQ").value)||"").trim().toLowerCase(),cat=($("#cmsCat")&&$("#cmsCat").value)||"all",miss=!!($("#cmsMissing")&&$("#cmsMissing").checked),ed=!!($("#cmsEdited")&&$("#cmsEdited").checked);
+ const active=!!q||cat!=="all"||miss||ed;let vis=0;
+ document.querySelectorAll("#cmsCats .cms-cat").forEach(box=>{
+  const id=box.dataset.catbox,catOk=cat==="all"||cat===id;let n=0;
+  box.querySelectorAll(".cms-row").forEach(el=>{const ok=catOk&&(!q||String(el.dataset.s||"").includes(q))&&(!miss||el.dataset.missing==="1")&&(!ed||el.dataset.edited==="1");el.style.display=ok?"":"none";if(ok)n++});
+  box.querySelectorAll(".cms-mgr").forEach(m=>{
+   const entries=[...m.querySelectorAll(".cms-entry")];
+   let anyE=false;
+   entries.forEach(e=>{const ok=catOk&&!miss&&!ed&&(!q||String(e.dataset.s||"").includes(q));e.style.display=ok?"":"none";if(ok)anyE=true});
+   const head=m.querySelector(".cms-mgr-h");if(head)head.style.display=(catOk&&!miss&&!ed&&!q)?"":"none";
+   [...m.children].forEach(h=>{if(h.classList&&h.classList.contains("hint"))h.style.display=(catOk&&!miss&&!ed&&!q)?"":"none"});
+   const show=catOk&&!miss&&!ed&&(!q||anyE);
+   m.style.display=show?"":"none";if(show)n++;
+  });
+  box.querySelectorAll(".cms-linkcard").forEach(el=>{const ok=catOk&&!q&&!miss&&!ed;el.style.display=ok?"":"none";if(ok)n++});
+  box.style.display=(catOk&&(n>0||!active))?"":"none";
+  if(active&&n>0&&box.tagName==="DETAILS")box.open=true;
+  if(n>0)vis+=n;
+ });
+ const nr=$("#cmsNoRes");if(nr)nr.hidden=vis>0;
+}
+
+/* ---------- draft / publish / preview ---------- */
+async function cmSaveDraft(){
+ try{
+  CMS.draft=cmClone(CMS.work);CMS.draftTs=new Date().toLocaleString();CMS.draftTs=String(CMS.draftTs);
+  await setS("site_cms_draft",{v:1,ts:CMS.draftTs,work:CMS.draft},false);
+  cmUpdateStatus();toast("Draft saved. The live website is unchanged.");
+ }catch(e){fail(e)}
+}
+async function cmDiscardDraft(){
+ try{
+  if(!confirm("Discard the saved draft and reload the published content? Unpublished changes will be lost."))return;
+  await setS("site_cms_draft",{},false);
+  CMS.draft=null;CMS.draftTs="";toast("Draft discarded. Loaded the published content.");
+  await render();
+ }catch(e){fail(e)}
+}
+async function cmPublish(){
+ let out;
+ try{out=cmBuild(CMS.work,true)}catch(e){toast(e.message||String(e),true);return}
+ try{
+  await setS("site_text",out.text,true);
+  await setS("site_lists",out.lists,true);
+  await setS("site_cms",out.cms,true);
+  await setS("site_cms_draft",{},false);
+  CMS.pub={text:out.text,lists:out.lists,cms:out.cms};CMS.pubWork=cmNorm(CMS.pub,JSON.parse((CMS.src.match(/\/\*LISTS\*\/(\{.*?\})\/\*END\*\//)||[])[1]||"{}"));
+  CMS.draft=null;CMS.draftTs="";
+  toast("Published. The live website shows these changes when it next loads.");
+  await render();
+ }catch(e){fail(e)}
+}
+function cmSendPreview(){
+ const f=$("#cmsPvFrame");if(!f||!f.contentWindow||!CMS.work)return;
+ let out;try{out=cmBuild(CMS.work,false)}catch(e){return}
+ try{f.contentWindow.postMessage({type:"md-preview-content",text:out.text,lists:out.lists,cms:out.cms,lang:CMS.preview.lang},"*")}catch(e){}
+}
+function cmPreviewReload(url){
+ const f=$("#cmsPvFrame");if(!f)return;CMS.preview.ready=false;f.src=url;
+ const w=$("#cmsPvWrap");if(w)w.classList.toggle("mobile",CMS.preview.dev==="mobile");
+}
+function cmTogglePreview(){
+ CMS.preview.open=!CMS.preview.open;
+ const box=$("#cmsPvBox");if(box)box.hidden=!CMS.preview.open;
+ cmUpdateStatus();
+ if(CMS.preview.open){if(!$("#cmsPvFrame").getAttribute("src"))cmPreviewReload("index.html?md_preview=1#/"+CMS.preview.page);else cmSendPreview()}
+}
+function cmPreviewAction(){
+ const f=$("#cmsPvFrame");if(!f)return;
+ CMS.preview.page=($("#cmsPvPage")&&$("#cmsPvPage").value)||"";
+ CMS.preview.lang=($("#cmsPvLang")&&$("#cmsPvLang").value)||"en";
+ CMS.preview.dev=($("#cmsPvDev")&&$("#cmsPvDev").value)||"desktop";
+ const w=$("#cmsPvWrap");if(w)w.classList.toggle("mobile",CMS.preview.dev==="mobile");
+ cmPreviewReload("index.html?md_preview=1#/"+CMS.preview.page);
+}
+
+/* ---------- events (bound once, delegated) ---------- */
+function cmBindOnce(){
+ if(CMS.bound)return;CMS.bound=true;
+ document.addEventListener("input",e=>{
+  if(!CMS.ready)return;const t=e.target;if(!t||!t.closest)return;
+  if(t.id==="cmsQ"){cmApplyFilter();return}
+  const row=t.closest(".cms-row");
+  if(row){if(t.dataset.cmsf){const r=CMS.tx[+row.dataset.i];if(!r)return;const o=CMS.work.text[r.k]||(CMS.work.text[r.k]={en:"",es:""});o[t.dataset.cmsf]=t.value;if(!String(o.en||"").trim()&&!String(o.es||"").trim()&&!o.st)delete CMS.work.text[r.k];cmRefreshRow(row);if(cmFiltersActive())cmApplyFilter()}
+   else if(t.dataset.cmsst==="c")cmSetStyle(row,"c",t.value);
+   return}
+  const entry=t.closest(".cms-entry");
+  if(entry&&t.dataset.mgf){cmSetMgrField(entry.dataset.mgr,+entry.dataset.i,t.dataset.mgf,t.value);cmRefreshEntry(entry);if(cmFiltersActive())cmApplyFilter()}
+ },true);
+ document.addEventListener("change",e=>{
+  if(!CMS.ready)return;const t=e.target;if(!t||!t.closest)return;
+  if(t.id==="cmsCat"||t.id==="cmsMissing"||t.id==="cmsEdited"){cmApplyFilter();return}
+  if(t.id==="cmsPvPage"||t.id==="cmsPvLang"||t.id==="cmsPvDev"){cmPreviewAction();return}
+  const row=t.closest(".cms-row");
+  if(row&&t.dataset.cmsst&&t.tagName==="SELECT"){cmSetStyle(row,t.dataset.cmsst,t.value);return}
+  const entry=t.closest(".cms-entry");
+  if(entry&&t.dataset.mgf&&t.tagName==="SELECT"){cmSetMgrField(entry.dataset.mgr,+entry.dataset.i,t.dataset.mgf,t.value);cmRefreshEntry(entry)}
+ },true);
+ document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.catbox)CMS.open[d.dataset.catbox]=d.open},true);
+ document.addEventListener("click",async e=>{
+  if(!CMS.ready)return;
+  const tb=e.target&&e.target.closest?e.target.closest('.cms-row [data-cmsst="b"],.cms-row [data-cmsst="i"],.cms-row [data-cmsst="u"]'):null;
+  if(tb){e.preventDefault();cmSetStyle(tb.closest(".cms-row"),tb.dataset.cmsst,"");return}
+  const b=e.target&&e.target.closest?e.target.closest("[data-cms]"):null;if(!b)return;
+  const a=b.dataset.cms,m=b.dataset.m;
+  if(a==="draft"){e.preventDefault();await cmSaveDraft();return}
+  if(a==="discard"){e.preventDefault();await cmDiscardDraft();return}
+  if(a==="publish"){e.preventDefault();await cmPublish();return}
+  if(a==="pvToggle"){e.preventDefault();cmTogglePreview();return}
+  if(a==="pvSend"){e.preventDefault();cmPreviewAction();return}
+  if(a==="go"){e.preventDefault();await axNavigate(b.dataset.v);return}
+  if(a==="resetrow"){e.preventDefault();const idx=+b.dataset.i,r=CMS.tx[idx];if(!r)return;if(!confirm("Reset this text to the built-in wording and remove its styling? This affects the draft until you publish."))return;delete CMS.work.text[r.k];const row=document.querySelector('#cmsCats .cms-row[data-i="'+idx+'"]');if(row){row.querySelectorAll("[data-cmsf]").forEach(inp=>inp.value="");cmRefreshRow(row)}cmUpdateStatus();if(cmFiltersActive())cmApplyFilter();return}
+  if(a==="add"&&m){e.preventDefault();cmAddEntry(m);return}
+  if(a==="up"||a==="down"||a==="hide"||a==="del"){
+   e.preventDefault();const i=+b.dataset.i,arr=cmMgrArray(m);if(!arr||!arr[i])return;
+   if(a==="up"||a==="down"){const j=a==="up"?i-1:i+1;if(j<0||j>=arr.length)return;const tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;cmRerenderMgr(m);cmApplyFilter();cmUpdateStatus();return}
+   if(a==="hide"){arr[i].hidden=!arr[i].hidden;cmRerenderMgr(m);cmApplyFilter();cmUpdateStatus();toast(arr[i].hidden?"Hidden in the draft. Publish changes to remove it from the live website.":"Shown in the draft. Publish changes to put it on the live website.");return}
+   if(a==="del"){if(!confirm("Delete this entry? It will be removed from the public website after you publish. This cannot be undone from the editor."))return;arr.splice(i,1);cmRerenderMgr(m);cmApplyFilter();cmUpdateStatus();}
+  }
+ });
+ window.addEventListener("message",e=>{
+  if(!CMS.preview.open)return;const f=$("#cmsPvFrame");if(f&&e.source&&f.contentWindow&&e.source!==f.contentWindow)return;
+  const d=e.data||{};if(d.type==="md-preview-ready"){CMS.preview.ready=true;cmSendPreview()}
+ });
+ document.addEventListener("load",e=>{const t=e.target;if(t&&t.id==="cmsPvFrame"&&CMS.preview.open){setTimeout(()=>cmSendPreview(),120)}},true);
+}
+
 </script>
 </body>
 </html>
