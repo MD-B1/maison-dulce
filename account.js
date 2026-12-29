@@ -47,6 +47,26 @@ const rewardText=type=>type==="discount_10"?_("10% off your order","10 % de desc
 const rewardStatus=s=>s==="available"?_("Available","Disponible"):s==="redeemed"?_("Redeemed","Canjeada"):s==="void"?_("Void","Anulada"):esc(s||"");
 const moderationLabel=s=>s==="approved"?_("Approved","Aprobada"):s==="rejected"?_("Rejected","Rechazada"):_("Pending","Pendiente");
 const moderationClass=s=>s==="approved"?"good":s==="rejected"?"bad":"warn";
+function birthdayMonthOptions(selected){
+  const loc=lang()==="es"?"es-US":"en-US";
+  return Array.from({length:12},(_,i)=>{
+    const m=i+1;let label=String(m);
+    try{label=new Intl.DateTimeFormat(loc,{month:"long",timeZone:"UTC"}).format(new Date(Date.UTC(2024,i,1)))}catch(e){}
+    label=label?label.charAt(0).toUpperCase()+label.slice(1):String(m);
+    return `<option value="${m}"${m===selected?" selected":""}>${esc(label)}</option>`;
+  }).join("");
+}
+function validBirthdayDate(month,day){
+  if(!Number.isInteger(month)||!Number.isInteger(day)||month<1||month>12||day<1||day>31)return false;
+  const d=new Date(Date.UTC(2024,month-1,day));
+  return d.getUTCMonth()===month-1&&d.getUTCDate()===day;
+}
+function birthdayErr(e){
+  const m=String((e&&e.message)||e||"");
+  if(/invalid_birthday/.test(m))return _("Enter a valid birthday month and day.","Escribe un mes y un día de cumpleaños válidos.");
+  if(/member_not_found/.test(m))return _("Your Maison Dulce Rewards member record was not found. Contact us for help.","No encontramos tu registro de miembro de Maison Dulce Rewards. Escríbenos para ayuda.");
+  return accountErr(e);
+}
 function authErr(m){
   m=String((m&&m.message)||m||"");
   if(/expired/i.test(m))return _("That code has expired. Request a new code and try again.","Ese código expiró. Solicita uno nuevo e inténtalo de nuevo.");
@@ -192,12 +212,13 @@ async function loadFavoritesOnly(){
 async function loadData(force){
   S.loading=true;
   const safe=p=>p.then(data=>({data,error:null})).catch(error=>({error,data:null}));
-  const [pr,dr,orr,fr,rr]=await Promise.all([
+  const [pr,dr,orr,fr,rr,br]=await Promise.all([
     safe(rpc("md_account_profile_get")),
     safe(rpc("md_loyalty_dashboard")),
     safe(rpc("md_account_my_orders")),
     safe(rpc("md_account_favorites_list")),
-    safe(rpc("md_account_my_reviews"))
+    safe(rpc("md_account_my_reviews")),
+    safe(rpc("md_loyalty_get_birthday"))
   ]);
   const data={
     profile:pr.data||null,
@@ -205,7 +226,8 @@ async function loadData(force){
     orders:Array.isArray(orr.data)?orr.data:[],
     favorites:Array.isArray(fr.data)?fr.data:[],
     reviews:Array.isArray(rr.data)?rr.data:[],
-    errors:{profile:pr.error||null,dashboard:dr.error||null,orders:orr.error||null,favorites:fr.error||null,reviews:rr.error||null}
+    birthday:(br.data&&typeof br.data==="object")?br.data:{opt_in:false},
+    errors:{profile:pr.error||null,dashboard:dr.error||null,orders:orr.error||null,favorites:fr.error||null,reviews:rr.error||null,birthday:br.error||null}
   };
   S.favoriteIds=new Set(data.favorites.map(x=>x.product_id));
   const reviewPhotos=[];
@@ -372,6 +394,30 @@ function renderProfile(profile,d){
   const value=v=>esc(v==null?"":String(v));
   const language=profile.language||lang();
   const ec=S.emailChange||null;
+  const bday=(d&&d.birthday&&typeof d.birthday==="object")?d.birthday:{};
+  const bdayLoadErr=d&&d.errors&&d.errors.birthday?d.errors.birthday:null;
+  const bOpt=bday.opt_in===true;
+  const bm=Math.min(12,Math.max(1,+bday.month||1));
+  const bd=Math.min(31,Math.max(1,+bday.day||1));
+  const bStatusTxt=bOpt?_("Enrolled","Inscripción activa"):_("Not enrolled","Sin inscripción");
+  const birthdayHtml=`<section class="mda-card birthday-rewards" style="margin-top:20px">
+    <div class="mda-row" style="align-items:flex-start">
+      <div><p class="mda-eyebrow">${esc(_("Birthday rewards","Recompensas de cumpleaños"))}</p><h3>${esc(_("Birthday Surprise Rewards","Recompensas Sorpresa de Cumpleaños"))}</h3></div>
+      <span class="mda-pill${bOpt?" good":""}">${esc(bStatusTxt)}</span>
+    </div>
+    <p class="mda-help" style="margin-bottom:10px">${esc(_("This enrollment is separate from the Birthday field in your profile. Opt in only if you want birthday rewards and messages. You are never enrolled automatically.","Esta inscripción es independiente del campo Cumpleaños de tu perfil. Inscríbete solo si quieres recompensas y mensajes de cumpleaños. Nunca te inscribimos automáticamente."))}</p>
+    ${bdayLoadErr?`<div class="mda-note err" role="alert">${esc(_("Birthday Surprise Rewards status could not be loaded.","No se pudo cargar el estado de Recompensas Sorpresa de Cumpleaños."))} ${esc(birthdayErr(bdayLoadErr))}</div>`:""}
+    <form data-mda-form="birthday" novalidate>
+      <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.88rem"><input id="mdaBdayOpt" type="checkbox" ${bOpt?"checked":""} style="margin-top:3px"><span>${esc(_("I want to enroll in Birthday Surprise Rewards.","Quiero inscribirme en Recompensas Sorpresa de Cumpleaños."))}</span></label>
+      <div class="mda-form-grid">
+        <div class="mda-field"><label for="mdaBdayMonth">${esc(_("Birthday month","Mes de cumpleaños"))}</label><select id="mdaBdayMonth">${birthdayMonthOptions(bm)}</select></div>
+        <div class="mda-field"><label for="mdaBdayDay">${esc(_("Birthday day","Día de cumpleaños"))}</label><input id="mdaBdayDay" type="number" min="1" max="31" inputmode="numeric" value="${bd}"></div>
+      </div>
+      <p class="mda-help">${esc(_("Current status","Estado actual"))}: <b>${esc(bStatusTxt)}</b>. ${esc(_("Uncheck the box and save to opt out. Opting out removes your birthday rewards enrollment. Your profile Birthday field is not changed.","Desmarca la casilla y guarda para darte de baja. Al darte de baja se elimina tu inscripción a las recompensas de cumpleaños. Tu campo Cumpleaños del perfil no cambia."))}</p>
+      <div class="mda-actions"><button class="mda-btn" type="submit">${esc(_("Save birthday preference","Guardar preferencia de cumpleaños"))}</button></div>
+      <div class="mda-note" data-msg role="status"></div>
+    </form>
+  </section>`;
   const emailChangeHtml=ec?`<div class="mda-note">${esc(_("We sent a verification message to","Enviamos un mensaje de verificación a"))} <b>${esc(ec.email)}</b>. ${esc(_("Enter the 6-digit code to finish changing your email.","Escribe el código de 6 dígitos para terminar el cambio de correo."))}</div>
     <form data-mda-form="email-verify" novalidate>
       <div class="mda-field"><label for="mdaEmailCode">${esc(_("6-digit verification code","Código de verificación de 6 dígitos"))}</label><input id="mdaEmailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
@@ -401,6 +447,7 @@ function renderProfile(profile,d){
       <div class="mda-actions"><button class="mda-btn" type="submit">${esc(_("Save changes","Guardar cambios"))}</button></div>
       <div class="mda-note" data-msg role="status"></div>
     </form>
+    ${birthdayHtml}
     <section class="mda-card" style="margin-top:20px">
       <h3>${esc(_("Change email address","Cambiar correo electrónico"))}</h3>
       <p class="mda-help" style="margin-bottom:12px">${esc(_("We will send a verification code to the new address. Your sign-in email changes only after verification.","Enviaremos un código de verificación a la dirección nueva. Tu correo de acceso cambia solo después de verificarlo."))}</p>
@@ -626,6 +673,28 @@ async function saveProfile(form){
   }catch(e){setFormMsg(form,accountErr(e),true)}
   finally{if(btn)btn.disabled=false}
 }
+async function saveBirthday(form){
+  const optEl=form.querySelector("#mdaBdayOpt");
+  const monthEl=form.querySelector("#mdaBdayMonth");
+  const dayEl=form.querySelector("#mdaBdayDay");
+  const opt=!!(optEl&&optEl.checked);
+  const month=monthEl?Number(monthEl.value):NaN;
+  const day=dayEl?Number(dayEl.value):NaN;
+  if(opt&&!validBirthdayDate(month,day)){setFormMsg(form,_("Enter a valid birthday month and day.","Escribe un mes y un día de cumpleaños válidos."),true);return}
+  const btn=form.querySelector("button[type=submit]");if(btn)btn.disabled=true;
+  setFormMsg(form,_("Saving…","Guardando…"),false);
+  try{
+    await rpc("md_loyalty_set_birthday",{p_month:opt?month:null,p_day:opt?day:null,p_opt_in:opt});
+    if(S.data){
+      S.data.birthday={opt_in:opt,month:opt?month:null,day:opt?day:null};
+      if(S.data.errors)S.data.errors.birthday=null;
+      try{const fresh=await rpc("md_loyalty_get_birthday");if(fresh&&typeof fresh==="object")S.data.birthday=fresh}catch(e){}
+    }
+    S.flash={text:opt?_("Birthday Surprise Rewards preference saved.","Preferencia de Recompensas Sorpresa de Cumpleaños guardada."):_("Birthday Surprise Rewards preference removed.","Preferencia de Recompensas Sorpresa de Cumpleaños eliminada."),err:false};
+    const root=$("#acctroot");if(root)render(root,0);
+  }catch(e){setFormMsg(form,birthdayErr(e),true)}
+  finally{if(btn)btn.disabled=false}
+}
 function onClick(e){
   const root=$("#acctroot");if(!root||!root.contains(e.target))return;
   const el=e.target.closest("[data-mda]");if(!el)return;
@@ -675,6 +744,7 @@ function onSubmit(e){
   e.preventDefault();
   const kind=form.dataset.mdaForm;
   if(kind==="profile")saveProfile(form);
+  else if(kind==="birthday")saveBirthday(form);
   else if(kind==="email-change")sendEmailCode(form);
   else if(kind==="email-verify")verifyEmailCode(form);
   else if(kind==="redeem"){
