@@ -1028,7 +1028,8 @@ function galHtml(p){const l=p.imgs&&p.imgs.length?p.imgs:p.img?[{url:p.img}]:[],
  const many=l.length>1;
  return `<div class="gal"><div class="im gmain" id="gmain"><span id="gi">${im(l[0].url,l[0].alt?L(l[0].alt):nm,ci(p.c),nm)}</span>${many?`<button type="button" class="gnv l" data-a="gnav" data-d="-1" aria-label="${_("Previous photo","Foto anterior")}">‹</button><button type="button" class="gnv r" data-a="gnav" data-d="1" aria-label="${_("Next photo","Foto siguiente")}">›</button><span class="gct" id="gct" aria-live="polite">1 / ${l.length}</span>`:""}</div>${many?`<div class="gth" role="group" aria-label="${_("Photos","Fotos")}">${l.map((x,i)=>`<button type="button" data-a="gimg" data-i="${i}" aria-pressed="${i===0}" aria-label="${_("Show photo","Ver foto")} ${i+1}"><img src="${esc(x.url)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div>`}
 function galSet(i){const p=pmem(PG.id),l=p&&p.imgs;if(!l||l.length<2)return;GI=(i+l.length)%l.length;const x=l[GI],g=$("#gi");if(g)g.innerHTML=im(x.url,x.alt?L(x.alt):L(p.n),ci(p.c),L(p.n));const c=$("#gct");if(c)c.textContent=(GI+1)+" / "+l.length;document.querySelectorAll(".gth button").forEach((b,k)=>b.setAttribute("aria-pressed",k===GI))}
-function prod(id){const p=pmem(id);if(!p)return nf();pgReset(id);recentAdd(id);const rel=P.filter(x=>x.c===p.c&&x.id!==p.id).slice(0,3),nt=p.nt&&p.nt.length?p.nt.map(n=>`<p>${esc(L(n))}</p>`).join(""):"";
+const pdpLoading=()=>`<section class="sec"><div class="w"><p class="crumb"><a href="#/menu">${_("Menu","Menú")}</a></p><div class="pg" style="margin-top:20px" aria-busy="true"><div class="pimcol"><div class="pim" style="position:relative">${im("",_("Loading dessert","Cargando postre"),0)}</div></div><div class="pbody"><p class="lab" role="status" aria-live="polite">${_("Loading dessert…","Cargando postre…")}</p></div></div></div></section>`;
+function prod(id){const p=pmem(id);if(!p)return DBS.catalog==="loading"?pdpLoading():nf();pgReset(id);recentAdd(id);const rel=P.filter(x=>x.c===p.c&&x.id!==p.id).slice(0,3),nt=p.nt&&p.nt.length?p.nt.map(n=>`<p>${esc(L(n))}</p>`).join(""):"";
 return `<section class="sec"><div class="w"><p class="crumb"><a href="#/menu">${_("Menu","Menú")}</a> / <a href="#/c/${p.c}">${esc(L(col(p.c).n))}</a></p><div class="pg" style="margin-top:20px"><div class="pimcol"><div class="pim" style="position:relative">${heart(p.id)}${galHtml(p)}</div>${nt?`<div class="info pnotes">${nt}</div>`:""}<div class="pinfoslot">${infoHtml(p)}</div></div><div class="pbody"><h1>${esc(L(p.n))}</h1>${p.info&&tl(p.info.label)?`<span class="tag s" style="position:static">${esc(tl(p.info.label))}</span>`:""}<p class="md-pdp-desc">${esc(L(p.d))}</p><div class="av" style="margin-top:14px">${_("Status","Estado")}: ${stLabel(p)} · ${cardPrice(p)}</div>${dis()}${priceTable(p)}
 <div class="info" style="margin-top:20px">${viewGroups(p).some(g=>g.req)?`<p class="md-required-note"><b>*</b> ${_("Required selections are marked with an asterisk.","Las selecciones obligatorias están marcadas con un asterisco.")}</p>`:""}<div id="cfg">${cfgHtml(p)}</div>${viewGroups(p).some(g=>g.c.some(c=>c.pm))?`<p class="sm">${_("Pink buttons are premium selections and may carry an additional charge. White buttons are standard.","Los botones rosados son selecciones premium y pueden tener un cargo adicional. Los botones blancos son estándar.")}</p>`:""}</div><div class="est" id="est" role="status" aria-live="polite"></div>
 <div class="info"><p class="sm">${_("Prepared with shared equipment; cross-contact with allergens may occur.","Preparado con equipo compartido; puede ocurrir contacto cruzado con alérgenos.")}</p></div><div class="bt">${(orderable(p)||!orderOpen())?`<button type="button" class="btn" data-a="pgadd">${_("Add to my request","Añadir a mi solicitud")}</button>`:""}${prodCta(p)}</div>${nt?`<div class="info pnotes mnotes">${nt}</div>`:""}<div class="note" id="pgm" role="status"></div></div></div>
@@ -1042,7 +1043,7 @@ function about(){return `<section class="sec"><div class="w two"><div>${head(_("
 
 /* ===== Supabase connection (customer side). Uses ONLY the public key from the settings block. ===== */
 let sb=null;
-const DBS={ready:false,open:false,s:{},prices:{},blocked:[],zones:null,holidays:[],seasons:[]};
+const DBS={ready:false,catalog:"idle",open:false,s:{},prices:{},blocked:[],zones:null,holidays:[],seasons:[]};
 const orderOpen=()=>DBS.ready&&DBS.open===true;
 const isoToday=()=>new Date().toLocaleDateString("en-CA");
 const inDateRange=(d,a,b)=>!!d&&(!a||d>=a)&&(!b||d<=b);
@@ -1115,7 +1116,7 @@ const annText=()=>{const t=lang==="es"?DBS.s.announcement_es:DBS.s.announcement_
 const notice=c=>Number((c?DBS.s.notice_custom_days:DBS.s.notice_regular_days)||(c?7:3));
 const maxDays=()=>Number(DBS.s.book_ahead_days||31);
 async function loadBackend(){
- if(!SB.url||!keyOk()||!window.supabase){if(SB.key&&!keyOk())console.error("Maison Dulce: the key in SB.key is not a public (anon/publishable) key. It was ignored.");return}
+ if(!SB.url||!keyOk()||!window.supabase){if(SB.key&&!keyOk())console.error("Maison Dulce: the key in SB.key is not a public (anon/publishable) key. It was ignored.");DBS.catalog="done";return}
  try{
   sb=window.supabase.createClient(SB.url,SB.key,{auth:{persistSession:false,autoRefreshToken:false}});
   let zz=null,hh=[],ss=[];
@@ -1132,7 +1133,7 @@ async function loadBackend(){
   p.status=r.status;p.ft=r.featured?1:0;p.info=(r.options||{}).info||null;p.active=r.active!==false;p.release=r.release_date||"";p.blurb=[r.coming_soon_blurb_en||"",r.coming_soon_blurb_es||r.coming_soon_blurb_en||""];{const ok=u=>typeof u==="string"&&u.startsWith(SB.url+"/storage/v1/object/public/product-images/")&&!/[\"'<>\s]/.test(u),oi=((r.options||{}).imgs||[]).filter(x=>x&&ok(x.url)).map(x=>({url:x.url,alt:Array.isArray(x.alt)&&x.alt[0]?[String(x.alt[0]),String(x.alt[1]||x.alt[0])]:null}));p.imgs=oi;if(oi.length)p.img=oi[0].url;else if(r.image_url)p.img=r.image_url}p._o=i});for(let i=P.length-1;i>=0;i--)if(!ids.has(P[i].id))P.splice(i,1);P.sort((a,b)=>a._o-b._o)}
   try{const gi=await sb.from("gallery_items").select("*").eq("hidden",false).order("sort");if(!gi.error)GITEMS=(gi.data||[]).filter(x=>typeof x.url==="string"&&x.url.startsWith(SB.url+"/storage/"))}catch(x){}
   legacy2cg();pr.forEach(r=>{DBS.prices[r.product_id+"|"+r.size]=r.price_cents});
-  DBS.blocked=bd.map(x=>x.day);se.forEach(r=>{DBS.s[r.key]=r.value});DBS.zones=zz;DBS.holidays=hh;DBS.seasons=ss;DBS.open=DBS.s.ordering_open===true&&!vacationAll()&&!seasonHeld();DBS.ready=true;try{const ut=new URLSearchParams(location.search).get("unsubscribe");if(ut)nlUnsubscribe(ut)}catch(x){}
+  DBS.blocked=bd.map(x=>x.day);se.forEach(r=>{DBS.s[r.key]=r.value});DBS.zones=zz;DBS.holidays=hh;DBS.seasons=ss;DBS.open=DBS.s.ordering_open===true&&!vacationAll()&&!seasonHeld();DBS.ready=true;DBS.catalog="done";try{const ut=new URLSearchParams(location.search).get("unsubscribe");if(ut)nlUnsubscribe(ut)}catch(x){}
   if(DBS.s.md_maintenance_mode===true){showMaintenance();return}
   OI=OI.filter(x=>pmem(x.id));saveCart();
   /* hidden collections and their items leave every listing (also for a signed-in admin); Isla is kept */
@@ -1140,7 +1141,7 @@ async function loadBackend(){
   for(let i=P.length-1;i>=0;i--)if(!col(P[i].c))P.splice(i,1);
   OI=OI.filter(x=>pmem(x.id));saveCart();PG={id:"",s:"",q:1,sel:{},mix:{},txt:{}};applySite();layout();
   if(!/^#\/order/.test(location.hash)||!OI.length)route(true);else layout();
- }catch(e){DBS.ready=false;console.warn("Maison Dulce: could not reach the backend; the site stays in preview mode.")}
+ }catch(e){DBS.ready=false;DBS.catalog="done";console.warn("Maison Dulce: could not reach the backend; the site stays in preview mode.");try{route(true)}catch(x){}}
 }
 /* ===== Cart (selections only, no personal data) ===== */
 let OI=(()=>{try{return JSON.parse(localStorage.getItem("md_cart")||"[]").filter(x=>pmem(x.id)&&Array.isArray(x.o)&&Array.isArray(x.mx))}catch(e){return[]}})();
@@ -1761,7 +1762,7 @@ function mdAccountRecent(){const host=$("#acctroot");if(!host||!host.parentEleme
 
 const MDACCOUNT_CTX={client:loyAuth,getLang:()=>lang,t:_,getProducts:()=>P,getAuthState:()=>LOY_AUTH,getGuestFavorites:()=>fav.slice(),clearGuestFavorites:ids=>{const s=new Set(ids);fav=fav.filter(id=>!s.has(id));saveFav()},refreshFavoritesUI:refreshFavUI,applyProfileLanguage:l=>{try{if(localStorage.getItem("md_lang"))return false;if((l==="en"||l==="es")&&l!==lang){lang=l;localStorage.setItem("md_lang",l);return true}}catch(e){}return false},setLanguage:l=>{if(l==="en"||l==="es"){lang=l;try{localStorage.setItem("md_lang",l)}catch(e){}}},rerender:keep=>route(true)};
 if(window.MDAccount)MDAccount.init(MDACCOUNT_CTX);
-if(LOY_SITE_PREVIEW){route()}else{handleAuthCallback().catch(()=>false).finally(()=>{route();loadBackend()})}
+if(LOY_SITE_PREVIEW){DBS.catalog="done";route()}else{DBS.catalog=(SB.url&&keyOk()&&window.supabase)?"loading":"done";handleAuthCallback().catch(()=>false).finally(()=>{route();loadBackend()})}
 </script>
 </body>
 </html>
